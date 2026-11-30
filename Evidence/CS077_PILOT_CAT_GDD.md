@@ -103,9 +103,11 @@ Despite being relentlessly pursued by the **Watch Dogs Order** and the **Interna
 | Element | Gameplay Role | In-Game Object |
 | :--- | :--- | :--- |
 | **Duke / Pilot Cat** | Main playable character | `PilotCat_Aircraft` |
-| **Viridescent Claw** | Player aircraft | Biplane model (child of `PilotCat_Aircraft`) |
+| **Golden Claw** | Player aircraft | Biplane model (child of `PilotCat_Aircraft`) |
 | **Watch Dogs Order** | Main opposing faction | `Hazard` prefab (Watch Dog balloon) |
 | **Cat Nip** | Collectible and score resource | `CatNip` prefab, HUD bag icon |
+| **Madison the Golden Retriever** | Main support character | WIP |
+| **Rogue the Pirate Cat** | Main Antagonist/Boss | WIP |
 | **Trigger** | Duke's legendary flight instructor | Story only |
 
 ### 2.5 Feature Status
