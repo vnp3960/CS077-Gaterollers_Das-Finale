@@ -31,7 +31,7 @@ public class ScoreKeeper : MonoBehaviour
     public GameObject briefingPanel;
     [TextArea(3, 8)]
     public string briefingText =
-        "Duke, the Watch Dogs are patrolling the Catlantic tonight.\nFill your hold with 50 bags of Cat Nip, then choose your drop.";
+        "Duke, the Watch Dogs are patrolling the Catlantic tonight.\nFill your hold with Cat Nip and make your delivery.";
 
     [Header("Extraction")]
     public int marketFishNeeded = 3;          // fish Duke must carry for the Market to trade
@@ -76,10 +76,37 @@ public class ScoreKeeper : MonoBehaviour
     void ShowBriefing()
     {
         Time.timeScale = 0f; // the world waits until takeoff
+        UpdateHud();
         if (briefingPanel == null) return;
         briefingPanel.SetActive(true);
         TMP_Text t = briefingPanel.GetComponentInChildren<TMP_Text>();
-        if (t != null) t.text = briefingText + "\n\nPress Space to take off";
+        if (t != null) t.text = BuildBriefing();
+    }
+
+    // Story text from the Inspector, then controls and endings built from the real settings
+    string BuildBriefing()
+    {
+        PlayerMover player = FindFirstObjectByType<PlayerMover>();
+        int shieldCost = player != null ? player.fishPerShield : 3;
+
+        return "<size=130%><b>MISSION BRIEFING</b></size>\n"
+            + briefingText + "\n\n"
+            + "<b>CONTROLS</b>\n"
+            + "W A S D or Arrows: fly      Space: shoot\n"
+            + "E: spend " + shieldCost + " fish for a shield      Tab: check your cargo\n\n"
+            + "<b>ENDINGS</b>\n"
+            + "<color=#FFD54A>Catmerica Market</color>: carry " + marketFishNeeded + "+ fish when your hold fills (" + goal + " Cat Nip). Score x2\n"
+            + "<color=#66DD66>Settaria Orphanage</color>: fewer than " + marketFishNeeded + " fish when your hold fills\n"
+            + "<color=#FF6666>Shot Down</color>: hit a Watch Dog without a shield\n\n"
+            + "<size=120%><b>Press Space to take off</b></size>";
+    }
+
+    void UpdateHud()
+    {
+        if (scoreText == null) return;
+        scoreText.text = catNip + " / " + goal
+            + "   Fish: " + cargo.Count(ItemType.FishSnack)
+            + "   Kills: " + kills;
     }
 
     void Update()
@@ -87,6 +114,7 @@ public class ScoreKeeper : MonoBehaviour
         // Briefing: Space takes off
         if (mission.State == MissionState.Briefing)
         {
+            UpdateHud();
             if (Input.GetKeyDown(KeyCode.Space) && mission.TryChange(MissionState.Flying))
             {
                 if (briefingPanel != null) briefingPanel.SetActive(false);
@@ -96,13 +124,7 @@ public class ScoreKeeper : MonoBehaviour
         }
 
         int fish = cargo.Count(ItemType.FishSnack);
-
-        if (scoreText != null)
-        {
-            scoreText.text = catNip + " / " + goal
-                + "   Fish: " + fish
-                + "   Kills: " + kills;
-        }
+        UpdateHud();
 
         // Hold Tab to inspect the cargo hold
         if (cargoPanel != null)
@@ -140,7 +162,6 @@ public class ScoreKeeper : MonoBehaviour
         }
     }
 
-    // The fish decide: enough fish brings the gold Market beacon too
     // The fish decide the ending: enough fish brings the Market beacon, otherwise the Orphanage
     void SendBeacons()
     {
