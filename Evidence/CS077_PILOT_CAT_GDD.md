@@ -365,6 +365,7 @@ The Gateroller team aims to turn *Pilot Cat* into a complete, playable, document
   | Shoot sound ("laserpew") | OpenGameArt | CC0 |
   | Background music | Solar Striker | (0_0) |
   | Crash sound | Solar Striker | *(fill in license)* |
+  | 8-bits Character voices | 8bits sounds | *(fill in license)* |
 
 * **Appendix D – Screenshots & Media:** Play Mode tests, inspector setups, console logs, and gameplay captures (`2026-11-14_21-30-49.mp4`, `2026-11-15_17-24-12.mp4`).
 * **Appendix E – Development Evidence Map:**
