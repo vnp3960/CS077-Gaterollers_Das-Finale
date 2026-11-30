@@ -1947,8 +1947,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
   gameScene: MainScene
-  controlsPanel: {fileID: 0}
-  controlsText: {fileID: 0}
+  menuButtons: {fileID: 1444414234}
+  controlsPanel: {fileID: 187122839}
+  controlsText: {fileID: 1883630858}
   storyText: 'Duke, the Watch Dogs are patrolling the Catlantic tonight.
 
     Fill your hold with Cat Nip and make your delivery.'

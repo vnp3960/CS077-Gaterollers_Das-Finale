@@ -10,6 +10,9 @@ public class MainMenu : MonoBehaviour
     [Header("Scenes")]
     public string gameScene = "MainScene";
 
+    [Header("Title Screen")]
+    public GameObject menuButtons;     // the MenuButtons group, hidden while the Controls page is open
+
     [Header("Controls Page")]
     public GameObject controlsPanel;   // full-screen panel with the text and a Back button
     public TMP_Text controlsText;
@@ -29,7 +32,7 @@ public class MainMenu : MonoBehaviour
     void Start()
     {
         Time.timeScale = 1f; // in case we arrive from a frozen game screen
-        if (controlsPanel != null) controlsPanel.SetActive(false);
+        HideControls();
         if (messageText != null) messageText.gameObject.SetActive(false);
     }
 
@@ -64,6 +67,7 @@ public class MainMenu : MonoBehaviour
     {
         if (controlsPanel == null) return;
         controlsPanel.SetActive(true);
+        if (menuButtons != null) menuButtons.SetActive(false);
         if (controlsText != null)
         {
             controlsText.text = Briefing.Build(storyText, catNipGoal, marketFishNeeded, fishPerShield,
@@ -74,6 +78,7 @@ public class MainMenu : MonoBehaviour
     public void HideControls()
     {
         if (controlsPanel != null) controlsPanel.SetActive(false);
+        if (menuButtons != null) menuButtons.SetActive(true);
     }
 
     public void ExitGame()
