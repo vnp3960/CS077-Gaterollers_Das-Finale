@@ -141,17 +141,21 @@ public class ScoreKeeper : MonoBehaviour
     }
 
     // The fish decide: enough fish brings the gold Market beacon too
+    // The fish decide the ending: enough fish brings the Market beacon, otherwise the Orphanage
     void SendBeacons()
     {
-        bool marketOpen = mission.CanEnterMarket(cargo.Count(ItemType.FishSnack));
-
-        if (marketOpen && marketBeaconPrefab != null)
-            marketBeacon = Instantiate(marketBeaconPrefab, new Vector3(beaconX, marketBeaconY, 0f), Quaternion.identity);
-        if (orphanageBeaconPrefab != null)
-            orphanageBeacon = Instantiate(orphanageBeaconPrefab, new Vector3(beaconX, orphanageBeaconY, 0f), Quaternion.identity);
-
-        if (marketOpen) ShowMessage("Gold = Catmerica Market   Green = Settaria Orphanage");
-        else ShowMessage("Green = Settaria Orphanage   (Market needs " + marketFishNeeded + " fish)");
+        if (mission.CanEnterMarket(cargo.Count(ItemType.FishSnack)))
+        {
+            if (marketBeaconPrefab != null)
+                marketBeacon = Instantiate(marketBeaconPrefab, new Vector3(beaconX, marketBeaconY, 0f), Quaternion.identity);
+            ShowMessage("The Catmerica Market will trade! Fly into the gold beacon");
+        }
+        else
+        {
+            if (orphanageBeaconPrefab != null)
+                orphanageBeacon = Instantiate(orphanageBeaconPrefab, new Vector3(beaconX, orphanageBeaconY, 0f), Quaternion.identity);
+            ShowMessage("Not enough fish for the Market. Fly into the green beacon");
+        }
     }
 
     public void ShowMessage(string msg)
