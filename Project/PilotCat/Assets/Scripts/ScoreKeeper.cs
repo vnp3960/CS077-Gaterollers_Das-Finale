@@ -88,17 +88,7 @@ public class ScoreKeeper : MonoBehaviour
     {
         PlayerMover player = FindFirstObjectByType<PlayerMover>();
         int shieldCost = player != null ? player.fishPerShield : 3;
-
-        return "<size=130%><b>MISSION BRIEFING</b></size>\n"
-            + briefingText + "\n\n"
-            + "<b>CONTROLS</b>\n"
-            + "W A S D or Arrows: fly      Space: shoot\n"
-            + "E: spend " + shieldCost + " fish for a shield      Tab: check your cargo\n\n"
-            + "<b>ENDINGS</b>\n"
-            + "<color=#FFD54A>Catmerica Market</color>: carry " + marketFishNeeded + "+ fish when your hold fills (" + goal + " Cat Nip). Score x2\n"
-            + "<color=#66DD66>Settaria Orphanage</color>: fewer than " + marketFishNeeded + " fish when your hold fills\n"
-            + "<color=#FF6666>Shot Down</color>: hit a Watch Dog without a shield\n\n"
-            + "<size=120%><b>Press Space to take off</b></size>";
+        return Briefing.Build(briefingText, goal, marketFishNeeded, shieldCost, "Press Space to take off");
     }
 
     void UpdateHud()
