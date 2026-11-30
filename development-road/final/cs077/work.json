@@ -125,10 +125,10 @@
     "evidence": {},
     "dailyDraft": {
       "meeting": "CS077-2026-11-30",
-      "worked": "updated GDD\nchecking status on art with Kevin\nDevelopment of characters dialogs",
-      "next": "",
+      "worked": "updated GDD\nchecking status on art with Kevin\nInitial development of characters dialogs",
+      "next": "Continue character dialogs and development.",
       "blocker": "",
-      "evidence": "CS077-Gaterollers_Das-Finale/Evidence /CS077_PILOT_CAT_GDD.md"
+      "evidence": "CS077-Gaterollers_Das-Finale/Evidence /CS077_PILOT_CAT_GDD.md and CS077-Gaterollers_Das-Finale/Evidence/Character Dialogs&Scripts /script.md"
     },
     "requirements": [
       {
@@ -223,7 +223,7 @@
         "owner": "Vinh Khang Nguyen Pham",
         "due": "2026-11-18T23:59",
         "done": true,
-        "result": "",
+        "result": "Character Dialogs",
         "description": "Understanding of the world's story",
         "nodeId": "a8ea11a7-c709-4734-9c37-7f1644dc02ac",
         "dependsOn": []
@@ -296,6 +296,22 @@
             "due": "2026-11-18T23:59",
             "done": false,
             "result": ""
+          }
+        ]
+      },
+      {
+        "date": "2026-11-30",
+        "revision": 1,
+        "worked": "updated GDD\nchecking status on art with Kevin\nInitial development of characters dialogs",
+        "next": "Continue character dialogs and development.",
+        "blocker": "",
+        "evidence": "CS077-Gaterollers_Das-Finale/Evidence /CS077_PILOT_CAT_GDD.md and CS077-Gaterollers_Das-Finale/Evidence/Character Dialogs&Scripts /script.md",
+        "tasks": [
+          {
+            "title": "Storyboard",
+            "due": "2026-11-18T23:59",
+            "done": true,
+            "result": "Character Dialogs"
           }
         ]
       }
@@ -421,8 +437,8 @@
         "title": "Storyboard",
         "owner": "Vinh Khang Nguyen Pham",
         "due": "2026-11-18T23:59",
-        "done": false,
-        "result": "",
+        "done": true,
+        "result": "Character Dialogs",
         "description": "Understanding of the world's story",
         "nodeId": "a8ea11a7-c709-4734-9c37-7f1644dc02ac",
         "dependsOn": []
