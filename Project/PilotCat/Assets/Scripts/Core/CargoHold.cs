@@ -8,10 +8,14 @@ namespace PilotCat.Core
     // Plain C# (not a MonoBehaviour), so tests can run it without a scene.
     public class CargoHold
     {
+        // Use as a capacity to mean "no limit"
+        public const int Unlimited = int.MaxValue;
+
         private readonly Dictionary<ItemType, int> counts = new Dictionary<ItemType, int>();
         private readonly Dictionary<ItemType, int> capacities = new Dictionary<ItemType, int>();
 
-        public CargoHold(int catNipCapacity = 50, int fishCapacity = 3)
+        // Cat Nip is capped (a full hold calls the beacons); Fish Snacks have no limit
+        public CargoHold(int catNipCapacity = 50, int fishCapacity = Unlimited)
         {
             capacities[ItemType.CatNip] = catNipCapacity;
             capacities[ItemType.FishSnack] = fishCapacity;
@@ -21,6 +25,7 @@ namespace PilotCat.Core
         // Inspect
         public int Count(ItemType item) => counts[item];
         public int Capacity(ItemType item) => capacities[item];
+        public bool HasLimit(ItemType item) => capacities[item] != Unlimited;
         public bool IsFull(ItemType item) => counts[item] >= capacities[item];
 
         // Add: refused (returns false, nothing changes) if the amount
@@ -28,7 +33,8 @@ namespace PilotCat.Core
         public bool TryAdd(ItemType item, int amount = 1)
         {
             if (amount <= 0) return false;
-            if (counts[item] + amount > capacities[item]) return false;
+            // Written as "space left" so a no-limit item can't overflow
+            if (amount > capacities[item] - counts[item]) return false;
             counts[item] += amount;
             return true;
         }

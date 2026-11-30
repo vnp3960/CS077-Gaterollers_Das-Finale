@@ -22,22 +22,28 @@ public class PlayerMover : MonoBehaviour
     [Range(0f, 3f)] public float pickupVolume = 2f;
 
     [Header("Fish Shield")]
+    public int fishPerShield = 3;     // fish spent for one shield
     public GameObject shieldVisual;   // optional bubble shown while the shield is up
     bool shieldUp;
 
     [Header("Debug")]
     public bool invulnerable = false;   // tick to fly through Watch Dogs while testing
     public int startingCatNip = 0;      // Cat Nip already in the hold at takeoff (Editor only)
+    public int startingFish = 0;        // Fish Snacks already in the hold at takeoff (Editor only)
 
     void Start()
     {
         SetShield(false);
 
-        // Debug: start with Cat Nip already in the hold (only works in the Editor)
-        if (Application.isEditor && startingCatNip > 0)
+        // Debug: start with cargo already in the hold (only works in the Editor)
+        if (Application.isEditor)
         {
-            int amount = Mathf.Min(startingCatNip, ScoreKeeper.cargo.Capacity(ItemType.CatNip));
-            ScoreKeeper.cargo.TryAdd(ItemType.CatNip, amount);
+            if (startingCatNip > 0)
+            {
+                int amount = Mathf.Min(startingCatNip, ScoreKeeper.cargo.Capacity(ItemType.CatNip));
+                ScoreKeeper.cargo.TryAdd(ItemType.CatNip, amount);
+            }
+            if (startingFish > 0) ScoreKeeper.cargo.TryAdd(ItemType.FishSnack, startingFish);
         }
     }
 
@@ -66,7 +72,7 @@ public class PlayerMover : MonoBehaviour
             if (pickupAudio != null && shootSound != null) pickupAudio.PlayOneShot(shootSound, shootVolume);
         }
 
-        // E eats a full fish hold for a one-hit shield
+        // E spends fish for a one-hit shield
         if (Input.GetKeyDown(KeyCode.E)) EatFish();
     }
 
@@ -74,12 +80,10 @@ public class PlayerMover : MonoBehaviour
     {
         if (shieldUp) { Say("Shield already up!"); return; }
 
-        // A shield costs a full fish hold (3 by default)
-        int needed = ScoreKeeper.cargo.Capacity(ItemType.FishSnack);
         int have = ScoreKeeper.cargo.Count(ItemType.FishSnack);
-        if (!ScoreKeeper.cargo.TryRemove(ItemType.FishSnack, needed))
+        if (!ScoreKeeper.cargo.TryRemove(ItemType.FishSnack, fishPerShield))
         {
-            Say("Need " + needed + " fish! (" + have + "/" + needed + ")");
+            Say("Need " + fishPerShield + " fish! (" + have + "/" + fishPerShield + ")");
             return;
         }
         SetShield(true);
@@ -120,10 +124,12 @@ public class PlayerMover : MonoBehaviour
         }
         else if (other.CompareTag("FishSnack"))
         {
-            if (!ScoreKeeper.cargo.TryAdd(ItemType.FishSnack)) { Say("Fish hold full! Press E for a shield"); return; }
+            // No limit on fish
+            ScoreKeeper.cargo.TryAdd(ItemType.FishSnack);
             PlayPickup();
             Destroy(other.gameObject);
-            if (ScoreKeeper.cargo.IsFull(ItemType.FishSnack)) Say("Shield ready! Press E");
+            if (ScoreKeeper.cargo.Count(ItemType.FishSnack) == ScoreKeeper.mission.MarketFishNeeded)
+                Say("Market unlocked! Keep your fish to trade there");
         }
         else if (other.CompareTag("Hazard"))
         {

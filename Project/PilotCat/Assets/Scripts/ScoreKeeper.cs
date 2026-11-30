@@ -22,7 +22,6 @@ public class ScoreKeeper : MonoBehaviour
 
     [Header("Cargo")]
     public int goal = 50;          // Cat Nip hold size; a full hold calls the beacons
-    public int fishCapacity = 3;
     public TMP_Text cargoPanel;    // shown while Tab is held
     public TMP_Text messageText;   // short pop-ups like "Hold full!"
     public float messageTime = 1.5f;
@@ -35,6 +34,7 @@ public class ScoreKeeper : MonoBehaviour
         "Duke, the Watch Dogs are patrolling the Catlantic tonight.\nFill your hold with 50 bags of Cat Nip, then choose your drop.";
 
     [Header("Extraction")]
+    public int marketFishNeeded = 3;          // fish Duke must carry for the Market to trade
     public GameObject marketBeaconPrefab;     // gold, high
     public GameObject orphanageBeaconPrefab;  // green, low
     public float beaconX = 12f;
@@ -60,8 +60,8 @@ public class ScoreKeeper : MonoBehaviour
     void Awake()
     {
         instance = this;
-        cargo = new CargoHold(goal, fishCapacity); // fresh, empty hold every load
-        mission = new MissionMachine();            // every load starts at Briefing
+        cargo = new CargoHold(goal);                    // fresh hold every load; fish have no limit
+        mission = new MissionMachine(marketFishNeeded); // every load starts at Briefing
     }
 
     void Start()
@@ -95,10 +95,12 @@ public class ScoreKeeper : MonoBehaviour
             return;
         }
 
+        int fish = cargo.Count(ItemType.FishSnack);
+
         if (scoreText != null)
         {
             scoreText.text = catNip + " / " + goal
-                + "   Fish: " + cargo.Count(ItemType.FishSnack) + " / " + cargo.Capacity(ItemType.FishSnack)
+                + "   Fish: " + fish
                 + "   Kills: " + kills;
         }
 
@@ -110,8 +112,8 @@ public class ScoreKeeper : MonoBehaviour
             if (show)
             {
                 cargoPanel.text = "CARGO HOLD\n"
-                    + "Cat Nip  " + cargo.Count(ItemType.CatNip) + " / " + cargo.Capacity(ItemType.CatNip) + "\n"
-                    + "Fish Snacks  " + cargo.Count(ItemType.FishSnack) + " / " + cargo.Capacity(ItemType.FishSnack);
+                    + "Cat Nip  " + catNip + " / " + cargo.Capacity(ItemType.CatNip) + "\n"
+                    + "Fish Snacks  " + fish;
             }
         }
 
@@ -125,7 +127,7 @@ public class ScoreKeeper : MonoBehaviour
         // Full hold: Flying -> ExtractionReady
         mission.CheckHold(catNip, goal);
 
-        // Extraction: send both beacons (and again if both were missed)
+        // Extraction: send the beacons (and again if all were missed)
         if (mission.State == MissionState.ExtractionReady && marketBeacon == null && orphanageBeacon == null)
         {
             SendBeacons();
@@ -138,13 +140,18 @@ public class ScoreKeeper : MonoBehaviour
         }
     }
 
+    // The fish decide: enough fish brings the gold Market beacon too
     void SendBeacons()
     {
-        if (marketBeaconPrefab != null)
+        bool marketOpen = mission.CanEnterMarket(cargo.Count(ItemType.FishSnack));
+
+        if (marketOpen && marketBeaconPrefab != null)
             marketBeacon = Instantiate(marketBeaconPrefab, new Vector3(beaconX, marketBeaconY, 0f), Quaternion.identity);
         if (orphanageBeaconPrefab != null)
             orphanageBeacon = Instantiate(orphanageBeaconPrefab, new Vector3(beaconX, orphanageBeaconY, 0f), Quaternion.identity);
-        ShowMessage("Gold = Catmerica Market   Green = Settaria Orphanage");
+
+        if (marketOpen) ShowMessage("Gold = Catmerica Market   Green = Settaria Orphanage");
+        else ShowMessage("Green = Settaria Orphanage   (Market needs " + marketFishNeeded + " fish)");
     }
 
     public void ShowMessage(string msg)
@@ -158,7 +165,13 @@ public class ScoreKeeper : MonoBehaviour
     // Called by PlayerMover when Duke touches a beacon
     public void Deliver(MissionState ending)
     {
-        if (!mission.TryChange(ending)) return; // refused, e.g. already shot down
+        if (!mission.TryDeliver(ending, cargo.Count(ItemType.FishSnack)))
+        {
+            // Spent fish on a shield after the Market beacon arrived
+            if (ending == MissionState.MarketDelivery && mission.State == MissionState.ExtractionReady)
+                ShowMessage("The Market wants " + marketFishNeeded + " fish!");
+            return;
+        }
         ShowEnd(ending == MissionState.MarketDelivery ? marketEndingText : orphanageEndingText);
     }
 

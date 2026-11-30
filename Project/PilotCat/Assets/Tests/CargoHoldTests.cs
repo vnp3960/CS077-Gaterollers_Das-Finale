@@ -43,7 +43,7 @@ public class CargoHoldTests
         Assert.AreEqual(0, hold.Count(ItemType.CatNip));
     }
 
-    // Boundary: a shield needs all 3 fish; 2 isn't enough
+    // Boundary: a shield needs 3 fish; 2 isn't enough
     [Test]
     public void UseShield_WithTwoFish_IsRefused_NothingChanges()
     {
@@ -53,7 +53,7 @@ public class CargoHoldTests
         Assert.AreEqual(2, hold.Count(ItemType.FishSnack));
     }
 
-    // Normal: with 3 fish, using the shield empties the fish hold
+    // Normal: with 3 fish, using the shield spends all 3
     [Test]
     public void UseShield_WithThreeFish_UsesAllThree()
     {
@@ -61,5 +61,17 @@ public class CargoHoldTests
         hold.TryAdd(ItemType.FishSnack, 3);
         Assert.IsTrue(hold.TryRemove(ItemType.FishSnack, 3));
         Assert.AreEqual(0, hold.Count(ItemType.FishSnack));
+    }
+
+    // Normal: Fish Snacks have no limit
+    [Test]
+    public void FishSnacks_HaveNoLimit()
+    {
+        var hold = new CargoHold();
+        for (int i = 0; i < 100; i++)
+            Assert.IsTrue(hold.TryAdd(ItemType.FishSnack), "fish " + (i + 1) + " should fit");
+        Assert.AreEqual(100, hold.Count(ItemType.FishSnack));
+        Assert.IsFalse(hold.HasLimit(ItemType.FishSnack));
+        Assert.IsFalse(hold.IsFull(ItemType.FishSnack));
     }
 }

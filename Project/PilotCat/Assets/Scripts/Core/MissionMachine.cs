@@ -8,6 +8,14 @@ namespace PilotCat.Core
     {
         public MissionState State { get; private set; } = MissionState.Briefing;
 
+        // Fish Snacks Duke must be carrying for the Catmerica Market to trade with him
+        public int MarketFishNeeded { get; }
+
+        public MissionMachine(int marketFishNeeded = 3)
+        {
+            MarketFishNeeded = marketFishNeeded;
+        }
+
         public bool IsOver =>
             State == MissionState.MarketDelivery ||
             State == MissionState.OrphanageDrop ||
@@ -45,6 +53,17 @@ namespace PilotCat.Core
             if (State == MissionState.Flying && catNip >= goal)
                 return TryChange(MissionState.ExtractionReady);
             return false;
+        }
+
+        // The Market only trades with a pilot carrying enough fish
+        public bool CanEnterMarket(int fish) => fish >= MarketFishNeeded;
+
+        // Deliver to a beacon. The Market also checks the fish; the Orphanage takes anyone.
+        public bool TryDeliver(MissionState ending, int fish)
+        {
+            if (ending != MissionState.MarketDelivery && ending != MissionState.OrphanageDrop) return false;
+            if (ending == MissionState.MarketDelivery && !CanEnterMarket(fish)) return false;
+            return TryChange(ending);
         }
 
         // Market delivery doubles the score; the orphanage drop doesn't

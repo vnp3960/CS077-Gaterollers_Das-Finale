@@ -10,6 +10,13 @@ public class MissionMachineTests
         return m;
     }
 
+    MissionMachine Extraction()
+    {
+        var m = Flying();
+        m.CheckHold(50, 50);
+        return m;
+    }
+
     // Normal: a new mission starts at Briefing and can take off
     [Test]
     public void NewMission_StartsInBriefing_ThenFlies()
@@ -46,19 +53,39 @@ public class MissionMachineTests
     {
         var m = Flying();
         m.TryChange(MissionState.ShotDown);
-        Assert.IsFalse(m.TryChange(MissionState.OrphanageDrop));
+        Assert.IsFalse(m.TryDeliver(MissionState.OrphanageDrop, 10));
         Assert.AreEqual(MissionState.ShotDown, m.State);
         Assert.IsTrue(m.IsOver);
     }
 
-    // Normal: both endings are reachable from ExtractionReady
+    // Normal: both endings are reachable from ExtractionReady with enough fish
     [Test]
     public void ExtractionReady_CanReachEitherEnding()
     {
-        var a = Flying(); a.CheckHold(50, 50);
-        var b = Flying(); b.CheckHold(50, 50);
-        Assert.IsTrue(a.TryChange(MissionState.MarketDelivery));
-        Assert.IsTrue(b.TryChange(MissionState.OrphanageDrop));
+        var a = Extraction();
+        var b = Extraction();
+        Assert.IsTrue(a.TryDeliver(MissionState.MarketDelivery, 3));
+        Assert.IsTrue(b.TryDeliver(MissionState.OrphanageDrop, 0));
+    }
+
+    // Boundary: the Market refuses 2 fish and accepts 3
+    [Test]
+    public void Market_2FishRefused_3FishAccepted()
+    {
+        var m = Extraction();
+        Assert.IsFalse(m.TryDeliver(MissionState.MarketDelivery, 2));
+        Assert.AreEqual(MissionState.ExtractionReady, m.State);
+        Assert.IsTrue(m.TryDeliver(MissionState.MarketDelivery, 3));
+        Assert.AreEqual(MissionState.MarketDelivery, m.State);
+    }
+
+    // Normal: the Orphanage takes Duke with no fish at all
+    [Test]
+    public void Orphanage_NeedsNoFish()
+    {
+        var m = Extraction();
+        Assert.IsTrue(m.TryDeliver(MissionState.OrphanageDrop, 0));
+        Assert.AreEqual(MissionState.OrphanageDrop, m.State);
     }
 
     // Normal: market doubles the score, orphanage doesn't

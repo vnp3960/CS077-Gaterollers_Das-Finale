@@ -288,9 +288,11 @@ MonoBehaviour:
   shootVolume: 0.228
   pickupSound: {fileID: 8300000, guid: 652b1905e593d7c46bc8606cf226ab99, type: 3}
   pickupVolume: 2.5
+  fishPerShield: 3
   shieldVisual: {fileID: 139321232}
   invulnerable: 1
   startingCatNip: 49
+  startingFish: 5
 --- !u!82 &13482371
 AudioSource:
   m_ObjectHideFlags: 0
@@ -2973,7 +2975,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScoreKeeper
   scoreText: {fileID: 1283962680}
   goal: 50
-  fishCapacity: 3
   cargoPanel: {fileID: 1600845052}
   messageText: {fileID: 1801451937}
   messageTime: 1.5
@@ -2981,6 +2982,7 @@ MonoBehaviour:
   briefingText: 'Duke, the Watch Dogs are patrolling the Catlantic tonight.
 
     Fill your hold with 50 bags of Cat Nip, then choose your drop.'
+  marketFishNeeded: 3
   marketBeaconPrefab: {fileID: 1254587206490196999, guid: 212a391c0fb76fb46b0cfc6f7aeb4472, type: 3}
   orphanageBeaconPrefab: {fileID: 1254587206490196999, guid: f176e5fb7e54af844a405bdb09cafdf7, type: 3}
   beaconX: 12
