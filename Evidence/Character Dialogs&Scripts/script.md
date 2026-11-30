@@ -1,0 +1,4 @@
+| Start |
+| Duke: |
+| Madison: |
+| Rogue: |
