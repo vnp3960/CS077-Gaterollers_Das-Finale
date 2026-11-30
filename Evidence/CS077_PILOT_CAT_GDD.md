@@ -35,7 +35,7 @@
 The game features **Duke "Pilot Cat"**, an ace aviator flying his biplane (*The Viridescent Claw*) across the **Catlantic**. Duke flies freely around the screen while Cat Nip supplies and Watch Dogs Order balloons stream in from the right over a slowly drifting sky.
 
 ### 1.2 Story & Lore
-Duke, also known as Pilot Cat, is one of the most infamous felines in **Catlandia**. Under the tutelage of the legendary ace "Trigger" from Strangereal, Duke became an expert aviator. He now operates as an international Cat Nip smuggler, flying across the Catlantic into **Catmerica**.
+Duke, also known as Pilot Cat, is one of the most infamous felines in **Catlandia**. Under the tutelage of the legendary ace "Trigger" from Strangereal, Duke became an expert aviator. He now operates as an international Cat Nip smuggler, flying across the Catlantic into **K-9topia**.
 
 Despite being relentlessly pursued by the **Watch Dogs Order** and the **International Cat Police**, Duke stays true to his feline roots.
 
@@ -55,12 +55,14 @@ Despite being relentlessly pursued by the **Watch Dogs Order** and the **Interna
 | **Settaria** | World | The fictional world containing all continents and oceans |
 | **Catlandia** | Continent | Duke's home continent and primary base |
 | **Catlantic** | Environment | The vast ocean Duke navigates |
-| **Catmerica** | Destination | Territory Duke flies into during his operations |
-| **Viridescent Claw** | Vehicle | Duke's custom vintage biplane |
+| **K-9topia** | Destination | Territory Duke flies into during his operations |
+| **Duke the Pilot Cat** | Protagonist | The player, main character |
+| **Golden Claw** | Vehicle | Duke's custom vintage biplane |
 | **Cat Nip** | Collectible | The valuable resource central to the story |
-| **Watch Dogs Order** | Enemy | International police authority pursuing Duke |
-| **International Cat Police** | Enemy Faction | Another authority pursuing Duke |
-| **Trigger** | Character | Legendary ace who trained Duke |
+| **Watch Dogs Order** | Enemy Faction | International police authority pursuing Duke |
+| **Rogue the Pirate Cat** | Antagonist | Duke's old friend from early age, reduced to a malicious entity due to jealousy and greed |
+| **Madison the Golden Retriever** | Support | Duke's most trustworthy ally |
+| **Trigger/3 Strikes** | Background Support | Legendary ace who trained Duke |
 
 ---
 
