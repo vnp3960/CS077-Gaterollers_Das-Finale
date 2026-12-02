@@ -4,18 +4,15 @@ using UnityEngine.UI;
 using TMPro;
 
 // Runs the boss fight that starts after either delivery.
-// Put this on an empty object in MainScene and drag the boss model into Boss Model.
-// It builds BossDogg, the "BOSS INCOMING" warning, the player's hearts and the
-// boss health bar by itself at runtime, so there's nothing else to set up.
+// Put this on an empty object in MainScene and drag your BossDogg prefab into Boss Prefab.
+// The boss is your prefab (model, material, rotation, size and collider are all set there).
+// The "BOSS INCOMING" warning, the player's hearts and the boss health bar are built here at runtime.
 public class BossFight : MonoBehaviour
 {
     public static BossFight instance;
 
-    [Header("Boss Look")]
-    public GameObject bossModel;               // drag the Watch Dog boss FBX here
-    public Texture2D bossTexture;              // optional: the boss colour texture, if the model shows up untextured
-    public Vector3 bossModelRotation = new Vector3(-90f, 180f, 0f); // same facing as the Watch Dogs; can be changed live in Play mode
-    public float bossSize = 4f;                // his longest side; Watch Dogs are about 1.9
+    [Header("Boss")]
+    public BossDogg bossPrefab;                // your BossDogg prefab (model + Box Collider + BossDogg script)
     public string bossName = "BOSSDOGG";
 
     [Header("Arena")]
@@ -94,7 +91,7 @@ public class BossFight : MonoBehaviour
         if (running) return;
         running = true;
 
-        player = FindFirstObjectByType<PlayerMover>();
+        player = FindAnyObjectByType<PlayerMover>();
         StopSpawnersAndClear();
         BuildUI();
         StartCoroutine(Intro());
@@ -111,6 +108,15 @@ public class BossFight : MonoBehaviour
         {
             player.BeginBossFight(playerHearts);
             player.GlideTo(new Vector3(playerStart.x, playerStart.y, z), introTime * 0.6f);
+        }
+
+        if (bossPrefab == null)
+        {
+            Debug.LogWarning("BossFight: no Boss Prefab assigned, skipping the boss");
+            if (uiRoot != null) uiRoot.SetActive(false);
+            if (player != null) player.EndBossIntro();
+            if (ScoreKeeper.instance != null) ScoreKeeper.instance.BossDefeated();
+            yield break;
         }
 
         boss = SpawnBoss(new Vector3(bossX, riseFromY, z));
@@ -132,14 +138,14 @@ public class BossFight : MonoBehaviour
     // Cat Nip and Watch Dogs stop; Fish Snacks keep coming so the player can make shields
     void StopSpawnersAndClear()
     {
-        foreach (Spawner s in FindObjectsByType<Spawner>(FindObjectsSortMode.None))
+        foreach (Spawner s in FindObjectsByType<Spawner>())
         {
             bool isFish = s.prefab != null && s.prefab.CompareTag("FishSnack");
             if (!isFish) s.enabled = false;
         }
 
         // Clear everything still scrolling (Watch Dogs, Cat Nip, beacons) except fish
-        foreach (ScrollLeft mover in FindObjectsByType<ScrollLeft>(FindObjectsSortMode.None))
+        foreach (ScrollLeft mover in FindObjectsByType<ScrollLeft>())
         {
             if (!mover.CompareTag("FishSnack")) Destroy(mover.gameObject);
         }
@@ -147,73 +153,10 @@ public class BossFight : MonoBehaviour
 
     BossDogg SpawnBoss(Vector3 pos)
     {
-        GameObject root = new GameObject(bossName);
-        root.transform.position = pos;
-
-        Transform model;
-        if (bossModel != null)
-        {
-            model = Instantiate(bossModel, root.transform).transform;
-        }
-        else
-        {
-            // No model assigned: a big box stands in so the fight still works
-            model = GameObject.CreatePrimitive(PrimitiveType.Cube).transform;
-            model.SetParent(root.transform, false);
-            model.localScale = new Vector3(2f, 1f, 1f);
-        }
-        model.localPosition = Vector3.zero;
-        model.localRotation = Quaternion.Euler(bossModelRotation);
-
-        // The script adds its own collider, so remove any that came with the model
-        foreach (Collider c in model.GetComponentsInChildren<Collider>()) Destroy(c);
-
-        if (bossTexture != null) ApplyTexture(model);
-
-        // Scale the model so its longest side is bossSize, and centre it on the root
-        Bounds b = ModelBounds(model, pos);
-        float longest = Mathf.Max(b.size.x, b.size.y);
-        float k = longest > 0.0001f ? bossSize / longest : 1f;
-        model.localScale *= k;
-        Vector3 newCenter = pos + (b.center - pos) * k;
-        model.position += pos - newCenter;
-        Vector3 size = b.size * k;
-
-        // Trigger collider a bit smaller than the model, so hits feel fair
-        BoxCollider box = root.AddComponent<BoxCollider>();
-        box.isTrigger = true;
-        box.center = Vector3.zero;
-        box.size = new Vector3(size.x * 0.85f, size.y * 0.85f, Mathf.Max(size.z, 2f));
-
-        BossDogg dogg = root.AddComponent<BossDogg>();
-        dogg.Setup(this, model, player != null ? player.transform : null);
+        BossDogg dogg = Instantiate(bossPrefab, pos, bossPrefab.transform.rotation);
+        dogg.name = bossName;
+        dogg.Setup(this, player != null ? player.transform : null);
         return dogg;
-    }
-
-    static Bounds ModelBounds(Transform model, Vector3 fallbackCenter)
-    {
-        Renderer[] rs = model.GetComponentsInChildren<Renderer>();
-        if (rs.Length == 0) return new Bounds(fallbackCenter, Vector3.one);
-        Bounds b = rs[0].bounds;
-        for (int i = 1; i < rs.Length; i++) b.Encapsulate(rs[i].bounds);
-        return b;
-    }
-
-    void ApplyTexture(Transform model)
-    {
-        Shader lit = Shader.Find("Universal Render Pipeline/Lit");
-        foreach (Renderer r in model.GetComponentsInChildren<Renderer>())
-        {
-            Material[] mats = r.materials;
-            for (int i = 0; i < mats.Length; i++)
-            {
-                Material m = lit != null ? new Material(lit) : new Material(mats[i]);
-                if (m.HasProperty("_BaseMap")) m.SetTexture("_BaseMap", bossTexture);
-                if (m.HasProperty("_MainTex")) m.SetTexture("_MainTex", bossTexture);
-                mats[i] = m;
-            }
-            r.materials = mats;
-        }
     }
 
     // ---------- Called by BossDogg ----------
@@ -274,7 +217,7 @@ public class BossFight : MonoBehaviour
 
     public void ClearBossBullets()
     {
-        foreach (BossBullet b in FindObjectsByType<BossBullet>(FindObjectsSortMode.None)) Destroy(b.gameObject);
+        foreach (BossBullet b in FindObjectsByType<BossBullet>()) Destroy(b.gameObject);
     }
 
     public void BossDefeated()
@@ -326,7 +269,7 @@ public class BossFight : MonoBehaviour
         Canvas canvas = null;
         if (ScoreKeeper.instance != null && ScoreKeeper.instance.scoreText != null)
             canvas = ScoreKeeper.instance.scoreText.canvas;
-        if (canvas == null) canvas = FindFirstObjectByType<Canvas>();
+        if (canvas == null) canvas = FindAnyObjectByType<Canvas>();
         if (canvas == null) { Debug.LogWarning("BossFight: no Canvas found for the boss UI"); return; }
 
         uiRoot = NewUI("BossFightUI", canvas.rootCanvas.transform);

@@ -3,19 +3,23 @@ using System.Collections.Generic;
 using UnityEngine;
 using PilotCat.Core;
 
-// BossDogg himself. BossFight builds him at runtime and adds this script, so there
-// is no prefab to set up: all the tuning lives on the BossFight object.
+// BossDogg himself. Put this on the root of your boss prefab, with the boss model as a child.
+// His hitbox is whatever colliders you give the prefab: a Box Collider, or a Mesh Collider
+// on the model so the model itself is the hitbox. They're all made triggers when he spawns.
+// The fight tuning (health, speed, shooting) lives on the BossFight object.
 // He rises in, stays on the right, dodges the player's bullets, fires aimed
 // streams of bullets, flashes when hit and blows up when beaten.
 public class BossDogg : MonoBehaviour
 {
+    [Tooltip("The boss model (the child). Leave empty to use the first child.")]
+    public Transform model;
+
     enum Phase { Rising, Fighting, Dying }
     Phase phase = Phase.Rising;
 
     BossFight fight;
-    Transform model;
     Transform player;
-    BoxCollider box;
+    Collider[] hitboxes;
     Health health;
 
     Vector3 modelBasePos;
@@ -31,17 +35,25 @@ public class BossDogg : MonoBehaviour
     public float HealthFraction => health.Fraction;
     bool IsEnraged => health.Fraction <= 0.5f;
 
-    public void Setup(BossFight owner, Transform bossModel, Transform playerTransform)
+    public void Setup(BossFight owner, Transform playerTransform)
     {
         fight = owner;
-        model = bossModel;
         player = playerTransform;
-        box = GetComponent<BoxCollider>();
+        // Every collider on the prefab is part of his hitbox
+        hitboxes = GetComponentsInChildren<Collider>();
+        foreach (Collider c in hitboxes)
+        {
+            MeshCollider mc = c as MeshCollider;
+            if (mc != null) mc.convex = true; // a Mesh Collider can only be a trigger when it's Convex
+            c.isTrigger = true;
+        }
+        if (hitboxes.Length == 0) Debug.LogWarning("BossDogg: the prefab has no collider, so bullets can't hit him");
         health = new Health(fight.bossHealth);
-        modelBasePos = model.localPosition;
+        if (model == null && transform.childCount > 0) model = transform.GetChild(0);
+        if (model != null) modelBasePos = model.localPosition;
 
         // Remember each material's colour so hit flashes can put it back
-        foreach (Renderer r in model.GetComponentsInChildren<Renderer>())
+        foreach (Renderer r in GetComponentsInChildren<Renderer>())
         {
             foreach (Material m in r.materials)
             {
@@ -77,6 +89,8 @@ public class BossDogg : MonoBehaviour
 
     void Update()
     {
+        if (fight == null) return; // not spawned by BossFight (e.g. a copy left in the scene)
+
         if (phase == Phase.Fighting)
         {
             float dt = Time.deltaTime;
@@ -103,11 +117,7 @@ public class BossDogg : MonoBehaviour
         }
 
         hitKick = Mathf.MoveTowards(hitKick, 0f, Time.deltaTime * 2f);
-        if (model != null)
-        {
-            model.localPosition = modelBasePos + Vector3.right * hitKick;
-            model.localRotation = Quaternion.Euler(fight.bossModelRotation); // lets you fix his facing live
-        }
+        if (model != null) model.localPosition = modelBasePos + Vector3.right * hitKick;
     }
 
     void LookForBullets()
@@ -115,13 +125,14 @@ public class BossDogg : MonoBehaviour
         if (dodgeTimer > 0f) return;
         if (bulletDecisions.Count > 200) bulletDecisions.Clear();
 
-        float halfH = box.size.y * 0.5f;
-        float y = transform.position.y;
+        Bounds hb = Hitbox();
+        float halfH = hb.extents.y;
+        float y = hb.center.y;
 
         foreach (Bullet b in FindObjectsByType<Bullet>())
         {
             Vector3 bp = b.transform.position;
-            float ahead = transform.position.x - bp.x;
+            float ahead = hb.center.x - bp.x;
             if (ahead <= 0f || ahead > fight.dodgeLookAhead) continue;   // behind him or still far away
             if (Mathf.Abs(bp.y - y) > halfH + 0.3f) continue;            // going to miss anyway
 
@@ -174,9 +185,20 @@ public class BossDogg : MonoBehaviour
         }
     }
 
+    // The front (left edge) of his hitbox
     Vector3 Muzzle()
     {
-        return transform.position + Vector3.left * (box.size.x * 0.5f);
+        Bounds b = Hitbox();
+        return new Vector3(b.min.x, b.center.y, transform.position.z);
+    }
+
+    // One bounding box around all his colliders (or his root, if he has none)
+    Bounds Hitbox()
+    {
+        if (hitboxes == null || hitboxes.Length == 0) return new Bounds(transform.position, Vector3.one);
+        Bounds b = hitboxes[0].bounds;
+        for (int i = 1; i < hitboxes.Length; i++) b.Encapsulate(hitboxes[i].bounds);
+        return b;
     }
 
     // ---------- Getting hit ----------
@@ -209,7 +231,8 @@ public class BossDogg : MonoBehaviour
         fight.ClearBossBullets();
 
         Vector3 start = transform.position;
-        Vector3 size = box.size;
+        Quaternion startRot = transform.rotation;
+        Vector3 size = Hitbox().size;
         float t = 0f;
         int pops = 0;
 
@@ -220,14 +243,14 @@ public class BossDogg : MonoBehaviour
             if (pops < 12 && t >= pops * 0.13f)
             {
                 pops++;
-                Vector3 p = transform.position + new Vector3(
+                Vector3 p = Hitbox().center + new Vector3(
                     Random.Range(-0.5f, 0.5f) * size.x,
                     Random.Range(-0.5f, 0.5f) * size.y,
                     0f);
                 fight.SpawnHitEffect(p);
             }
             transform.position = start + Vector3.down * (t * t * 2.2f);
-            transform.rotation = Quaternion.Euler(0f, 0f, -t * 14f);
+            transform.rotation = Quaternion.Euler(0f, 0f, -t * 14f) * startRot;
             yield return null;
         }
 
