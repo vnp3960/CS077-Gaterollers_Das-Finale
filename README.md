@@ -59,8 +59,8 @@
 
 | # | Requirement | Pts | Owner | Status |
 | :---: | :--- | :---: | :--- | :--- |
-| **R01** | **Working Project Foundation** | 150 | `Everyone` | `Pending` |
-| **R02** | **Save and Restore Progress** | 50 | `Luisa + Roman` | `Pending` |
+| **R01** | **Working Project Foundation** | 150 | `Everyone` | `Completed` |
+| **R02** | **Save and Restore Progress** | 50 | `Luisa + Roman` | `Completed` |
 | **R03** | **Branching Story or Mission State** | 75 | `Vinh` | `Pending` |
 | **R04** | **Settings That Persist** | 50 | `Luisa + Roman` | `Pending` |
 | **R05** | **Inventory or Structured Collection** | 75 | `Luisa + Roman` | `Pending` |
