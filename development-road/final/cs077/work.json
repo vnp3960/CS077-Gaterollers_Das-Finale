@@ -132,8 +132,8 @@
     },
     "dailyDraft": {
       "meeting": "CS077-2026-12-02",
-      "worked": "Updated task assignments\nStory progress update\nReadme and GDD update",
-      "next": "",
+      "worked": "Updated task assignments\nStory progress update\nReadme and GDD update\nRelease draft version on github",
+      "next": "update s",
       "blocker": "",
       "evidence": ""
     },
