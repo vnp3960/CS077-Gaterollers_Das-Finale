@@ -168,7 +168,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 5461320835613783329, guid: 315d164cf4fdd0b4dbc5a6ff921678ad, type: 3}
 --- !u!4 &4590578038367025585 stripped
