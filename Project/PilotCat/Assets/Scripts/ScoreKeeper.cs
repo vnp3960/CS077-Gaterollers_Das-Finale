@@ -29,7 +29,8 @@ public class ScoreKeeper : MonoBehaviour
 
     [Header("Briefing")]
     public GameObject briefingPanel;
-    [TextArea(3, 8)] public string briefingText =
+    [TextArea(3, 8)]
+    public string briefingText =
         "Duke, the Watch Dogs are patrolling the Catlantic tonight.\nFill your hold with Cat Nip and make your delivery.";
 
     [Header("Extraction")]
@@ -44,9 +45,11 @@ public class ScoreKeeper : MonoBehaviour
 
     [Header("Endings")]
     public GameObject winMessage;
-    [TextArea(2, 6)] public string marketEndingText =
+    [TextArea(2, 6)]
+    public string marketEndingText =
         "Delivery Complete!\nThe Catmerica market paid double.";
-    [TextArea(2, 6)] public string orphanageEndingText =
+    [TextArea(2, 6)]
+    public string orphanageEndingText =
         "Special Delivery!\nThe orphanages of Settaria eat well tonight.";
 
     [Header("End Sounds")]
@@ -83,7 +86,7 @@ public class ScoreKeeper : MonoBehaviour
     // Story text from the Inspector, then controls and endings built from the real settings
     string BuildBriefing()
     {
-        PlayerMover player = FindFirstObjectByType<PlayerMover>();
+        PlayerMover player = FindAnyObjectByType<PlayerMover>();
         int shieldCost = player != null ? player.fishPerShield : 3;
         return Briefing.Build(briefingText, goal, marketFishNeeded, shieldCost, "Press Space to take off");
     }

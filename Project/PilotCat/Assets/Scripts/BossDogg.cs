@@ -22,7 +22,7 @@ public class BossDogg : MonoBehaviour
     float hitKick;          // pushes the model back a little on each hit
     float dodgeTimer;
     float dodgeTargetY;
-    readonly Dictionary<int, bool> bulletDecisions = new Dictionary<int, bool>();
+    readonly Dictionary<Bullet, bool> bulletDecisions = new Dictionary<Bullet, bool>();
     readonly List<Material> mats = new List<Material>();
     readonly List<Color> baseColors = new List<Color>();
 
@@ -118,7 +118,7 @@ public class BossDogg : MonoBehaviour
         float halfH = box.size.y * 0.5f;
         float y = transform.position.y;
 
-        foreach (Bullet b in FindObjectsByType<Bullet>(FindObjectsSortMode.None))
+        foreach (Bullet b in FindObjectsByType<Bullet>())
         {
             Vector3 bp = b.transform.position;
             float ahead = transform.position.x - bp.x;
@@ -126,13 +126,12 @@ public class BossDogg : MonoBehaviour
             if (Mathf.Abs(bp.y - y) > halfH + 0.3f) continue;            // going to miss anyway
 
             // Decide once per bullet whether he reacts, so he isn't perfect
-            int id = b.GetInstanceID();
             bool willDodge;
-            if (!bulletDecisions.TryGetValue(id, out willDodge))
+            if (!bulletDecisions.TryGetValue(b, out willDodge))
             {
                 float chance = fight.dodgeChance + (IsEnraged ? 0.15f : 0f);
                 willDodge = Random.value < chance;
-                bulletDecisions[id] = willDodge;
+                bulletDecisions[b] = willDodge;
             }
             if (!willDodge) continue;
 
