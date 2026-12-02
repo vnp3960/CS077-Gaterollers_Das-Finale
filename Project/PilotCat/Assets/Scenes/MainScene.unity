@@ -292,8 +292,8 @@ MonoBehaviour:
   shieldVisual: {fileID: 139321232}
   hitRecoverTime: 1.2
   bossFightMaxX: 3
-  invulnerable: 0
-  startingCatNip: 0
+  invulnerable: 1
+  startingCatNip: 50
   startingFish: 0
 --- !u!82 &13482371
 AudioSource:
@@ -2397,8 +2397,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e944f4b813169ef43ad99901dcb4bf8f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossFight
-  bossModel: {fileID: 0}
-  bossTexture: {fileID: 0}
+  bossModel: {fileID: 919132149155446097, guid: 315d164cf4fdd0b4dbc5a6ff921678ad, type: 3}
+  bossTexture: {fileID: 2800000, guid: 1de0f2c41b36aee40a053eecba8dd5d2, type: 3}
   bossModelRotation: {x: -90, y: 180, z: 0}
   bossSize: 4
   bossName: BOSSDOGG
@@ -2424,9 +2424,9 @@ MonoBehaviour:
   bossBulletColor: {r: 1, g: 0.45, b: 0.1, a: 1}
   bossBulletPrefab: {fileID: 0}
   playerHearts: 3
-  hitEffect: {fileID: 0}
+  hitEffect: {fileID: 4136333051071567694, guid: 7270eabdb9f0e944498af779660eb526, type: 3}
   hitFlashColor: {r: 1, g: 0.35, b: 0.35, a: 1}
-  hitSound: {fileID: 0}
+  hitSound: {fileID: 8300000, guid: bab90fd43a1c65742aca349b8d2a9355, type: 3}
   hitVolume: 0.4
   defeatSound: {fileID: 0}
   warningSound: {fileID: 0}
