@@ -2397,10 +2397,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e944f4b813169ef43ad99901dcb4bf8f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossFight
-  bossModel: {fileID: 919132149155446097, guid: 315d164cf4fdd0b4dbc5a6ff921678ad, type: 3}
-  bossTexture: {fileID: 2800000, guid: 1de0f2c41b36aee40a053eecba8dd5d2, type: 3}
-  bossModelRotation: {x: -90, y: 180, z: 0}
-  bossSize: 4
+  bossPrefab: {fileID: 719711828959468178, guid: 09901765c6302c84fbc5f3249ae688e0, type: 3}
   bossName: BOSSDOGG
   bossX: 7.5
   bossMinY: -2.5
