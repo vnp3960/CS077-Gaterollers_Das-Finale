@@ -4,11 +4,11 @@ using UnityEngine;
 using PilotCat.Core;
 
 // BossDogg himself. Put this on the root of your boss prefab, with the boss model as a child.
-// Adding this script also adds a Box Collider: tick Is Trigger and size it to the model.
+// His hitbox is whatever colliders you give the prefab: a Box Collider, or a Mesh Collider
+// on the model so the model itself is the hitbox. They're all made triggers when he spawns.
 // The fight tuning (health, speed, shooting) lives on the BossFight object.
 // He rises in, stays on the right, dodges the player's bullets, fires aimed
 // streams of bullets, flashes when hit and blows up when beaten.
-[RequireComponent(typeof(BoxCollider))]
 public class BossDogg : MonoBehaviour
 {
     [Tooltip("The boss model (the child). Leave empty to use the first child.")]
@@ -19,7 +19,7 @@ public class BossDogg : MonoBehaviour
 
     BossFight fight;
     Transform player;
-    BoxCollider box;
+    Collider[] hitboxes;
     Health health;
 
     Vector3 modelBasePos;
@@ -39,8 +39,15 @@ public class BossDogg : MonoBehaviour
     {
         fight = owner;
         player = playerTransform;
-        box = GetComponent<BoxCollider>();
-        box.isTrigger = true;
+        // Every collider on the prefab is part of his hitbox
+        hitboxes = GetComponentsInChildren<Collider>();
+        foreach (Collider c in hitboxes)
+        {
+            MeshCollider mc = c as MeshCollider;
+            if (mc != null) mc.convex = true; // a Mesh Collider can only be a trigger when it's Convex
+            c.isTrigger = true;
+        }
+        if (hitboxes.Length == 0) Debug.LogWarning("BossDogg: the prefab has no collider, so bullets can't hit him");
         health = new Health(fight.bossHealth);
         if (model == null && transform.childCount > 0) model = transform.GetChild(0);
         if (model != null) modelBasePos = model.localPosition;
@@ -118,13 +125,14 @@ public class BossDogg : MonoBehaviour
         if (dodgeTimer > 0f) return;
         if (bulletDecisions.Count > 200) bulletDecisions.Clear();
 
-        float halfH = box.bounds.extents.y;
-        float y = box.bounds.center.y;
+        Bounds hb = Hitbox();
+        float halfH = hb.extents.y;
+        float y = hb.center.y;
 
         foreach (Bullet b in FindObjectsByType<Bullet>())
         {
             Vector3 bp = b.transform.position;
-            float ahead = box.bounds.center.x - bp.x;
+            float ahead = hb.center.x - bp.x;
             if (ahead <= 0f || ahead > fight.dodgeLookAhead) continue;   // behind him or still far away
             if (Mathf.Abs(bp.y - y) > halfH + 0.3f) continue;            // going to miss anyway
 
@@ -177,11 +185,20 @@ public class BossDogg : MonoBehaviour
         }
     }
 
-    // The front (left edge) of his collider
+    // The front (left edge) of his hitbox
     Vector3 Muzzle()
     {
-        Bounds b = box.bounds;
+        Bounds b = Hitbox();
         return new Vector3(b.min.x, b.center.y, transform.position.z);
+    }
+
+    // One bounding box around all his colliders (or his root, if he has none)
+    Bounds Hitbox()
+    {
+        if (hitboxes == null || hitboxes.Length == 0) return new Bounds(transform.position, Vector3.one);
+        Bounds b = hitboxes[0].bounds;
+        for (int i = 1; i < hitboxes.Length; i++) b.Encapsulate(hitboxes[i].bounds);
+        return b;
     }
 
     // ---------- Getting hit ----------
@@ -215,7 +232,7 @@ public class BossDogg : MonoBehaviour
 
         Vector3 start = transform.position;
         Quaternion startRot = transform.rotation;
-        Vector3 size = box.bounds.size;
+        Vector3 size = Hitbox().size;
         float t = 0f;
         int pops = 0;
 
@@ -226,7 +243,7 @@ public class BossDogg : MonoBehaviour
             if (pops < 12 && t >= pops * 0.13f)
             {
                 pops++;
-                Vector3 p = box.bounds.center + new Vector3(
+                Vector3 p = Hitbox().center + new Vector3(
                     Random.Range(-0.5f, 0.5f) * size.x,
                     Random.Range(-0.5f, 0.5f) * size.y,
                     0f);
