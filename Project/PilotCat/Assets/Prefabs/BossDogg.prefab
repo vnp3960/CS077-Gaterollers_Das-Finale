@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 3427581220421444729}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 7.31, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -90,7 +90,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 315d164cf4fdd0b4dbc5a6ff921678ad, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -8.268192
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 315d164cf4fdd0b4dbc5a6ff921678ad, type: 3}
       propertyPath: m_LocalPosition.y
@@ -98,7 +98,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 315d164cf4fdd0b4dbc5a6ff921678ad, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -2.6938808
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 315d164cf4fdd0b4dbc5a6ff921678ad, type: 3}
       propertyPath: m_LocalRotation.w
@@ -164,7 +164,7 @@ MeshCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
