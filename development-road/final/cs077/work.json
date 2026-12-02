@@ -270,7 +270,7 @@
         "due": "2026-12-09T23:59",
         "done": false,
         "result": "",
-        "description": "Have promotional items:\nIllustrated promotion\nProject T shirt design mockup\nProject Logo + Title",
+        "description": "Have promotional items:\nIllustrated promotion\nProject T shirt design mockup\nProject Logo + Title\nIllustrated User Quickstart",
         "nodeId": "",
         "dependsOn": []
       },
@@ -281,7 +281,7 @@
         "due": "2026-12-09T23:59",
         "done": false,
         "result": "",
-        "description": "A full playable prototype with dialogues, core gameplay,",
+        "description": "A full playable prototype with dialogues, core gameplay, save and restore",
         "nodeId": "",
         "dependsOn": [
           "609b996b-d62c-47bd-8a88-a56e209e4b85",
@@ -295,7 +295,7 @@
         "due": "2026-12-09T23:59",
         "done": false,
         "result": "",
-        "description": "A full playable prototype with dialogues, core gameplay,",
+        "description": "A full playable prototype with dialogues, core gameplay, save and restore",
         "nodeId": "",
         "dependsOn": [
           "609b996b-d62c-47bd-8a88-a56e209e4b85",
@@ -333,12 +333,23 @@
       },
       {
         "id": "5d1f7cae-8950-4f36-a7e2-401d6854d248",
-        "title": "",
-        "owner": "Vinh Khang Nguyen Pham",
-        "due": "",
+        "title": "Modular Architecture",
+        "owner": "Luisa Ramirez",
+        "due": "2026-12-14T23:59",
         "done": false,
         "result": "",
-        "description": "",
+        "description": "Show a module/class diagram, clear responsibilities and a change made without rewriting unrelated systems.",
+        "nodeId": "",
+        "dependsOn": []
+      },
+      {
+        "id": "d3469ae0-9377-4759-a712-0ced42b56741",
+        "title": "Automated Regression Tests",
+        "owner": "Roman Calles",
+        "due": "2026-12-14T23:59",
+        "done": false,
+        "result": "",
+        "description": "Run meaningful normal, boundary and failure tests. Show a defect the suite detects.",
         "nodeId": "",
         "dependsOn": []
       }
