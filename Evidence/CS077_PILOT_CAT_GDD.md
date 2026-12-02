@@ -325,17 +325,20 @@ The Gateroller team aims to turn *Pilot Cat* into a complete, playable, document
 ### 6.3 Required Deliverables
 | # | Requirement | Points | Required Deliverables |
 | :---: | :--- | :---: | :--- |
-| 1 | Working Project Foundation | 150 | Working source code and build, authored program logic, meaningful tests, run guide, evidence map, and individual explanation |
-| 2 | Save and Restore Progress | 50 | Save meaningful player progress, close and reopen the game, demonstrate restoration, and handle invalid save files |
-| 3 | Settings That Persist | 50 | Create useful settings, validate changes, save settings, and demonstrate restoration after reopening. Settings must extend beyond the same progress data |
-| 4 | Branching Story or Mission State | 75 | Implement at least two meaningful outcomes, define outcome conditions, and demonstrate state-transition testing |
-| 5 | Inventory or Structured Collection | 75 | Add, remove, and inspect items; test inventory limits and invalid actions |
-| 6 | Public Release | 100 | Publish an accessible working build, provide versioned release notes, and include installation and run instructions on Steam or an approved equivalent |
-| 7 | HTML Product Page | 75 | Create an original responsive website with screenshots, accurate features, credits, accessibility information, and a working release/download link |
-| 8 | Project T-Shirt Design | 3 | Create an original project graphic, provide editable source or export, readable PNG, shirt mockup, and short explanation |
-| 9 | Illustrated Player Quick Start | 3 | Create a one-page illustrated controls guide, include source and export, and document one person trying the instructions |
-| 10 | External Playtest and Revision | 75 | Obtain consent from at least three testers, document feedback, implement improvements, and provide retest evidence |
-| 11 | Automated Regression Tests | 75 | Run normal, boundary, and failure tests; demonstrate a defect detected by the test suite |
+| R01 | Working Project Foundation | 150 | Working source code and build, authored program logic, meaningful tests, run guide, evidence map, and individual explanation |
+| R02 | Save and Restore Progress | 50 | Save meaningful player progress, close and reopen the game, demonstrate restoration, and handle invalid save files |
+| R03 | Branching Story or Mission State | 75 | Implement at least two meaningful outcomes, define outcome conditions, and demonstrate state-transition testing |
+| R04 | Settings That Persist | 50 | Create useful settings, validate changes, save settings, and demonstrate restoration after reopening. Settings must extend beyond the same progress data |
+| R05 | Inventory or Structured Collection | 75 | Add, remove, and inspect items; test inventory limits and invalid actions |
+| R09 | Modular Architecture | 75 | Show a module/class diagram, clear responsibilities and a change made without rewriting unrelated systems |
+| R10 | Automated Regression Tests | 75 | Run normal, boundary, and failure tests; demonstrate a defect detected by the test suite |
+| R13 | External Playtest and Revision | 75 | Obtain consent from at least three testers, document feedback, implement improvements, and provide retest evidence |
+| R19 | Public Release on Approved Platform | 100 | Publish an accessible working build, provide versioned release notes, and include installation and run instructions on Steam or an approved equivalent |
+| R20 | HTML Product Page | 75 | Create an original responsive website with screenshots, accurate features, credits, accessibility information, and a working release/download link |
+| R24 | Project T-Shirt Design | 3 | Create an original project graphic, provide editable source or export, readable PNG, shirt mockup, and short explanation |
+| R25 | AI-assisted promotional illustration | 3 | Create a project-specific concept or promotional render. Save the tool name, prompt, selected output, your revisions and credits. Label concept artwork clearly; it is not evidence of working gameplay. |
+| R26 | Project logo or title treatment | 3 | Design a project-specific logo or title mark. Include the editable source, a clean export, one in-context use and a short explanation. No purchase or paid account is required. |
+| R27 | Illustrated Player Quick Start | 3 | Create a one-page illustrated controls guide, include source and export, and document one person trying the instructions |
 
 ### 6.4 Task Status Definitions
 | Status | Meaning |
