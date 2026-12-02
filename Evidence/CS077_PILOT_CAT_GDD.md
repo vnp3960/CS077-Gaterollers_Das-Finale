@@ -309,17 +309,20 @@ The Gateroller team aims to turn *Pilot Cat* into a complete, playable, document
 ### 6.2 Master Task Assignment Tracker
 | # | Requirement | Points | Task Owner | Status |
 | :---: | :--- | :---: | :--- | :---: |
-| 1 | Working Project Foundation | 150 | __________ | NOT STARTED |
-| 2 | Save and Restore Progress | 50 | __________ | NOT STARTED |
-| 3 | Settings That Persist | 50 | __________ | NOT STARTED |
-| 4 | Branching Story or Mission State | 75 | __________ | NOT STARTED |
-| 5 | Inventory or Structured Collection | 75 | __________ | NOT STARTED |
-| 6 | Public Release on Approved Platform | 100 | __________ | NOT STARTED |
-| 7 | Front-Facing HTML Product Page | 75 | __________ | NOT STARTED |
-| 8 | Project T-Shirt Design + Mockup | 3 | __________ | NOT STARTED |
-| 9 | Illustrated Player Quick Start | 3 | __________ | NOT STARTED |
-| 10 | External Playtest and Revision | 75 | __________ | NOT STARTED |
-| 11 | Automated Regression Tests | 75 | __________ | NOT STARTED |
+| R01 | Working Project Foundation | 150 | __________ | NOT STARTED |
+| R02 | Save and Restore Progress | 50 | __________ | NOT STARTED |
+| R03 | Branching Story or Mission State | 75 | __________ | NOT STARTED |
+| R04 | Settings That Persist | 50 | __________ | NOT STARTED |
+| R05 | Inventory or Structured Collection | 75 | __________ | NOT STARTED |
+| R09 | Modular Architecture | 75 | __________ | NOT STARTED |
+| R10 | Automated Regression Tests | 75 | __________ | NOT STARTED |
+| R13 | External Playtest and Revision | 75 | __________ | NOT STARTED |
+| R19 | Public Release on Approved Platform | 100 | __________ | NOT STARTED |
+| R20 | Front-Facing HTML Product Page | 75 | __________ | NOT STARTED |
+| R24 | Project T-Shirt Design + Mockup | 3 | __________ | NOT STARTED |
+| R25 | AI-assisted promotional illustration | 3 | __________ | NOT STARTED |
+| R26 | Project logo or title treatment | 3 | __________ | NOT STARTED |
+| R27 | Illustrated Player Quick Start | 3 | __________ | NOT STARTED |
 | | **TOTAL** | **731** | | |
 
 ### 6.3 Required Deliverables
