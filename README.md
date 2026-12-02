@@ -59,17 +59,20 @@
 
 | # | Requirement | Pts | Owner | Status |
 | :---: | :--- | :---: | :--- | :--- |
-| **1** | **Working Project Foundation** | 150 | `Roman` | `Pending` |
-| **2** | **Save and Restore Progress** | 50 | `Roman` | `Pending` |
-| **3** | **Settings That Persist** | 50 | `Roman` | `Pending` |
-| **4** | **Branching Story or Mission State** | 75 | `Vinh` | `Pending` |
-| **5** | **Inventory or Structured Collection** | 75 | `Roman` | `Pending` |
-| **6** | **Public Release on Approved Platform** | 100 | `Pascual` | `Pending` |
-| **7** | **Front-Facing HTML Product Page** | 75 | `Luisa` | `Pending` |
-| **8** | **Project T-Shirt Design + Mockup** | 3 | `Kevin` | `Pending` |
-| **9** | **Illustrated Player Quick Start** | 3 | `Kevin` | `Pending` |
-| **10** | **External Playtest and Revision** | 75 | `Dweller` | `Pending` |
-| **11** | **Automated Regression Tests** | 75 | `Roman` | `Pending` |
+| **R01** | **Working Project Foundation** | 150 | `Everyone` | `Pending` |
+| **R02** | **Save and Restore Progress** | 50 | `Luisa + Roman` | `Pending` |
+| **R03** | **Branching Story or Mission State** | 75 | `Vinh` | `Pending` |
+| **R04** | **Settings That Persist** | 50 | `Luisa + Roman` | `Pending` |
+| **R05** | **Inventory or Structured Collection** | 75 | `Luisa + Roman` | `Pending` |
+| **R09** | **Modular Architecture** | 75 | `Luisa + Roman` | `Pending` |
+| **R10** | **Automated Regression Tests** | 75 | `Luisa + Roman` | `Pending` |
+| **R13** | **External Playtest and Revision** | 75 | `Dweller` | `Pending` |
+| **R19** | **Public Release on Approved Platform** | 100 | `Kevin + Pascual` | `Pending` |
+| **R20** | **Front-Facing HTML Product Page** | 75 | `Luisa` | `Pending` |
+| **R24** | **Project T-Shirt Design + Mockup** | 3 | `Kevin` | `Pending` |
+| **R25** | **AI-assisted promotional illustration** | 3 | `Kevin` | `Pending` |
+| **R26** | **Project logo or title treatment** | 3 | `Kevin` | `Pending` |
+| **R27** | **Illustrated Player Quick Start** | 3 | `Kevin` | `Pending` |
 
 <details>
 <summary><strong>📂 View Detailed Deliverable Criteria (Click to Expand)</strong></summary>
