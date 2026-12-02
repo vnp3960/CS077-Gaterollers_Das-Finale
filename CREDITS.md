@@ -1,5 +1,5 @@
 ### 3D Modeling & Dev
-| Name | Category | Description 
+| Name | Version | Description 
 | :--- | :--- | :--- |
 | **Unity** | Version | Game engine used for project development and implementation.
 | **Meshy** | Version | 3D modeling, asset creation, and visual production.
