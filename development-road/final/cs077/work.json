@@ -122,7 +122,14 @@
       "personal": "In my role, I will provide effective communication, oversight, and the story of the project",
       "questions": "None for now"
     },
-    "evidence": {},
+    "evidence": {
+      "save": {
+        "result": "",
+        "test": "",
+        "link": "",
+        "done": true
+      }
+    },
     "dailyDraft": {
       "meeting": "CS077-2026-11-30",
       "worked": "updated GDD\nchecking status on art with Kevin\nInitial development of characters dialogs",
