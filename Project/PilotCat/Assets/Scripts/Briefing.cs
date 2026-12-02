@@ -15,6 +15,8 @@ namespace PilotCat.Core
                 + "<color=#FFD54A>Catmerica Market</color>: carry " + marketFishNeeded + "+ fish when your hold fills (" + goal + " Cat Nip). Score x2\n"
                 + "<color=#66DD66>Settaria Orphanage</color>: fewer than " + marketFishNeeded + " fish when your hold fills\n"
                 + "<color=#FF6666>Shot Down</color>: hit a Watch Dog without a shield\n\n"
+                + "<b>BOSS</b>\n"
+                + "After your delivery BossDogg attacks. Dodge his bullet streams and shoot him down to finish the job.\n\n"
                 + "<size=120%><b>" + footer + "</b></size>";
         }
     }
