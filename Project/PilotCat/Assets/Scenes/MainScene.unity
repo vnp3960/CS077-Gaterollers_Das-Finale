@@ -2362,6 +2362,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1622249165}
+  - component: {fileID: 1622249166}
   m_Layer: 0
   m_Name: BossFight
   m_TagString: Untagged
@@ -2384,6 +2385,52 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1622249166
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1622249164}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e944f4b813169ef43ad99901dcb4bf8f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossFight
+  bossModel: {fileID: 0}
+  bossTexture: {fileID: 0}
+  bossModelRotation: {x: -90, y: 180, z: 0}
+  bossSize: 4
+  bossName: BOSSDOGG
+  bossX: 7.5
+  bossMinY: -2.5
+  bossMaxY: 2.5
+  riseFromY: -12
+  playerStart: {x: -6, y: 0}
+  introTime: 3
+  bossHealth: 25
+  moveSpeed: 2.5
+  dodgeSpeed: 8
+  dodgeChance: 0.5
+  dodgeLookAhead: 6
+  burstMin: 4
+  burstMax: 5
+  shotSpacing: 0.12
+  burstCooldownMin: 1.6
+  burstCooldownMax: 2.4
+  enragedCooldownScale: 0.7
+  bossBulletSpeed: 9
+  bossBulletSize: 0.4
+  bossBulletColor: {r: 1, g: 0.45, b: 0.1, a: 1}
+  bossBulletPrefab: {fileID: 0}
+  playerHearts: 3
+  hitEffect: {fileID: 0}
+  hitFlashColor: {r: 1, g: 0.35, b: 0.35, a: 1}
+  hitSound: {fileID: 0}
+  hitVolume: 0.4
+  defeatSound: {fileID: 0}
+  warningSound: {fileID: 0}
+  uiFont: {fileID: 0}
 --- !u!1001 &1678063821
 PrefabInstance:
   m_ObjectHideFlags: 0
