@@ -1,12 +1,8 @@
-# 3D Modeling & Dev
-
-Unity
-Engine
-Game engine used for project development and implementation.
-
-Blender
-3D Art
-3D modeling, asset creation, and visual production.
+### 3D Modeling & Dev
+| Name | Category | Description 
+| :--- | :--- | :--- |
+| **Unity** | Version | Game engine used for project development and implementation.
+| **Meshy** | Version | 3D modeling, asset creation, and visual production.
 
 # Artificial Intelligence & Assistance
 Microsoft Windows
