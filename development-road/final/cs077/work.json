@@ -12,14 +12,14 @@
       "branch",
       "inventory",
       "release",
-      "sales",
       "tshirt",
       "project-mark",
       "ai-promo",
       "quick-card",
       "external",
       "modular",
-      "tests"
+      "tests",
+      "sales"
     ],
     "engine": "Unity / C#",
     "environmentTest": true,
@@ -168,12 +168,6 @@
         "evidence": "Publish an accessible working build, versioned release notes and installation/run instructions on Steam or an approved equivalent. Platform acceptance alone earns no points."
       },
       {
-        "id": "sales",
-        "code": "R20",
-        "title": "Front-facing HTML product page",
-        "evidence": "Create an original responsive product page with screenshots, accurate features, credits, accessibility and a working release/download link."
-      },
-      {
         "id": "tshirt",
         "code": "R24",
         "title": "Project T-shirt design + mockup",
@@ -214,6 +208,12 @@
         "code": "R10",
         "title": "Automated regression tests",
         "evidence": "Run meaningful normal, boundary and failure tests. Show a defect the suite detects."
+      },
+      {
+        "id": "sales",
+        "code": "R20",
+        "title": "Front-facing HTML product page",
+        "evidence": "Create an original responsive product page with screenshots, accurate features, credits, accessibility and a working release/download link."
       }
     ],
     "tasks": [
