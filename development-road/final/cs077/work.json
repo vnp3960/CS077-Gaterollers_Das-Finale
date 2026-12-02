@@ -288,23 +288,26 @@
       },
       {
         "id": "4f5c39e3-3bce-4e9a-8204-84ed8450b9b5",
-        "title": "",
-        "owner": "Vinh Khang Nguyen Pham",
-        "due": "",
+        "title": "Playable Prototype",
+        "owner": "Luisa Ramirez",
+        "due": "2026-12-09T23:59",
         "done": false,
         "result": "",
-        "description": "",
+        "description": "A full playable prototype with dialogues, core gameplay,",
         "nodeId": "",
-        "dependsOn": []
+        "dependsOn": [
+          "609b996b-d62c-47bd-8a88-a56e209e4b85",
+          "754c8ed2-a0b2-47c6-9eb6-abcc0448e707"
+        ]
       },
       {
         "id": "aba50f89-f5a2-4f78-81a7-ae488d6c77bb",
-        "title": "",
+        "title": "External Playtest Coordination",
         "owner": "Vinh Khang Nguyen Pham",
-        "due": "",
+        "due": "2026-12-11T23:59",
         "done": false,
         "result": "",
-        "description": "",
+        "description": "Full playtest and reports for refinement and improvement",
         "nodeId": "",
         "dependsOn": []
       }
