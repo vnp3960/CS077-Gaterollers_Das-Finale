@@ -27,7 +27,7 @@
     "ai": ".",
     "aiVerify": ".",
     "notes": "Purpose: Learn and expand knowledge of C# via hands-on project development as a team in real world environments\n\nObjective: Develop team collaboration skills\nDeliver a quality product for team members' portfolio for future usage\nDemonstrate understanding and implementation of the ADD/P2P pipeline\nPassing the class CS-077 Intro to C#\n\nAudience: Team Gaterollers, as well as any fan to which the project may bring along the way\nCat lover, arcade flight enthusiast, cutesy indie games enjoyers.\n\nCapabilities: C# development in Visual Studio and Unity\nDocumentations via Words, Notepad++, Google Docs\nPrototype design via MS Powerpoint/Google Slides\nLogic and User Decision Planning through Draw.io",
-    "plan": "Building from previous pipeline for refinement",
+    "plan": "We chose this because of it would be easier to be building from previous pipeline for refinement",
     "availability": "Discord: CeruleanRMG\nText/Call: 909-663-8116",
     "service": "",
     "supportMode": "team",
@@ -119,8 +119,8 @@
       "stage": 2,
       "returned": true,
       "goal": "Pilot Cat",
-      "personal": "",
-      "questions": "."
+      "personal": "In my role, I will provide effective communication, oversight, and the story of the project",
+      "questions": "None for now"
     },
     "evidence": {},
     "dailyDraft": {
@@ -265,10 +265,46 @@
         "id": "a99a6e50-742e-4b02-8737-c295d1377d27",
         "title": "PR Media materials",
         "owner": "Kevin F",
-        "due": "2026-12-18T23:59",
+        "due": "2026-12-09T23:59",
         "done": false,
         "result": "",
         "description": "Have promotional items",
+        "nodeId": "",
+        "dependsOn": []
+      },
+      {
+        "id": "69fdeda5-6042-4a32-aa2a-ecdcedc94776",
+        "title": "Playable Prototype",
+        "owner": "Roman Calles",
+        "due": "2026-12-09T23:59",
+        "done": false,
+        "result": "",
+        "description": "A full playable prototype with dialogues, core gameplay,",
+        "nodeId": "",
+        "dependsOn": [
+          "609b996b-d62c-47bd-8a88-a56e209e4b85",
+          "754c8ed2-a0b2-47c6-9eb6-abcc0448e707"
+        ]
+      },
+      {
+        "id": "4f5c39e3-3bce-4e9a-8204-84ed8450b9b5",
+        "title": "",
+        "owner": "Vinh Khang Nguyen Pham",
+        "due": "",
+        "done": false,
+        "result": "",
+        "description": "",
+        "nodeId": "",
+        "dependsOn": []
+      },
+      {
+        "id": "aba50f89-f5a2-4f78-81a7-ae488d6c77bb",
+        "title": "",
+        "owner": "Vinh Khang Nguyen Pham",
+        "due": "",
+        "done": false,
+        "result": "",
+        "description": "",
         "nodeId": "",
         "dependsOn": []
       }
