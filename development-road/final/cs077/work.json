@@ -219,7 +219,7 @@
     "tasks": [
       {
         "id": "node-a8ea11a7-c709-4734-9c37-7f1644dc02ac",
-        "title": "Storyboard",
+        "title": "World Story",
         "owner": "Vinh Khang Nguyen Pham",
         "due": "2026-11-18T23:59",
         "done": true,
@@ -230,14 +230,16 @@
       },
       {
         "id": "node-c355e679-84ad-4b40-87f2-6a92299627d0",
-        "title": "Repos and task management",
+        "title": "Source + Evidence",
         "owner": "Pascual Ramirez",
         "due": "2026-11-18T23:59",
         "done": false,
         "result": "",
         "description": "Repo organization and team task list off platform",
         "nodeId": "c355e679-84ad-4b40-87f2-6a92299627d0",
-        "dependsOn": []
+        "dependsOn": [
+          "node-a8ea11a7-c709-4734-9c37-7f1644dc02ac"
+        ]
       },
       {
         "id": "609b996b-d62c-47bd-8a88-a56e209e4b85",
@@ -268,7 +270,7 @@
         "due": "2026-12-09T23:59",
         "done": false,
         "result": "",
-        "description": "Have promotional items",
+        "description": "Have promotional items:\nIllustrated promotion\nProject T shirt design mockup\nProject Logo + Title",
         "nodeId": "",
         "dependsOn": []
       },
@@ -308,6 +310,35 @@
         "done": false,
         "result": "",
         "description": "Full playtest and reports for refinement and improvement",
+        "nodeId": "",
+        "dependsOn": [
+          "69fdeda5-6042-4a32-aa2a-ecdcedc94776",
+          "4f5c39e3-3bce-4e9a-8204-84ed8450b9b5"
+        ]
+      },
+      {
+        "id": "3c588b94-5b5c-469b-9522-055052650d5c",
+        "title": "Itch.io page",
+        "owner": "Kevin F",
+        "due": "2026-12-14T23:59",
+        "done": false,
+        "result": "",
+        "description": "Draft Page, KEEP IT DRAFT PAGE UNTIL RELEASE",
+        "nodeId": "",
+        "dependsOn": [
+          "aba50f89-f5a2-4f78-81a7-ae488d6c77bb",
+          "4f5c39e3-3bce-4e9a-8204-84ed8450b9b5",
+          "69fdeda5-6042-4a32-aa2a-ecdcedc94776"
+        ]
+      },
+      {
+        "id": "5d1f7cae-8950-4f36-a7e2-401d6854d248",
+        "title": "",
+        "owner": "Vinh Khang Nguyen Pham",
+        "due": "",
+        "done": false,
+        "result": "",
+        "description": "",
         "nodeId": "",
         "dependsOn": []
       }
@@ -386,7 +417,7 @@
   },
   "sharedPlan": {
     "goal": "Pilot Cat",
-    "plan": "Building from previous pipeline for refinement",
+    "plan": "We chose this because of it would be easier to be building from previous pipeline for refinement",
     "board": {
       "nodes": [
         {
@@ -473,7 +504,7 @@
     "tasks": [
       {
         "id": "node-a8ea11a7-c709-4734-9c37-7f1644dc02ac",
-        "title": "Storyboard",
+        "title": "World Story",
         "owner": "Vinh Khang Nguyen Pham",
         "due": "2026-11-18T23:59",
         "done": true,
@@ -484,14 +515,16 @@
       },
       {
         "id": "node-c355e679-84ad-4b40-87f2-6a92299627d0",
-        "title": "Repos and task management",
+        "title": "Source + Evidence",
         "owner": "Pascual Ramirez",
         "due": "2026-11-18T23:59",
         "done": false,
         "result": "",
         "description": "Repo organization and team task list off platform",
         "nodeId": "c355e679-84ad-4b40-87f2-6a92299627d0",
-        "dependsOn": []
+        "dependsOn": [
+          "node-a8ea11a7-c709-4734-9c37-7f1644dc02ac"
+        ]
       },
       {
         "id": "609b996b-d62c-47bd-8a88-a56e209e4b85",
@@ -519,12 +552,69 @@
         "id": "a99a6e50-742e-4b02-8737-c295d1377d27",
         "title": "PR Media materials",
         "owner": "Kevin F",
-        "due": "2026-12-18T23:59",
+        "due": "2026-12-09T23:59",
         "done": false,
         "result": "",
-        "description": "Have promotional items",
+        "description": "Have promotional items:\nIllustrated promotion\nProject T shirt design mockup\nProject Logo + Title",
         "nodeId": "",
         "dependsOn": []
+      },
+      {
+        "id": "69fdeda5-6042-4a32-aa2a-ecdcedc94776",
+        "title": "Playable Prototype",
+        "owner": "Roman Calles",
+        "due": "2026-12-09T23:59",
+        "done": false,
+        "result": "",
+        "description": "A full playable prototype with dialogues, core gameplay,",
+        "nodeId": "",
+        "dependsOn": [
+          "609b996b-d62c-47bd-8a88-a56e209e4b85",
+          "754c8ed2-a0b2-47c6-9eb6-abcc0448e707"
+        ]
+      },
+      {
+        "id": "4f5c39e3-3bce-4e9a-8204-84ed8450b9b5",
+        "title": "Playable Prototype",
+        "owner": "Luisa Ramirez",
+        "due": "2026-12-09T23:59",
+        "done": false,
+        "result": "",
+        "description": "A full playable prototype with dialogues, core gameplay,",
+        "nodeId": "",
+        "dependsOn": [
+          "609b996b-d62c-47bd-8a88-a56e209e4b85",
+          "754c8ed2-a0b2-47c6-9eb6-abcc0448e707"
+        ]
+      },
+      {
+        "id": "aba50f89-f5a2-4f78-81a7-ae488d6c77bb",
+        "title": "External Playtest Coordination",
+        "owner": "Vinh Khang Nguyen Pham",
+        "due": "2026-12-11T23:59",
+        "done": false,
+        "result": "",
+        "description": "Full playtest and reports for refinement and improvement",
+        "nodeId": "",
+        "dependsOn": [
+          "69fdeda5-6042-4a32-aa2a-ecdcedc94776",
+          "4f5c39e3-3bce-4e9a-8204-84ed8450b9b5"
+        ]
+      },
+      {
+        "id": "3c588b94-5b5c-469b-9522-055052650d5c",
+        "title": "Itch.io page",
+        "owner": "Kevin F",
+        "due": "2026-12-14T23:59",
+        "done": false,
+        "result": "",
+        "description": "Draft Page, KEEP IT DRAFT PAGE UNTIL RELEASE",
+        "nodeId": "",
+        "dependsOn": [
+          "aba50f89-f5a2-4f78-81a7-ae488d6c77bb",
+          "4f5c39e3-3bce-4e9a-8204-84ed8450b9b5",
+          "69fdeda5-6042-4a32-aa2a-ecdcedc94776"
+        ]
       }
     ]
   },
