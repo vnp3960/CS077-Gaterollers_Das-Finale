@@ -15,7 +15,7 @@ public class ScoreKeeper : MonoBehaviour
 
     public static int kills;
 
-    // Where the mission is: Briefing, Flying, ExtractionReady or an ending
+    // Where the mission is: Briefing, Flying, ExtractionReady, BossFight or an ending
     public static MissionMachine mission = new MissionMachine();
 
     public TMP_Text scoreText;
@@ -86,7 +86,7 @@ public class ScoreKeeper : MonoBehaviour
     // Story text from the Inspector, then controls and endings built from the real settings
     string BuildBriefing()
     {
-        PlayerMover player = FindFirstObjectByType<PlayerMover>();
+        PlayerMover player = FindAnyObjectByType<PlayerMover>();
         int shieldCost = player != null ? player.fishPerShield : 3;
         return Briefing.Build(briefingText, goal, marketFishNeeded, shieldCost, "Press Space to take off");
     }
@@ -187,7 +187,18 @@ public class ScoreKeeper : MonoBehaviour
                 ShowMessage("The Market wants " + marketFishNeeded + " fish!");
             return;
         }
-        ShowEnd(ending == MissionState.MarketDelivery ? marketEndingText : orphanageEndingText);
+
+        // Delivered: BossDogg shows up before the ending is paid out.
+        // (No BossFight object in the scene = straight to the ending, like before.)
+        if (BossFight.instance != null) BossFight.instance.Begin();
+        else BossDefeated();
+    }
+
+    // Called by BossFight when BossDogg goes down: show the ending picked at the beacon
+    public void BossDefeated()
+    {
+        if (!mission.TryWinBoss()) return;
+        ShowEnd(mission.State == MissionState.MarketDelivery ? marketEndingText : orphanageEndingText);
     }
 
     public void Lose()

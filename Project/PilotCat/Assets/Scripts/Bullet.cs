@@ -17,6 +17,14 @@ public class Bullet : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        // BossDogg: he handles the damage and effects; the bullet is used up if the hit counted
+        BossDogg boss = other.GetComponentInParent<BossDogg>();
+        if (boss != null)
+        {
+            if (boss.TakeHit(transform.position)) Destroy(gameObject);
+            return;
+        }
+
         if (other.CompareTag("Hazard"))
         {
             ScoreKeeper.kills++;
@@ -29,8 +37,6 @@ public class Bullet : MonoBehaviour
 
             if (popEffect != null) Instantiate(popEffect, other.transform.position, Quaternion.identity);
 
-            Destroy(other.gameObject);
-            Destroy(gameObject);
             Destroy(other.gameObject);
             Destroy(gameObject);
         }
