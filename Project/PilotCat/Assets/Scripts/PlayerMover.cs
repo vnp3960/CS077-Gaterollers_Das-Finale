@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 using PilotCat.Core;
 
@@ -27,14 +26,6 @@ public class PlayerMover : MonoBehaviour
     public GameObject shieldVisual;   // optional bubble shown while the shield is up
     bool shieldUp;
 
-    [Header("Boss Fight")]
-    public float hitRecoverTime = 1.2f;   // blinking, can't be hit again, after losing a heart
-    public float bossFightMaxX = 3f;      // how far right Duke can fly while BossDogg is on screen
-    Health hearts;
-    float hitCooldown;
-    bool controlsLocked;
-    Renderer[] planeRenderers;
-
     [Header("Debug")]
     public bool invulnerable = false;   // tick to fly through Watch Dogs while testing
     public int startingCatNip = 0;      // Cat Nip already in the hold at takeoff (Editor only)
@@ -43,15 +34,6 @@ public class PlayerMover : MonoBehaviour
     void Start()
     {
         SetShield(false);
-
-        // The plane's own renderers (not the shield bubble), for blinking after a hit
-        var list = new System.Collections.Generic.List<Renderer>();
-        foreach (Renderer r in GetComponentsInChildren<Renderer>(true))
-        {
-            if (shieldVisual != null && r.transform.IsChildOf(shieldVisual.transform)) continue;
-            list.Add(r);
-        }
-        planeRenderers = list.ToArray();
 
         // Debug: start with cargo already in the hold (only works in the Editor)
         if (Application.isEditor)
@@ -70,16 +52,6 @@ public class PlayerMover : MonoBehaviour
         // Game is frozen during the briefing and after an ending
         if (Time.timeScale == 0f) return;
 
-        // Blink while recovering from a hit
-        if (hitCooldown > 0f)
-        {
-            hitCooldown -= Time.deltaTime;
-            SetVisible(hitCooldown <= 0f || Mathf.Repeat(hitCooldown, 0.2f) > 0.1f);
-        }
-
-        // No control while the boss makes his entrance
-        if (controlsLocked) return;
-
         // W/S or Up/Down = vertical, A/D or Left/Right = horizontal
         float vInput = Input.GetAxis("Vertical");
         float hInput = Input.GetAxis("Horizontal");
@@ -88,8 +60,7 @@ public class PlayerMover : MonoBehaviour
 
         // Keep the plane on screen
         Vector3 pos = transform.position;
-        float rightLimit = InBossFight ? Mathf.Min(maxX, bossFightMaxX) : maxX;
-        pos.x = Mathf.Clamp(pos.x, minX, rightLimit);
+        pos.x = Mathf.Clamp(pos.x, minX, maxX);
         pos.y = Mathf.Clamp(pos.y, minY, maxY);
         transform.position = pos;
 
@@ -125,12 +96,6 @@ public class PlayerMover : MonoBehaviour
         if (shieldVisual != null) shieldVisual.SetActive(on);
     }
 
-    void SetVisible(bool on)
-    {
-        if (planeRenderers == null) return;
-        foreach (Renderer r in planeRenderers) if (r != null) r.enabled = on;
-    }
-
     void Say(string msg)
     {
         if (ScoreKeeper.instance != null) ScoreKeeper.instance.ShowMessage(msg);
@@ -148,76 +113,6 @@ public class PlayerMover : MonoBehaviour
         }
     }
 
-    // ---------- Boss fight ----------
-
-    // Called by BossFight when BossDogg appears: fresh hearts, controls locked for the intro
-    public void BeginBossFight(int heartCount)
-    {
-        hearts = new Health(heartCount);
-        hitCooldown = 0f;
-        SetVisible(true);
-        controlsLocked = true;
-    }
-
-    public void EndBossIntro()
-    {
-        controlsLocked = false;
-    }
-
-    public void GlideTo(Vector3 target, float time)
-    {
-        StartCoroutine(Glide(target, time));
-    }
-
-    IEnumerator Glide(Vector3 target, float time)
-    {
-        Vector3 start = transform.position;
-        float t = 0f;
-        while (t < time)
-        {
-            t += Time.deltaTime;
-            transform.position = Vector3.Lerp(start, target, Mathf.SmoothStep(0f, 1f, t / time));
-            yield return null;
-        }
-        transform.position = target;
-    }
-
-    // A boss bullet or BossDogg himself: the shield takes it first, then a heart
-    void TakeBossHit()
-    {
-        if (invulnerable && Application.isEditor) return;
-        if (hearts == null || hearts.IsDead || hitCooldown > 0f) return;
-
-        if (shieldUp)
-        {
-            SetShield(false);
-            Say("Shield broke!");
-            hitCooldown = 0.5f;
-            return;
-        }
-
-        hearts.TakeDamage();
-        if (BossFight.instance != null) BossFight.instance.ShowHearts(hearts.Current, hearts.Max);
-
-        if (hearts.IsDead)
-        {
-            SetVisible(true);
-            if (ScoreKeeper.instance != null) ScoreKeeper.instance.Lose();
-            return;
-        }
-        hitCooldown = hitRecoverTime;
-    }
-
-    static bool IsBossBody(Collider other)
-    {
-        BossDogg boss = other.GetComponentInParent<BossDogg>();
-        return boss != null && boss.IsDangerous;
-    }
-
-    bool InBossFight => ScoreKeeper.mission.State == MissionState.BossFight;
-
-    // ---------- Collisions ----------
-
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("CatNip"))
@@ -233,22 +128,13 @@ public class PlayerMover : MonoBehaviour
             ScoreKeeper.cargo.TryAdd(ItemType.FishSnack);
             PlayPickup();
             Destroy(other.gameObject);
-            if (ScoreKeeper.mission.State == MissionState.Flying &&
-                ScoreKeeper.cargo.Count(ItemType.FishSnack) == ScoreKeeper.mission.MarketFishNeeded)
+            if (ScoreKeeper.cargo.Count(ItemType.FishSnack) == ScoreKeeper.mission.MarketFishNeeded)
                 Say("Market unlocked! Keep your fish to trade there");
         }
         else if (other.CompareTag("Hazard"))
         {
             // Debug: Watch Dogs can't hurt you (only works in the Editor)
             if (invulnerable && Application.isEditor) return;
-
-            // In the boss fight a Watch Dog costs a heart like everything else
-            if (InBossFight)
-            {
-                TakeBossHit();
-                Destroy(other.gameObject);
-                return;
-            }
 
             // The shield absorbs one hit
             if (shieldUp)
@@ -269,20 +155,5 @@ public class PlayerMover : MonoBehaviour
         {
             if (ScoreKeeper.instance != null) ScoreKeeper.instance.Deliver(MissionState.OrphanageDrop);
         }
-        else if (other.GetComponent<BossBullet>() != null)
-        {
-            TakeBossHit();
-            Destroy(other.gameObject);
-        }
-        else if (IsBossBody(other))
-        {
-            TakeBossHit();
-        }
-    }
-
-    // Staying inside BossDogg keeps hurting (once per recovery time)
-    private void OnTriggerStay(Collider other)
-    {
-        if (IsBossBody(other)) TakeBossHit();
     }
 }

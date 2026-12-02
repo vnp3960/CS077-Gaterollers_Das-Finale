@@ -291,7 +291,7 @@ MonoBehaviour:
   fishPerShield: 3
   shieldVisual: {fileID: 139321232}
   invulnerable: 0
-  startingCatNip: 50
+  startingCatNip: 0
   startingFish: 0
 --- !u!82 &13482371
 AudioSource:
