@@ -4,19 +4,19 @@ using UnityEngine.UI;
 using TMPro;
 
 // Runs the boss fight that starts after either delivery.
-// Put this on an empty object in MainScene and drag your BossDogg prefab into Boss Prefab.
-// The boss is your prefab (model, material, rotation, size and collider are all set there).
+// Put this on an empty object in MainScene and drag your BossDogg prefab into Boss Prefab
+// (or leave a preloaded BossDogg object off-screen in the scene).
 // The "BOSS INCOMING" warning, the player's hearts and the boss health bar are built here at runtime.
 public class BossFight : MonoBehaviour
 {
     public static BossFight instance;
 
     [Header("Boss")]
-    public BossDogg bossPrefab;                // your BossDogg prefab (model + Box Collider + BossDogg script)
+    public BossDogg bossPrefab;                // your BossDogg prefab or preloaded scene BossDogg
     public string bossName = "BOSSDOGG";
 
     [Header("Arena")]
-    public float bossX = 7.5f;                 // where he sits on the right
+    public float bossX = 5.5f;                 // where he sits on the right
     public float bossMinY = -2.5f;
     public float bossMaxY = 2.5f;
     public float riseFromY = -12f;             // starts below the screen
@@ -110,9 +110,10 @@ public class BossFight : MonoBehaviour
             player.GlideTo(new Vector3(playerStart.x, playerStart.y, z), introTime * 0.6f);
         }
 
-        if (bossPrefab == null)
+        BossDogg preloaded = FindAnyObjectByType<BossDogg>(FindObjectsInactive.Include);
+        if (preloaded == null && bossPrefab == null)
         {
-            Debug.LogWarning("BossFight: no Boss Prefab assigned, skipping the boss");
+            Debug.LogWarning("BossFight: no Boss Prefab or scene BossDogg found, skipping the boss");
             if (uiRoot != null) uiRoot.SetActive(false);
             if (player != null) player.EndBossIntro();
             if (ScoreKeeper.instance != null) ScoreKeeper.instance.BossDefeated();
@@ -153,7 +154,16 @@ public class BossFight : MonoBehaviour
 
     BossDogg SpawnBoss(Vector3 pos)
     {
-        BossDogg dogg = Instantiate(bossPrefab, pos, bossPrefab.transform.rotation);
+        BossDogg dogg = FindAnyObjectByType<BossDogg>(FindObjectsInactive.Include);
+        if (dogg != null)
+        {
+            dogg.transform.position = pos;
+            dogg.gameObject.SetActive(true);
+        }
+        else
+        {
+            dogg = Instantiate(bossPrefab, pos, bossPrefab.transform.rotation);
+        }
         dogg.name = bossName;
         dogg.Setup(this, player != null ? player.transform : null);
         return dogg;
@@ -163,6 +173,13 @@ public class BossFight : MonoBehaviour
 
     public void FireBossBullet(Vector3 pos, Vector3 dir)
     {
+        // Lock bullets to the 2D gameplay Z-plane so they never clip behind the camera or skybox
+        float playZ = player != null ? player.transform.position.z : 0f;
+        pos.z = playZ;
+        dir.z = 0f;
+        if (dir.sqrMagnitude > 0.0001f) dir.Normalize();
+        else dir = Vector3.left;
+
         GameObject b;
         if (bossBulletPrefab != null)
         {

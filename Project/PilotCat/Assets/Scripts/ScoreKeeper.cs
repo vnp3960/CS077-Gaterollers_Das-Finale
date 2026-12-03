@@ -148,8 +148,14 @@ public class ScoreKeeper : MonoBehaviour
         // After an ending, R restarts
         if (mission.IsOver && Input.GetKeyDown(KeyCode.R))
         {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            RestartGame();
         }
+    }
+
+    public void RestartGame()
+    {
+        if (!mission.IsOver) return;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     // The fish decide the ending: enough fish brings the Market beacon, otherwise the Orphanage

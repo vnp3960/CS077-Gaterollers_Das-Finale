@@ -39,15 +39,24 @@ public class BossDogg : MonoBehaviour
     {
         fight = owner;
         player = playerTransform;
-        // Every collider on the prefab is part of his hitbox
-        hitboxes = GetComponentsInChildren<Collider>();
-        foreach (Collider c in hitboxes)
+
+        // Remove heavy MeshColliders on child models so PhysX never freezes cooking convex hulls
+        foreach (MeshCollider mc in GetComponentsInChildren<MeshCollider>(true))
         {
-            MeshCollider mc = c as MeshCollider;
-            if (mc != null) mc.convex = true; // a Mesh Collider can only be a trigger when it's Convex
-            c.isTrigger = true;
+            Destroy(mc);
         }
+
+        // Use only simple colliders (such as the Box Collider already on BossDogg)
+        var validColliders = new List<Collider>();
+        foreach (Collider c in GetComponentsInChildren<Collider>(true))
+        {
+            if (c is MeshCollider) continue;
+            c.isTrigger = true;
+            validColliders.Add(c);
+        }
+        hitboxes = validColliders.ToArray();
         if (hitboxes.Length == 0) Debug.LogWarning("BossDogg: the prefab has no collider, so bullets can't hit him");
+
         health = new Health(fight.bossHealth);
         if (model == null && transform.childCount > 0) model = transform.GetChild(0);
         if (model != null) modelBasePos = model.localPosition;
