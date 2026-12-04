@@ -11,20 +11,23 @@ public class ArrowKeySelect : MonoBehaviour
 
     private void OnEnable()
     {
-        if (EventSystem.current != null)
-        {
-            EventSystem.current.SetSelectedGameObject(null);
-        }
+        SelectFirstButton();
     }
 
     private void Update()
     {
-        if (EventSystem.current == null || EventSystem.current.currentSelectedGameObject != null)
+        if (EventSystem.current == null || firstButton == null || !firstButton.isActiveAndEnabled || !firstButton.interactable)
             return;
 
-        if (WasArrowPressed() && firstButton != null && firstButton.interactable)
+        GameObject current = EventSystem.current.currentSelectedGameObject;
+        bool hasValidChildSelected = current != null
+            && current.activeInHierarchy
+            && current.transform.IsChildOf(transform);
+
+        if (!hasValidChildSelected && WasArrowPressed())
         {
             GameObject target = ButtonHoverScale.CurrentHovered != null
+                && ButtonHoverScale.CurrentHovered.transform.IsChildOf(transform)
                 ? ButtonHoverScale.CurrentHovered
                 : firstButton.gameObject;
 
@@ -32,20 +35,30 @@ public class ArrowKeySelect : MonoBehaviour
         }
     }
 
+    private void SelectFirstButton()
+    {
+        if (EventSystem.current != null && firstButton != null && firstButton.isActiveAndEnabled && firstButton.interactable)
+        {
+            EventSystem.current.SetSelectedGameObject(firstButton.gameObject);
+        }
+    }
+
     private bool WasArrowPressed()
     {
-#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
-        if (Keyboard.current == null) return false;
-
-        return Keyboard.current.upArrowKey.wasPressedThisFrame
-            || Keyboard.current.downArrowKey.wasPressedThisFrame
-            || Keyboard.current.leftArrowKey.wasPressedThisFrame
-            || Keyboard.current.rightArrowKey.wasPressedThisFrame
-            || Keyboard.current.wKey.wasPressedThisFrame
-            || Keyboard.current.sKey.wasPressedThisFrame
-            || Keyboard.current.aKey.wasPressedThisFrame
-            || Keyboard.current.dKey.wasPressedThisFrame;
-#else
+#if ENABLE_INPUT_SYSTEM
+        if (Keyboard.current != null)
+        {
+            return Keyboard.current.upArrowKey.wasPressedThisFrame
+                || Keyboard.current.downArrowKey.wasPressedThisFrame
+                || Keyboard.current.leftArrowKey.wasPressedThisFrame
+                || Keyboard.current.rightArrowKey.wasPressedThisFrame
+                || Keyboard.current.wKey.wasPressedThisFrame
+                || Keyboard.current.sKey.wasPressedThisFrame
+                || Keyboard.current.aKey.wasPressedThisFrame
+                || Keyboard.current.dKey.wasPressedThisFrame;
+        }
+#endif
+#if ENABLE_LEGACY_INPUT_MANAGER
         return Input.GetKeyDown(KeyCode.UpArrow)
             || Input.GetKeyDown(KeyCode.DownArrow)
             || Input.GetKeyDown(KeyCode.LeftArrow)
@@ -54,6 +67,8 @@ public class ArrowKeySelect : MonoBehaviour
             || Input.GetKeyDown(KeyCode.S)
             || Input.GetKeyDown(KeyCode.A)
             || Input.GetKeyDown(KeyCode.D);
+#else
+        return false;
 #endif
     }
 }

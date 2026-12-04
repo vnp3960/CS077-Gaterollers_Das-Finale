@@ -284,8 +284,8 @@ public class BossFight : MonoBehaviour
     void BuildUI()
     {
         Canvas canvas = null;
-        if (ScoreKeeper.instance != null && ScoreKeeper.instance.scoreText != null)
-            canvas = ScoreKeeper.instance.scoreText.canvas;
+        if (ScoreKeeper.instance != null && ScoreKeeper.instance.catNipText != null)
+            canvas = ScoreKeeper.instance.catNipText.canvas;
         if (canvas == null) canvas = FindAnyObjectByType<Canvas>();
         if (canvas == null) { Debug.LogWarning("BossFight: no Canvas found for the boss UI"); return; }
 

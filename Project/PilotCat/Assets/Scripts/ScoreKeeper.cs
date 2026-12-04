@@ -1,3 +1,4 @@
+using UnityEngine.EventSystems;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
@@ -18,7 +19,10 @@ public class ScoreKeeper : MonoBehaviour
     // Where the mission is: Briefing, Flying, ExtractionReady, BossFight or an ending
     public static MissionMachine mission = new MissionMachine();
 
-    public TMP_Text scoreText;
+    [Header("HUD")]
+    public TMP_Text catNipText;    // e.g. "45 / 50"
+    public TMP_Text fishText;      // e.g. "0"
+    public TMP_Text killsText;     // e.g. "0"
 
     [Header("Cargo")]
     public int goal = 50;          // Cat Nip hold size; a full hold calls the beacons
@@ -69,7 +73,11 @@ public class ScoreKeeper : MonoBehaviour
         kills = 0;
         if (winMessage != null) winMessage.SetActive(false);
         if (cargoPanel != null) cargoPanel.gameObject.SetActive(false);
-        if (messageText != null) messageText.gameObject.SetActive(false);
+        if (messageText != null)
+        {
+            messageText.gameObject.SetActive(true);
+            messageText.transform.parent.gameObject.SetActive(false);
+        }
         ShowBriefing();
     }
 
@@ -88,27 +96,30 @@ public class ScoreKeeper : MonoBehaviour
     {
         PlayerMover player = FindAnyObjectByType<PlayerMover>();
         int shieldCost = player != null ? player.fishPerShield : 3;
-        return Briefing.Build(briefingText, goal, marketFishNeeded, shieldCost, "Press Space to take off");
+        return Briefing.Build(briefingText, goal, marketFishNeeded, shieldCost, "");
     }
 
     void UpdateHud()
     {
-        if (scoreText == null) return;
-        scoreText.text = catNip + " / " + goal
-            + "   Fish: " + cargo.Count(ItemType.FishSnack)
-            + "   Kills: " + kills;
+        int fish = cargo.Count(ItemType.FishSnack);
+
+        if (catNipText != null) catNipText.text = catNip + " / " + goal;
+        if (fishText != null) fishText.text = fish.ToString();
+        if (killsText != null) killsText.text = kills.ToString();
     }
 
     void Update()
     {
-        // Briefing: Space takes off
+        // Briefing: Space/Enter submits the highlighted button (or starts if none is selected)
         if (mission.State == MissionState.Briefing)
         {
             UpdateHud();
-            if (Input.GetKeyDown(KeyCode.Space) && mission.TryChange(MissionState.Flying))
+            GameObject selected = EventSystem.current != null
+                ? EventSystem.current.currentSelectedGameObject
+                : null;
+            if (selected == null && Input.GetKeyDown(KeyCode.Space))
             {
-                if (briefingPanel != null) briefingPanel.SetActive(false);
-                Time.timeScale = 1f;
+                StartMission();
             }
             return;
         }
@@ -130,10 +141,18 @@ public class ScoreKeeper : MonoBehaviour
         }
 
         // Hide the pop-up message after a moment
-        if (messageText != null && messageTimer > 0f)
+        if (messageText != null)
         {
-            messageTimer -= Time.deltaTime;
-            if (messageTimer <= 0f) messageText.gameObject.SetActive(false);
+            if (messageTimer > 0f)
+            {
+                messageTimer -= Time.deltaTime;
+                if (messageTimer <= 0f)
+                    messageText.transform.parent.gameObject.SetActive(false);
+            }
+            else if (messageText.transform.parent.gameObject.activeSelf)
+            {
+                messageText.transform.parent.gameObject.SetActive(false);
+            }
         }
 
         // Full hold: Flying -> ExtractionReady
@@ -152,10 +171,25 @@ public class ScoreKeeper : MonoBehaviour
         }
     }
 
+    public void StartMission()
+    {
+        if (mission.State == MissionState.Briefing && mission.TryChange(MissionState.Flying))
+        {
+            if (briefingPanel != null) briefingPanel.SetActive(false);
+            Time.timeScale = 1f;
+        }
+    }
+
     public void RestartGame()
     {
         if (!mission.IsOver) return;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    public void ExitToMainMenu()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("MainMenu");
     }
 
     // The fish decide the ending: enough fish brings the Market beacon, otherwise the Orphanage
@@ -180,6 +214,7 @@ public class ScoreKeeper : MonoBehaviour
         if (messageText == null) return;
         messageText.text = msg;
         messageText.gameObject.SetActive(true);
+        messageText.transform.parent.gameObject.SetActive(true);
         messageTimer = messageTime;
     }
 

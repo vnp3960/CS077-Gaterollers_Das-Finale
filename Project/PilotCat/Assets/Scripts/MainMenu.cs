@@ -71,7 +71,7 @@ public class MainMenu : MonoBehaviour
         if (controlsText != null)
         {
             controlsText.text = Briefing.Build(storyText, catNipGoal, marketFishNeeded, fishPerShield,
-                                               "Press Esc or click Back to return");
+                                               "");
         }
     }
 
