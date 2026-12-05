@@ -32,7 +32,7 @@
 ### 1.1 Premise & Vision
 *Pilot Cat* is an original 3D side-scrolling arcade shooter built in **Unity 6 (URP)**. The concept came out of a collaborative 10-minute whiteboard brainstorm in Action 11B, where the team moved away from the VOID RUNNERS framework to create an original character, fictional world and central storyline.
 
-The game features **Duke "Pilot Cat"**, an ace aviator flying his biplane (*The Viridescent Claw*) across the **Catlantic**. Duke flies freely around the screen while Cat Nip supplies and Watch Dogs Order balloons stream in from the right over a slowly drifting sky.
+The game features **Duke "Pilot Cat"**, an ace aviator flying his biplane (*The Viridescent Claw*) across the **Catlantic**. Duke flies freely around the screen while Cat Nip supplies, Fish Snacks, and Watch Dogs Order balloons stream in from the right over a slowly drifting sky.
 
 ### 1.2 Story & Lore
 Duke, also known as Pilot Cat, is one of the most infamous felines in **Catlandia**. Under the tutelage of the legendary ace "Trigger" from Strangereal, Duke became an expert aviator. He now operates as an international Cat Nip smuggler, flying across the Catlantic into **K-9topia**.
@@ -59,7 +59,9 @@ Despite being relentlessly pursued by the **Watch Dogs Order** and the **Interna
 | **Duke the Pilot Cat** | Protagonist | The player, main character |
 | **Golden Claw** | Vehicle | Duke's custom vintage biplane |
 | **Cat Nip** | Collectible | The valuable resource central to the story |
+| **Fish Snacks** | Collectible | Secondary resource used for defensive shields and unlocking the Market extraction route |
 | **Watch Dogs Order** | Enemy Faction | International police authority pursuing Duke |
+| **BossDogg** | Boss Antagonist | Watch Dogs commander who ambushes Duke after reaching an extraction beacon |
 | **Rogue the Pirate Cat** | Antagonist | Duke's old friend from early age, reduced to a malicious entity due to jealousy and greed |
 | **Madison the Golden Retriever** | Support | Duke's most trustworthy ally |
 | **Trigger/3 Strikes** | Background Support | Legendary ace who trained Duke |
@@ -70,25 +72,31 @@ Despite being relentlessly pursued by the **Watch Dogs Order** and the **Interna
 
 ### 2.1 Core Gameplay Loop
 ```
-[ Launch Level ] ➔ [ Dodge & Shoot Watch Dogs ] ➔ [ Collect 50 Cat Nip ] ➔ [ Extraction Beacon Appears ] ➔ [ Reach Beacon = Win ]
-                          │
-                          └─ Hit a Watch Dog = Shot Down (Game Over)
+[ Mission Briefing ] ➔ [ Dodge & Shoot Watch Dogs ] ➔ [ Collect 50 Cat Nip & Fish Snacks ] ➔ [ Extraction Beacon Appears ] ➔ [ Defeat BossDogg = Win ]
+                                │                                                                 │
+                                │                                                                 ├─ 3+ Fish = Gold Market Beacon (2x Score)
+                                │                                                                 └─ <3 Fish = Green Orphanage Beacon (1x Score)
+                                └─ Hit a Watch Dog / Boss Shot = Shot Down (Game Over)
 ```
 
-### 2.2 Player Controls
+### 2.2 Player Controls & Keyboard Shortcuts
 | Control Input | In-Game Action | Engine Mechanics / Logic |
 | :--- | :--- | :--- |
-| **W / Up Arrow** | Ascend Aircraft | `Input.GetAxis("Vertical")` translates +Y, clamped to screen |
-| **S / Down Arrow** | Descend Aircraft | `Input.GetAxis("Vertical")` translates −Y, clamped to screen |
-| **A / Left Arrow** | Move Left | `Input.GetAxis("Horizontal")` translates −X, clamped to screen |
-| **D / Right Arrow** | Move Right | `Input.GetAxis("Horizontal")` translates +X, clamped short of the spawn zone |
-| **Spacebar** | Fire | `Input.GetKeyDown(KeyCode.Space)` instantiates a bullet prefab |
+| **W / Up Arrow** | Ascend Aircraft / Navigate UI Up | `Input.GetAxis("Vertical")` translates +Y, clamped to screen; `ArrowKeySelect.cs` highlights previous menu button |
+| **S / Down Arrow** | Descend Aircraft / Navigate UI Down | `Input.GetAxis("Vertical")` translates −Y, clamped to screen; `ArrowKeySelect.cs` highlights next menu button |
+| **A / Left Arrow** | Move Left / Navigate UI Left | `Input.GetAxis("Horizontal")` translates −X, clamped to screen; `ArrowKeySelect.cs` moves UI selection |
+| **D / Right Arrow** | Move Right / Navigate UI Right | `Input.GetAxis("Horizontal")` translates +X, clamped short of the spawn zone; `ArrowKeySelect.cs` moves UI selection |
+| **Spacebar** | Fire / Quick-Start Briefing | `Input.GetKeyDown(KeyCode.Space)` instantiates a bullet prefab in flight, or starts the mission from Briefing if no button is selected |
+| **Enter / Return** | Confirm Highlighted UI Button | Submits the currently selected `EventSystem` button across `MainMenu`, `BriefingPanel`, and `PauseMenuPanel` |
+| **Tab (Hold)** | Inspect Cargo Hold | `Input.GetKey(KeyCode.Tab)` toggles `cargoPanel` showing live `Cat Nip` capacity and `Fish Snacks` count |
+| **Esc / Pause Button** | Toggle Pause Menu | Opens/closes `PauseMenuPanel` (`Resume`, `Restart`, `Quit`) and freezes/restores `Time.timeScale` |
 | **R** | Restart (after win or game over) | Reloads `MainScene` via `SceneManager` |
 
 ### 2.3 Scoring & Difficulty
 * **Cat Nip:** +1 per bag collected. Collecting **50** sends in the Extraction Beacon.
+* **Fish Snacks:** +1 per fish collected. Carrying **3 or more** Fish Snacks upon reaching extraction calls the gold **Catmerica Market Beacon** (`2×` final score); carrying fewer than 3 calls the green **Orphanage Beacon** (`1×` final score).
 * **Kills:** +1 per Watch Dog balloon shot down.
-* **Final Score:** `Cat Nip × Kills`, shown on both the win and game-over screens.
+* **Final Score:** `Cat Nip × Kills` (or `Cat Nip × Kills × 2` for a Market Delivery), shown on both the win and game-over screens.
 * **Difficulty ramp:** every 10 Cat Nip, Watch Dogs spawn more often and fly faster.
 
 | Cat Nip | Watch Dog spawn interval | Watch Dog speed |
@@ -105,7 +113,9 @@ Despite being relentlessly pursued by the **Watch Dogs Order** and the **Interna
 | **Duke / Pilot Cat** | Main playable character | `PilotCat_Aircraft` |
 | **Golden Claw** | Player aircraft | Biplane model (child of `PilotCat_Aircraft`) |
 | **Watch Dogs Order** | Main opposing faction | `Hazard` prefab (Watch Dog balloon) |
-| **Cat Nip** | Collectible and score resource | `CatNip` prefab, HUD bag icon |
+| **BossDogg** | Post-delivery boss enemy | `BossDogg` prefab / `BossDogg_Scene` |
+| **Cat Nip** | Collectible and score resource | `CatNip` prefab, `Catnip_Icon` HUD sprite |
+| **Fish Snacks** | Collectible for shields & Market extraction route | `FishSnack` prefab, `FishSnack_Icon` HUD sprite |
 | **Madison the Golden Retriever** | Main support character | WIP |
 | **Rogue the Pirate Cat** | Main Antagonist/Boss | WIP |
 | **Trigger** | Duke's legendary flight instructor | Story only |
@@ -120,20 +130,22 @@ Despite being relentlessly pursued by the **Watch Dogs Order** and the **Interna
 | Environment Scrolling | Scrolling sky and ocean backgrounds | 🟡 Partial — sky and clouds done; ocean planned | `SkyPan.cs`, `BackgroundScroll.cs` |
 | Projectile System | Fire projectiles with particle effects | ✅ Done | `Bullet.cs`, `BalloonPop` |
 | Enemy Spawning | Generate obstacles and opposing entities | ✅ Done | `Spawner.cs` |
-| Cat Nip Collection | Collect resources and increase score | ✅ Done | `PlayerMover.cs`, `ScoreKeeper.cs` |
-| Mission Progression | Objectives and mission states | 🟡 Partial — beacon win/lose done; branching states planned (Req. 4) | `ScoreKeeper.cs` |
+| Cat Nip & Fish Collection | Collect resources, inspect hold (`Tab`), and update HUD counters | ✅ Done | `PlayerMover.cs`, `ScoreKeeper.cs`, `CargoHold` |
+| Multi-Stat Icon HUD | Top-left `HudPill` with Catnip, Fish, and Kills icons and dynamic counters | ✅ Done | `ScoreKeeper.cs`, `ModelToSprite.cs` |
+| Keyboard UI Shortcuts | Arrow-key / WASD button highlighting and `Enter` confirmation on menus | ✅ Done | `ArrowKeySelect.cs`, `MainMenu.cs` |
+| Mission Progression | Briefing, Market vs. Orphanage beacons, and BossDogg battle | ✅ Done | `ScoreKeeper.cs`, `MissionMachine`, `BossFight.cs` |
 
 ---
 
 ## 3. LEVEL DESIGN & TECHNICAL ARCHITECTURE
 
 ### 3.1 Scene Hierarchy (`MainScene.unity`)
-* **Environment:** Panoramic skybox rotated slowly by `SkyPan.cs`; low-poly clouds drifting and wrapping via `BackgroundScroll.cs`.
+* **Environment:** Panoramic skybox rotated slowly by `SkyPan.cs`; low-poly clouds (`Cloud` to `Cloud (4)`) drifting and wrapping via `BackgroundScroll.cs`.
 * **Player:** `PilotCat_Aircraft` with kinematic Rigidbody, Box Collider, Audio Source, `PlayerMover.cs` and `FaceCamera.cs`. Child objects: biplane model (nose tilts with `PlaneTilt.cs`) and a `Propeller` (spinning via `Spin.cs`, looping engine audio).
-* **Camera:** `Main Camera` carries the background music Audio Source and a 3D Cat Nip bag icon pinned to the top-left of the view.
-* **Spawners:** `Spawner` (Cat Nip, random height) and `HazardSpawner` (Watch Dogs, difficulty scaling), both using `Spawner.cs`.
-* **Prefabs:** `CatNip`, `Hazard` (Watch Dog balloon), `Bullet`, `Beacon`, `BalloonPop` (particle burst). Gameplay prefabs use trigger colliders and tags.
-* **UI:** `Canvas` with `ScoreText` (bag icon + `0 / 50   Kills: 0`) and `WinText` (end screen). Managed by `ScoreKeeper.cs`.
+* **Camera:** `Main Camera` carries the background music Audio Source.
+* **Spawners:** `Spawner` (Cat Nip, random height), `FishSpawner` (Fish Snacks), and `HazardSpawner` (Watch Dogs, difficulty scaling), all using `Spawner.cs`.
+* **Prefabs:** `CatNip`, `FishSnack`, `Hazard` (Watch Dog balloon), `Bullet`, `BeaconMarket`, `BeaconOrphanage`, `BossDogg`, `BalloonPop` (particle burst). Gameplay prefabs use trigger colliders and tags.
+* **UI:** `Canvas` with `HudPill` (containing three nested icon-text stat groups: `CatnipStat`, `FishStat`, and `KillsStat`), `BriefingPanel`, `CargoPanel`, `BeaconAlertPill`, `PauseButton`, `PauseMenuPanel`, and `WinText` (end screen). Managed by `ScoreKeeper.cs` and `ArrowKeySelect.cs`.
 
 ### 3.2 Scripts
 | Script | Purpose |
@@ -141,8 +153,12 @@ Despite being relentlessly pursued by the **Watch Dogs Order** and the **Interna
 | `PlayerMover.cs` | 2D flight (W/A/S/D), screen clamping, shooting, pickup/hazard/beacon collisions, shoot and pickup audio |
 | `ScrollLeft.cs` | Moves pickups, hazards and the beacon leftward; destroys them off-screen |
 | `Spawner.cs` | Timed spawning at random heights; optional score-based difficulty scaling |
-| `Bullet.cs` | Bullet movement, destroys hazards, counts kills, explosion sound and balloon-pop particles |
-| `ScoreKeeper.cs` | Score UI, beacon trigger at goal, win/lose end screen, final score, crash sound, stops music on crash, restart |
+| `Bullet.cs` | Bullet movement, destroys hazards, damages BossDogg, counts kills, explosion sound and balloon-pop particles |
+| `ScoreKeeper.cs` | Updates `HudPill` (`catNipText`, `fishText`, `killsText`), manages `CargoHold` (`Tab` overlay) and `MissionMachine`, triggers Market/Orphanage beacons, win/lose end screen, crash sound, stops music on crash, restart |
+| `BossFight.cs` | Runs BossDogg intro, arena movement/shooting, player hearts UI, and boss health bar after beacon delivery |
+| `ArrowKeySelect.cs` | Enables keyboard arrow-key / WASD button selection and `Enter` confirmation on menu and briefing panels |
+| `MainMenu.cs` | Handles Main Menu scene loading and application quit |
+| `ModelToSprite.cs` | Editor tool (`Assets/Editor`) that converts 3D prefabs (`CatNip`, `FishSnack`) into transparent 2D HUD sprites |
 | `PlaneTilt.cs` | Eases the plane's nose up/down with vertical input |
 | `FaceCamera.cs` | Turns the plane with the camera's line of sight so it stays side-on anywhere on screen |
 | `BackgroundScroll.cs` | Drifting, wrapping background clouds |
@@ -232,7 +248,8 @@ public class PlayerMover : MonoBehaviour
 ```
 
 ### 3.4 Technical Notes & Fixes
-* **Input:** Unity 6 defaults to the new Input System; *Active Input Handling* was set to **Both** so `Input.GetAxis` works.
+* **Input:** Unity 6 defaults to the new Input System; *Active Input Handling* was set to **Both** so `Input.GetAxis` and keyboard UI shortcuts (`ArrowKeySelect.cs`) work together.
+* **Dynamic HUD Layout:** Migrated `HudPill` from a single `ScoreText` string to three nested `Horizontal Layout Group` + `Content Size Fitter` containers (`CatnipStat`, `FishStat`, `KillsStat`) with 2D sprites generated via `ModelToSprite.cs` so counters resize dynamically without overlapping.
 * **UI visibility:** The Game view occasionally stopped drawing UI; closing and reopening the Game tab fixed it. Test in **16:9**.
 * **Git:** Long Meshy file names exceeded the Windows path limit and blocked commits; all imported assets were renamed to short names. The `Packages` folder had to be force-added so teammates get URP and TextMeshPro.
 * **Missing `.meta` files:** The repo's root `.gitignore` (a Visual Studio template) contained `*.meta`, which silently excluded every Unity `.meta` file. Fixed by adding `!*.meta` as the first line of the PilotCat `.gitignore`, then committing the `.meta` files.
@@ -251,12 +268,14 @@ public class PlayerMover : MonoBehaviour
 | **TC-04** | URP Materials | 3D models render textures cleanly | Imported models textured via URP Lit materials | **PASS** |
 | **TC-05** | Shooting | Space fires a bullet that destroys Watch Dogs | Bullet destroys hazard, explosion plays, kills increase | **PASS** |
 | **TC-06** | Hazard Collision | Hitting a Watch Dog shows game over with final score | "Shot Down!" screen with Cat Nip × Kills | **PASS** |
-| **TC-07** | Win Condition | 50 Cat Nip spawns beacon; touching it wins | Beacon appears; "Delivery Complete!" screen shown | **PASS** |
+| **TC-07** | Win Condition | 50 Cat Nip spawns beacon; touching it leads to delivery | Beacon appears; triggers BossDogg & delivery ending screen | **PASS** |
 | **TC-08** | Difficulty Ramp | Watch Dogs spawn faster and move faster every 10 Cat Nip | Visibly denser and faster waves at 30–40+ Cat Nip | **PASS** |
-| **TC-09** | Restart | R restarts after win or game over | Scene reloads; score and kills reset to 0 | **PASS** |
+| **TC-09** | Restart | R restarts after win or game over | Scene reloads; score, fish, and kills reset to 0 | **PASS** |
 | **TC-10** | Audio | Music loops in play; stops on crash; crash, shoot and pickup sounds play | Music cuts on crash, crash sound plays once | **PASS** |
 | **TC-11** | Plane Tilt | Nose eases up on W, down on S, levels when released | Smooth tilt; propeller follows the model | **PASS** |
 | **TC-12** | Balloon Pop | Shooting a Watch Dog spawns a red/white particle burst | Burst plays and cleans itself up | **PASS** |
+| **TC-13** | Multi-Stat Icon HUD | Catnip (`0 / 50`), Fish (`0`), and Kills (`0`) update cleanly without overlap | All three icon-counter groups auto-size inside `HudPill` | **PASS** |
+| **TC-14** | Keyboard Shortcuts | Arrow keys / WASD highlight menu buttons; `Enter` confirms; `Tab` shows cargo | Menu navigation, briefing start, and `Tab` cargo hold work via keyboard | **PASS** |
 
 ---
 
@@ -274,9 +293,10 @@ public class PlayerMover : MonoBehaviour
 > Individual contributions will be updated as team members complete their assigned requirements (see [Section 6](#6-final-requirements--task-assignments)).
 
 ### 5.2 AI Assistance & Verification (Course Requirement R5)
-* **Claude (Anthropic):** Used as a step-by-step guide while building the game in Unity. Provided scripts (`PlayerMover`, `Spawner`, `ScoreKeeper`, `Bullet`, etc.), troubleshooting (input system, UI visibility, Git path limits) and asset search. All steps were carried out by hand in the editor.
+* **Claude (Anthropic):** Used as a step-by-step guide while building the game in Unity. Provided scripts (`PlayerMover`, `Spawner`, `ScoreKeeper`, `Bullet`, `BossFight`, etc.), troubleshooting (input system, UI visibility, Git path limits) and asset search. All steps were carried out by hand in the editor.
+* **Gemini (Google):** Assisted with migrating `HudPill` to a multi-stat icon layout (`CatnipStat`, `FishStat`, `KillsStat`), creating the `ModelToSprite.cs` 3D-to-2D UI sprite generator, updating `ScoreKeeper.cs` and `BossFight.cs` HUD references, and updating the GDD.
 * **Meshy AI:** Generated the biplane, Cat Nip bag and Watch Dog balloon 3D models from prompts and reference art; remeshed to game-ready polygon counts.
-* **Verification Check:** Every script was tested in Play mode (see TC-01 to TC-12). `Input.GetAxis("Vertical")` was checked against Unity API documentation (returns −1.0 to 1.0).
+* **Verification Check:** Every script was tested in Play mode (see TC-01 to TC-14). `Input.GetAxis("Vertical")` was checked against Unity API documentation (returns −1.0 to 1.0).
 * **Status:** **VERIFIED & ACTIVE**.
 
 AI assistance may be used to support programming explanations, documentation and development research, under these documentation rules:
