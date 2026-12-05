@@ -26,6 +26,9 @@ public class PlayerMover : MonoBehaviour
     public int fishPerShield = 3;     // fish spent for one shield
     public GameObject shieldVisual;   // optional bubble shown while the shield is up
     bool shieldUp;
+    bool restoredFromSave;
+
+    public bool HasShield => shieldUp;
 
     [Header("Boss Fight")]
     public float hitRecoverTime = 1.2f;   // blinking, can't be hit again, after losing a heart
@@ -42,7 +45,8 @@ public class PlayerMover : MonoBehaviour
 
     void Start()
     {
-        SetShield(false);
+        if (!restoredFromSave)
+            SetShield(false);
 
         // The plane's own renderers (not the shield bubble), for blinking after a hit
         var list = new System.Collections.Generic.List<Renderer>();
@@ -53,8 +57,8 @@ public class PlayerMover : MonoBehaviour
         }
         planeRenderers = list.ToArray();
 
-        // Debug: start with cargo already in the hold (only works in the Editor)
-        if (Application.isEditor)
+        // Debug: start with cargo already in the hold (only works in the Editor, and skipped on save load)
+        if (Application.isEditor && !restoredFromSave)
         {
             if (startingCatNip > 0)
             {
@@ -63,6 +67,13 @@ public class PlayerMover : MonoBehaviour
             }
             if (startingFish > 0) ScoreKeeper.cargo.TryAdd(ItemType.FishSnack, startingFish);
         }
+    }
+
+    public void RestoreState(Vector3 position, bool shield)
+    {
+        restoredFromSave = true;
+        transform.position = position;
+        SetShield(shield);
     }
 
     void Update()

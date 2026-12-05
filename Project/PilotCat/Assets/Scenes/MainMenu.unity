@@ -2015,6 +2015,7 @@ GameObject:
   - component: {fileID: 712193739}
   - component: {fileID: 712193738}
   - component: {fileID: 712193737}
+  - component: {fileID: 712193741}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -2108,6 +2109,22 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &712193741
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 712193736}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 325ceb3ff029b7b41bdb7b16c2498c3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIButtonSounds
+  moveSound: {fileID: 8300000, guid: 0ce01ac23a4373245ad5c9856b5906d7, type: 3}
+  moveVolume: 1
+  clickSound: {fileID: 8300000, guid: 5be063f7abe08314483a87b9f38df53c, type: 3}
+  clickVolume: 0.5
 --- !u!1001 &752792749
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2387,6 +2404,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
   gameScene: MainScene
   menuButtons: {fileID: 1152012752}
+  loadButton: {fileID: 1414161776}
   controlsPanel: {fileID: 187122839}
   controlsText: {fileID: 1883630858}
   storyText: 'Duke, the Watch Dogs are patrolling the Catlantic tonight.

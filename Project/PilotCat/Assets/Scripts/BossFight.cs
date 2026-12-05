@@ -50,13 +50,16 @@ public class BossFight : MonoBehaviour
     public Color hitFlashColor = new Color(1f, 0.35f, 0.35f);
     public AudioClip hitSound;                  // e.g. the explosion sound
     [Range(0f, 1f)] public float hitVolume = 0.4f;
-    public AudioClip defeatSound;
-    public AudioClip warningSound;
+    public AudioClip playerHurtSound;           // drag Cat_Hurt here
+    [Range(0f, 1f)] public float playerHurtVolume = 0.85f;
+    public AudioClip defeatSound;               // leave None if ScoreKeeper plays Victory Sound
+    public AudioClip warningSound;              // drag Boss_Warning here
 
     [Header("UI")]
     public TMP_FontAsset uiFont;                // optional: e.g. Fredoka-Bold SDF
 
     bool running;
+    int lastHearts;
     BossDogg boss;
     PlayerMover player;
     Material bulletMaterial;
@@ -90,6 +93,7 @@ public class BossFight : MonoBehaviour
     {
         if (running) return;
         running = true;
+        lastHearts = playerHearts;
 
         player = FindAnyObjectByType<PlayerMover>();
         StopSpawnersAndClear();
@@ -248,6 +252,13 @@ public class BossFight : MonoBehaviour
 
     public void ShowHearts(int current, int max)
     {
+        // Play Pilot Cat's hurt sound whenever a heart is lost (while still alive; 0 hearts plays LoseSound)
+        if (current < lastHearts && current > 0)
+        {
+            PlaySound(playerHurtSound, playerHurtVolume);
+        }
+        lastHearts = current;
+
         if (heartImages == null) return;
         for (int i = 0; i < heartImages.Length; i++)
         {

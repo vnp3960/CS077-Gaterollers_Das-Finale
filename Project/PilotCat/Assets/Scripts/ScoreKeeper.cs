@@ -37,6 +37,10 @@ public class ScoreKeeper : MonoBehaviour
     public string briefingText =
         "Duke, the Watch Dogs are patrolling the Catlantic tonight.\nFill your hold with Cat Nip and make your delivery.";
 
+    [Header("Pause")]
+    public GameObject pauseButton;
+    public GameObject pauseMenuPanel;
+
     [Header("Extraction")]
     public int marketFishNeeded = 3;          // fish Duke must carry for the Market to trade
     public GameObject marketBeaconPrefab;     // gold, high
@@ -57,9 +61,17 @@ public class ScoreKeeper : MonoBehaviour
         "Special Delivery!\nThe orphanages of Settaria eat well tonight.";
 
     [Header("End Sounds")]
+    public AudioClip beaconSound;
+    [Range(0f, 1f)] public float beaconVolume = 0.85f;
+    public AudioClip bossMusic;
+    [Range(0f, 1f)] public float bossMusicVolume = 0.55f;
+    [Range(0.1f, 3f)] public float musicFadeTime = 0.9f;
+    public AudioClip victorySound;
+    [Range(0f, 1f)] public float victoryVolume = 0.85f;
     public AudioClip loseSound;
     [Range(0f, 1f)] public float loseVolume = 0.8f;
     public AudioSource music;
+    Coroutine musicTransition;
 
     void Awake()
     {
@@ -78,12 +90,71 @@ public class ScoreKeeper : MonoBehaviour
             messageText.gameObject.SetActive(true);
             messageText.transform.parent.gameObject.SetActive(false);
         }
+
+        if (SaveManager.PendingLoad)
+        {
+            SaveManager.PendingLoad = false;
+            PilotCatSaveData data = SaveManager.LoadGame();
+            if (data != null)
+            {
+                ApplyLoadedSave(data);
+                return;
+            }
+        }
+
         ShowBriefing();
+    }
+
+    void ApplyLoadedSave(PilotCatSaveData data)
+    {
+        cargo = new CargoHold(goal);
+        if (data.catNip > 0)
+            cargo.TryAdd(ItemType.CatNip, Mathf.Min(data.catNip, goal));
+        if (data.fishSnacks > 0)
+            cargo.TryAdd(ItemType.FishSnack, data.fishSnacks);
+
+        kills = data.kills;
+
+        PlayerMover player = FindAnyObjectByType<PlayerMover>();
+        if (player != null)
+        {
+            player.RestoreState(new Vector3(data.playerX, data.playerY, data.playerZ), data.hasShield);
+        }
+
+        mission.TryChange(MissionState.Flying);
+        if (briefingPanel != null) briefingPanel.SetActive(false);
+        if (pauseButton != null) pauseButton.SetActive(true);
+        if (pauseMenuPanel != null) pauseMenuPanel.SetActive(false);
+        Time.timeScale = 1f;
+        UpdateHud();
+        ShowMessage("Progress Loaded!");
+    }
+
+    public void SaveCurrentProgress()
+    {
+        PlayerMover player = FindAnyObjectByType<PlayerMover>();
+        Vector3 pos = player != null ? player.transform.position : Vector3.zero;
+
+        PilotCatSaveData data = new PilotCatSaveData
+        {
+            catNip = catNip,
+            fishSnacks = cargo.Count(ItemType.FishSnack),
+            kills = kills,
+            playerX = pos.x,
+            playerY = pos.y,
+            playerZ = pos.z,
+            hasShield = player != null && player.HasShield
+        };
+
+        SaveManager.SaveGame(data);
+        ShowMessage("Game Saved!");
     }
 
     void ShowBriefing()
     {
         Time.timeScale = 0f; // the world waits until takeoff
+        if (pauseButton != null) pauseButton.SetActive(false);
+        if (pauseMenuPanel != null) pauseMenuPanel.SetActive(false);
         UpdateHud();
         if (briefingPanel == null) return;
         briefingPanel.SetActive(true);
@@ -113,6 +184,9 @@ public class ScoreKeeper : MonoBehaviour
         // Briefing: Space/Enter submits the highlighted button (or starts if none is selected)
         if (mission.State == MissionState.Briefing)
         {
+            if (pauseMenuPanel != null && pauseMenuPanel.activeSelf)
+                pauseMenuPanel.SetActive(false);
+
             UpdateHud();
             GameObject selected = EventSystem.current != null
                 ? EventSystem.current.currentSelectedGameObject
@@ -164,10 +238,14 @@ public class ScoreKeeper : MonoBehaviour
             SendBeacons();
         }
 
-        // After an ending, R restarts
-        if (mission.IsOver && Input.GetKeyDown(KeyCode.R))
+        // After an ending, keep pause closed and allow R to restart
+        if (mission.IsOver)
         {
-            RestartGame();
+            if (pauseMenuPanel != null && pauseMenuPanel.activeSelf)
+                pauseMenuPanel.SetActive(false);
+
+            if (Input.GetKeyDown(KeyCode.R))
+                RestartGame();
         }
     }
 
@@ -176,6 +254,7 @@ public class ScoreKeeper : MonoBehaviour
         if (mission.State == MissionState.Briefing && mission.TryChange(MissionState.Flying))
         {
             if (briefingPanel != null) briefingPanel.SetActive(false);
+            if (pauseButton != null) pauseButton.SetActive(true);
             Time.timeScale = 1f;
         }
     }
@@ -183,6 +262,7 @@ public class ScoreKeeper : MonoBehaviour
     public void RestartGame()
     {
         if (!mission.IsOver) return;
+        SaveManager.PendingLoad = false;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
@@ -229,16 +309,89 @@ public class ScoreKeeper : MonoBehaviour
             return;
         }
 
+        if (beaconSound != null && Camera.main != null)
+        {
+            AudioSource.PlayClipAtPoint(beaconSound, Camera.main.transform.position, beaconVolume);
+        }
+
         // Delivered: BossDogg shows up before the ending is paid out.
-        // (No BossFight object in the scene = straight to the ending, like before.)
-        if (BossFight.instance != null) BossFight.instance.Begin();
-        else BossDefeated();
+        if (BossFight.instance != null)
+        {
+            if (musicTransition != null) StopCoroutine(musicTransition);
+            musicTransition = StartCoroutine(TransitionToBossMusic());
+            BossFight.instance.Begin();
+        }
+        else
+        {
+            BossDefeated();
+        }
+    }
+
+    System.Collections.IEnumerator TransitionToBossMusic()
+    {
+        float introDuration = BossFight.instance != null ? BossFight.instance.introTime : 0.5f;
+        float fadeOutDuration = Mathf.Min(musicFadeTime, introDuration * 0.5f);
+
+        // 1. Smoothly fade out the regular flight music so Beacon_Reach and Boss_Warning breathe
+        if (music != null && music.isPlaying)
+        {
+            float startVol = music.volume;
+            float elapsed = 0f;
+            while (elapsed < fadeOutDuration)
+            {
+                elapsed += Time.deltaTime;
+                music.volume = Mathf.Lerp(startVol, 0f, elapsed / fadeOutDuration);
+                yield return null;
+            }
+            music.Stop();
+        }
+
+        // 2. Hold silence for the rest of the "BOSS INCOMING" siren & BossDogg's rise
+        float remainingIntro = Mathf.Max(0f, introDuration - fadeOutDuration - 0.35f);
+        if (remainingIntro > 0f)
+            yield return new WaitForSeconds(remainingIntro);
+
+        // 3. Swell in the boss music right as BossDogg reaches fighting position
+        if (music != null && bossMusic != null && !mission.IsOver)
+        {
+            music.clip = bossMusic;
+            music.volume = 0f;
+            music.loop = true;
+            music.Play();
+
+            float elapsed = 0f;
+            while (elapsed < musicFadeTime && !mission.IsOver)
+            {
+                elapsed += Time.deltaTime;
+                music.volume = Mathf.Lerp(0f, bossMusicVolume, elapsed / musicFadeTime);
+                yield return null;
+            }
+            if (!mission.IsOver)
+                music.volume = bossMusicVolume;
+        }
+
+        musicTransition = null;
     }
 
     // Called by BossFight when BossDogg goes down: show the ending picked at the beacon
     public void BossDefeated()
     {
         if (!mission.TryWinBoss()) return;
+
+        if (musicTransition != null)
+        {
+            StopCoroutine(musicTransition);
+            musicTransition = null;
+        }
+
+        // Cut boss music completely—just like Lose()—so the victory fanfare stands out
+        if (music != null) music.Stop();
+
+        if (victorySound != null && Camera.main != null)
+        {
+            AudioSource.PlayClipAtPoint(victorySound, Camera.main.transform.position, victoryVolume);
+        }
+
         ShowEnd(mission.State == MissionState.MarketDelivery ? marketEndingText : orphanageEndingText);
     }
 
@@ -246,6 +399,12 @@ public class ScoreKeeper : MonoBehaviour
     {
         // Only once, and never after a delivery
         if (!mission.TryChange(MissionState.ShotDown)) return;
+
+        if (musicTransition != null)
+        {
+            StopCoroutine(musicTransition);
+            musicTransition = null;
+        }
 
         if (music != null) music.Stop();
 
@@ -259,6 +418,9 @@ public class ScoreKeeper : MonoBehaviour
 
     void ShowEnd(string title)
     {
+        if (pauseButton != null) pauseButton.SetActive(false);
+        if (pauseMenuPanel != null) pauseMenuPanel.SetActive(false);
+
         int finalScore = MissionMachine.FinalScore(mission.State, catNip, kills);
         string doubled = mission.State == MissionState.MarketDelivery ? " x 2" : "";
 

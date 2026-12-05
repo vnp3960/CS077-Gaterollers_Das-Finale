@@ -1,9 +1,10 @@
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using TMPro;
 using PilotCat.Core;
 
-// Title screen: Start, Load (placeholder), Controls, Exit.
+// Title screen: Start, Load, Controls, Exit.
 // Hook each button's On Click to one of the public methods below.
 public class MainMenu : MonoBehaviour
 {
@@ -12,6 +13,7 @@ public class MainMenu : MonoBehaviour
 
     [Header("Title Screen")]
     public GameObject menuButtons;     // the MenuButtons group, hidden while the Controls page is open
+    public Button loadButton;          // optional: drag LoadButton here to grey it out when no save exists
 
     [Header("Controls Page")]
     public GameObject controlsPanel;   // full-screen panel with the text and a Back button
@@ -25,15 +27,19 @@ public class MainMenu : MonoBehaviour
     public int fishPerShield = 3;
 
     [Header("Messages")]
-    public TMP_Text messageText;       // short pop-ups like "Load is coming soon"
+    public TMP_Text messageText;       // short pop-ups like "No saved game found!"
     public float messageTime = 2f;
     float messageTimer;
 
     void Start()
     {
         Time.timeScale = 1f; // in case we arrive from a frozen game screen
+        AudioListener.pause = false;
         HideControls();
         if (messageText != null) messageText.gameObject.SetActive(false);
+
+        if (loadButton != null)
+            loadButton.interactable = SaveManager.HasSave();
     }
 
     void Update()
@@ -54,13 +60,20 @@ public class MainMenu : MonoBehaviour
 
     public void StartGame()
     {
+        SaveManager.PendingLoad = false;
         SceneManager.LoadScene(gameScene);
     }
 
     public void LoadGame()
     {
-        // Placeholder until the save system is in (Req. 2)
-        ShowMessage("Load is coming soon");
+        if (!SaveManager.HasSave())
+        {
+            ShowMessage("No saved game found!");
+            return;
+        }
+
+        SaveManager.PendingLoad = true;
+        SceneManager.LoadScene(gameScene);
     }
 
     public void ShowControls()
