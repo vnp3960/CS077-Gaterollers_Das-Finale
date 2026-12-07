@@ -124,8 +124,10 @@ public class BossFight : MonoBehaviour
             yield break;
         }
 
-        boss = SpawnBoss(new Vector3(bossX, riseFromY, z));
-        yield return boss.StartCoroutine(boss.RiseTo(new Vector3(bossX, 0f, z), introTime));
+        // Fight from where the boss is placed in the scene (Boss X is only used if he's spawned from the prefab)
+        Vector3 fightPos = preloaded != null ? preloaded.transform.position : new Vector3(bossX, 0f, z);
+        boss = SpawnBoss(new Vector3(fightPos.x, riseFromY, fightPos.z));
+        yield return boss.StartCoroutine(boss.RiseTo(fightPos, introTime));
 
         if (uiRoot != null)
         {
