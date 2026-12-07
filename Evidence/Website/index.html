@@ -289,6 +289,56 @@
       transform: translateY(-1px);
     }
 
+    /* Compact Header State When Scrolled Down */
+    header,
+    header .nav-container,
+    header .brand,
+    header nav ul,
+    header nav a {
+      transition: padding 0.2s ease, gap 0.2s ease, font-size 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    header.is-compact {
+      box-shadow: 0 3px 10px rgba(58, 28, 18, 0.22);
+    }
+
+    header.is-compact .nav-container {
+      padding: 6px 16px;
+      gap: 6px 10px;
+    }
+
+    header.is-compact .brand {
+      font-size: 1.05rem;
+      padding: 3px 11px;
+      box-shadow: 0 2px 0 var(--btn-cream-lip);
+    }
+
+    header.is-compact nav ul {
+      gap: 4px 6px;
+    }
+
+    header.is-compact nav a {
+      font-size: 0.78rem;
+      padding: 3px 8px;
+    }
+
+    @media (max-width: 600px) {
+      header.is-compact .nav-container {
+        padding: 5px 12px;
+        gap: 4px 8px;
+      }
+
+      header.is-compact .brand {
+        font-size: 0.96rem;
+        padding: 2px 9px;
+      }
+
+      header.is-compact nav a {
+        font-size: 0.74rem;
+        padding: 2px 7px;
+      }
+    }
+
     /* Pill Buttons with Paw-Print & Soft Bottom Lip */
     .paw-btn {
       display: inline-flex;
@@ -1248,7 +1298,7 @@
     <section id="credits" aria-labelledby="credits-heading">
       <div class="section-head">
         <h2 id="credits-heading" class="outlined-heading">Team Gateroller Credits</h2>
-        <p class="section-lead">Developed by Team Gateroller (Gaterollin) • CS077 Finale Project.</p>
+        <p class="section-lead">Developed by Team Gateroller (Gaterollin)</p>
       </div>
       <div class="table-wrap">
         <table>
@@ -1411,12 +1461,33 @@
   </div>
 
   <footer>
-    <p><strong>Pilot Cat</strong> — A Team Gateroller Original • CS077 Finale Project</p>
+    <p><strong>Pilot Cat</strong> — A Team Gateroller Original</p>
     <p style="margin-top: 6px;">"Meow!" 🐈✈️</p>
   </footer>
 
   <script>
     (function () {
+      // Compact sticky header once scrolled past 24px
+      const siteHeader = document.querySelector("header");
+      if (siteHeader) {
+        let ticking = false;
+        const updateHeaderCompact = () => {
+          siteHeader.classList.toggle("is-compact", window.scrollY > 24);
+          ticking = false;
+        };
+        window.addEventListener(
+          "scroll",
+          () => {
+            if (!ticking) {
+              window.requestAnimationFrame(updateHeaderCompact);
+              ticking = true;
+            }
+          },
+          { passive: true }
+        );
+        updateHeaderCompact();
+      }
+
       const toggleBtn = document.getElementById("toggle-secret");
       const secretText = document.getElementById("secret-text");
       if (toggleBtn && secretText) {
