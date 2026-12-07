@@ -7731,7 +7731,7 @@ MonoBehaviour:
     The orphanages of Settaria eat well tonight.'
   beaconSound: {fileID: 8300000, guid: afa1dbee36eb1be478d2f71af583d109, type: 3}
   beaconVolume: 0.85
-  bossMusic: {fileID: 8300000, guid: b18abc34b7bf0da4686c660dc7c2f358, type: 3}
+  bossMusic: {fileID: 8300000, guid: 28558b01d44892d4182d399c55756916, type: 3}
   bossMusicVolume: 0.55
   musicFadeTime: 0.9
   victorySound: {fileID: 8300000, guid: 5976facf5ddc2cb4ea5c0caa5541b2f8, type: 3}
