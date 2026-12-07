@@ -6,7 +6,7 @@ public static class MenuSoundGenerator
 {
     const int SampleRate = 44100;
 
-    [MenuItem("PilotCat/Generate All Audio")]
+    [MenuItem("Pilot Cat/Generate All Audio")]
     public static void Generate()
     {
         string folder = "Assets/Audio";
