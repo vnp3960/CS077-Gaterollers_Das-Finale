@@ -234,7 +234,7 @@ MonoBehaviour:
   hitRecoverTime: 1.2
   bossFightMaxX: 3
   invulnerable: 0
-  startingCatNip: 45
+  startingCatNip: 50
   startingFish: 0
 --- !u!82 &13482371
 AudioSource:
