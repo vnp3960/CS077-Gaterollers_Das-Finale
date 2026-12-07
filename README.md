@@ -61,14 +61,14 @@
 | :---: | :--- | :---: | :--- | :--- |
 | **R01** | **Working Project Foundation** | 150 | `Everyone` | `Completed` |
 | **R02** | **Save and Restore Progress** | 50 | `Luisa + Roman` | `Completed` |
-| **R03** | **Branching Story or Mission State** | 75 | `Vinh` | `Pending` |
-| **R04** | **Settings That Persist** | 50 | `Luisa + Roman` | `Pending` |
-| **R05** | **Inventory or Structured Collection** | 75 | `Luisa + Roman` | `Pending` |
+| **R03** | **Branching Story or Mission State** | 75 | `Vinh` | `Completed` |
+| **R04** | **Settings That Persist** | 50 | `Luisa + Roman` | `Completed` |
+| **R05** | **Inventory or Structured Collection** | 75 | `Luisa + Roman` | `Completed` |
 | **R09** | **Modular Architecture** | 75 | `Luisa + Roman` | `Pending` |
-| **R10** | **Automated Regression Tests** | 75 | `Luisa + Roman` | `Pending` |
+| **R10** | **Automated Regression Tests** | 75 | `Luisa + Roman` | `Completed` |
 | **R13** | **External Playtest and Revision** | 75 | `Dweller` | `Pending` |
 | **R19** | **Public Release on Approved Platform** | 100 | `Kevin + Pascual` | `Pending` |
-| **R20** | **Front-Facing HTML Product Page** | 75 | `Luisa` | `Pending` |
+| **R20** | **Front-Facing HTML Product Page** | 75 | `Luisa` | `Completed` |
 | **R24** | **Project T-Shirt Design + Mockup** | 3 | `Kevin` | `Pending` |
 | **R25** | **AI-assisted promotional illustration** | 3 | `Kevin` | `Pending` |
 | **R26** | **Project logo or title treatment** | 3 | `Kevin` | `Pending` |
