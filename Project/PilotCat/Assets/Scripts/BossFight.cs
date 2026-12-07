@@ -316,7 +316,7 @@ public class BossFight : MonoBehaviour
         // Player hearts: top-left, under the score
         heartSprite = MakeHeartSprite();
         heartsRoot = NewUI("Hearts", uiRoot.transform);
-        Place(heartsRoot.GetComponent<RectTransform>(), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(40f, -110f), new Vector2(300f, 70f));
+        Place(heartsRoot.GetComponent<RectTransform>(), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(40f, -160f), new Vector2(300f, 70f));
         heartImages = new Image[Mathf.Max(playerHearts, 1)];
         for (int i = 0; i < heartImages.Length; i++)
         {
