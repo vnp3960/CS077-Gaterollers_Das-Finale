@@ -7736,7 +7736,7 @@ MonoBehaviour:
   musicFadeTime: 0.9
   victorySound: {fileID: 8300000, guid: 5976facf5ddc2cb4ea5c0caa5541b2f8, type: 3}
   victoryVolume: 0.85
-  loseSound: {fileID: 8300000, guid: 0408fd933650b3a439278470a71ba388, type: 3}
+  loseSound: {fileID: 8300000, guid: 9a4a2043122fd3a4bada3c5eeca252c9, type: 3}
   loseVolume: 0.481
   music: {fileID: 68975567}
 --- !u!114 &2009142690
