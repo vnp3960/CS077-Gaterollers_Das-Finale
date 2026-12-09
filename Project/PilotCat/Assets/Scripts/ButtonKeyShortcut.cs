@@ -19,6 +19,9 @@ public class ButtonKeyShortcut : MonoBehaviour
     {
         if (button == null || !button.interactable) return;
 
+        // Typing a name on the leaderboard: R and Q are letters, not shortcuts
+        if (LeaderboardUI.IsTyping) return;
+
         if (WasShortcutPressed())
         {
             button.onClick.Invoke();

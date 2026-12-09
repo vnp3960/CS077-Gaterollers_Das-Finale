@@ -12,6 +12,14 @@ public class PlayerMover : MonoBehaviour
     public float minX = -9f;
     public float maxX = 6f;
 
+    [Header("Cargo Tier Buffs")]
+    public CargoTierMenuController cargoTierMenu;
+    public float dualGunVerticalOffset = 0.45f;
+    public float dualGunSpreadAngle = 8f; // 0 = parallel top/bottom shots, >0 = slight spread
+
+    private float cargoSpeedMultiplier = 1f;
+    private bool cargoDualGunActive = false;
+
     [Header("Shooting")]
     public GameObject bulletPrefab;
 
@@ -42,6 +50,48 @@ public class PlayerMover : MonoBehaviour
     public bool invulnerable = false;   // tick to fly through Watch Dogs while testing
     public int startingCatNip = 0;      // Cat Nip already in the hold at takeoff (Editor only)
     public int startingFish = 0;        // Fish Snacks already in the hold at takeoff (Editor only)
+
+    void OnEnable()
+    {
+        if (cargoTierMenu != null)
+        {
+            cargoTierMenu.OnSpeedMultiplierChanged += HandleSpeedMultiplierChanged;
+            cargoTierMenu.OnDualGunChanged += HandleDualGunChanged;
+            cargoTierMenu.OnShieldChanged += HandleShieldChanged;
+
+            cargoSpeedMultiplier = cargoTierMenu.CurrentSpeedMultiplier;
+            cargoDualGunActive = cargoTierMenu.IsDualGunActive;
+            if (cargoTierMenu.IsShieldActive)
+                SetShield(true);
+        }
+    }
+
+    void OnDisable()
+    {
+        if (cargoTierMenu != null)
+        {
+            cargoTierMenu.OnSpeedMultiplierChanged -= HandleSpeedMultiplierChanged;
+            cargoTierMenu.OnDualGunChanged -= HandleDualGunChanged;
+            cargoTierMenu.OnShieldChanged -= HandleShieldChanged;
+        }
+    }
+
+    void HandleSpeedMultiplierChanged(float multiplier)
+    {
+        cargoSpeedMultiplier = Mathf.Max(0.1f, multiplier);
+    }
+
+    void HandleDualGunChanged(bool active)
+    {
+        cargoDualGunActive = active;
+    }
+
+    void HandleShieldChanged(bool active)
+    {
+        SetShield(active);
+        if (active)
+            Say("Shield up!");
+    }
 
     void Start()
     {
@@ -94,7 +144,9 @@ public class PlayerMover : MonoBehaviour
         // W/S or Up/Down = vertical, A/D or Left/Right = horizontal
         float vInput = Input.GetAxis("Vertical");
         float hInput = Input.GetAxis("Horizontal");
-        Vector3 move = new Vector3(hInput * horizontalSpeed, vInput * verticalSpeed, 0f);
+        float activeHozSpeed = horizontalSpeed * cargoSpeedMultiplier;
+        float activeVertSpeed = verticalSpeed * cargoSpeedMultiplier;
+        Vector3 move = new Vector3(hInput * activeHozSpeed, vInput * activeVertSpeed, 0f);
         transform.Translate(move * Time.deltaTime, Space.World);
 
         // Keep the plane on screen
@@ -104,16 +156,35 @@ public class PlayerMover : MonoBehaviour
         pos.y = Mathf.Clamp(pos.y, minY, maxY);
         transform.position = pos;
 
-        // Spacebar shoots
+        // Spacebar shoots (single or 2-directional when Cat Nip Barrage is active)
         if (Input.GetKeyDown(KeyCode.Space) && bulletPrefab != null)
         {
-            Vector3 spawnPos = transform.position + Vector3.right * 1.5f;
-            Instantiate(bulletPrefab, spawnPos, Quaternion.identity);
+            FireBullets();
             if (pickupAudio != null && shootSound != null) pickupAudio.PlayOneShot(shootSound, shootVolume);
         }
 
         // E spends fish for a one-hit shield
         if (Input.GetKeyDown(KeyCode.E)) EatFish();
+    }
+
+    void FireBullets()
+    {
+        Vector3 baseSpawn = transform.position + Vector3.right * 1.5f;
+
+        if (!cargoDualGunActive)
+        {
+            Instantiate(bulletPrefab, baseSpawn, Quaternion.identity);
+            return;
+        }
+
+        Vector3 upperSpawn = baseSpawn + Vector3.up * dualGunVerticalOffset;
+        Vector3 lowerSpawn = baseSpawn - Vector3.up * dualGunVerticalOffset;
+
+        Quaternion upperRot = Quaternion.Euler(0f, 0f, dualGunSpreadAngle);
+        Quaternion lowerRot = Quaternion.Euler(0f, 0f, -dualGunSpreadAngle);
+
+        Instantiate(bulletPrefab, upperSpawn, upperRot);
+        Instantiate(bulletPrefab, lowerSpawn, lowerRot);
     }
 
     void EatFish()

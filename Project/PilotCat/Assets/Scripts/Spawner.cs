@@ -19,6 +19,9 @@ public class Spawner : MonoBehaviour
     public float hazardIntervalDrop = 0.15f;
     public float speedBoostPerLevel = 1.5f;
 
+    [Header("Set by DifficultyApplier (1 = normal)")]
+    public float speedMultiplier = 1f;
+
     float timer;
 
     void Update()
@@ -52,11 +55,11 @@ public class Spawner : MonoBehaviour
 
             GameObject spawned = Instantiate(prefab, new Vector3(spawnX, y, 0f), Quaternion.identity);
 
-            // Faster hazards at higher levels
+            // Faster hazards at higher levels, and on harder difficulties
             ScrollLeft mover = spawned.GetComponent<ScrollLeft>();
             if (mover != null)
             {
-                mover.speed += level * speedBoostPerLevel;
+                mover.speed = (mover.speed + level * speedBoostPerLevel) * speedMultiplier;
             }
         }
     }
