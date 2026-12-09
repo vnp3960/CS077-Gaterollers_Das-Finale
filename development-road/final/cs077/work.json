@@ -132,8 +132,8 @@
     },
     "dailyDraft": {
       "meeting": "CS077-2026-12-09",
-      "worked": "Double tap on team requirements & tasks",
-      "next": "",
+      "worked": "Double tap on team requirements & tasks\nCompleted character dialogues script",
+      "next": "Continue to monitor team and get game play test",
       "blocker": "",
       "evidence": ""
     },
@@ -504,6 +504,34 @@
             "result": ""
           }
         ]
+      },
+      {
+        "date": "2026-12-09",
+        "revision": 1,
+        "worked": "Double tap on team requirements & tasks\nCompleted character dialogues script",
+        "next": "Continue to monitor team and get game play test",
+        "blocker": "",
+        "evidence": "",
+        "tasks": [
+          {
+            "title": "World Story",
+            "due": "2026-11-18T23:59",
+            "done": false,
+            "result": "Character Dialogs"
+          },
+          {
+            "title": "External Playtest Coordination",
+            "due": "2026-12-11T23:59",
+            "done": false,
+            "result": ""
+          },
+          {
+            "title": "Release",
+            "due": "2026-12-18T23:59",
+            "done": false,
+            "result": ""
+          }
+        ]
       }
     ]
   },
@@ -627,7 +655,7 @@
         "title": "World Story",
         "owner": "Vinh Khang Nguyen Pham",
         "due": "2026-11-18T23:59",
-        "done": true,
+        "done": false,
         "result": "Character Dialogs",
         "description": "Understanding of the world's story",
         "nodeId": "a8ea11a7-c709-4734-9c37-7f1644dc02ac",
