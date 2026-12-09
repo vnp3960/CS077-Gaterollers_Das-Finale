@@ -223,6 +223,9 @@ MonoBehaviour:
   horizontalSpeed: 9
   minX: -11
   maxX: 11
+  cargoTierMenu: {fileID: 0}
+  dualGunVerticalOffset: 0.45
+  dualGunSpreadAngle: 8
   bulletPrefab: {fileID: 1570092928986578845, guid: 529348e38a4a40944bd2e38492cbc5b6, type: 3}
   pickupAudio: {fileID: 13482371}
   shootSound: {fileID: 8300000, guid: 3e0b71a3bc20f2840bf798936bedfebc, type: 3}

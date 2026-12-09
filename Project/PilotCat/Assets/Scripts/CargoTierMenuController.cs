@@ -167,6 +167,9 @@ public class CargoTierMenuController : MonoBehaviour
 
         RefreshRows();
         SelectIndex(selectedIndex);
+
+        if (panelRoot != null)
+            LayoutRebuilder.ForceRebuildLayoutImmediate(panelRoot.transform as RectTransform);
     }
 
     public void Close()
@@ -204,6 +207,9 @@ public class CargoTierMenuController : MonoBehaviour
             row.Bind(i, opt, stock, SelectIndex, TriggerOptionAtIndex);
             spawnedRows.Add(row);
         }
+
+        if (listContainer is RectTransform listRect)
+            LayoutRebuilder.ForceRebuildLayoutImmediate(listRect);
 
         UpdateHighlights();
     }
