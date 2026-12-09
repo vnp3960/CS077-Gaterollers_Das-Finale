@@ -17,7 +17,9 @@
       "modular",
       "tests",
       "sales",
-      "branch"
+      "branch",
+      "settings",
+      "inventory"
     ],
     "engine": "Unity / C#",
     "environmentTest": true,
@@ -207,6 +209,18 @@
         "code": "R03",
         "title": "Branching story or mission state",
         "evidence": "Demonstrate at least two meaningful outcomes, their conditions and a state-transition test."
+      },
+      {
+        "id": "settings",
+        "code": "R04",
+        "title": "Settings that persist",
+        "evidence": "Provide useful settings, validate changes, save them and demonstrate restoration. This must extend beyond the same progress data."
+      },
+      {
+        "id": "inventory",
+        "code": "R05",
+        "title": "Inventory or structured collection",
+        "evidence": "Add, remove and inspect structured items. Test limits and invalid actions."
       }
     ],
     "tasks": [
