@@ -257,6 +257,15 @@ public class CargoTierMenuController : MonoBehaviour
             return;
         }
 
+        if (ScoreKeeper.cargo != null)
+        {
+            ScoreKeeper.cargo.TryRemove(opt.itemType, opt.cost);
+        }
+        if (ScoreKeeper.instance != null)
+        {
+            ScoreKeeper.instance.UpdateHud();
+        }
+
         switch (opt.actionId)
         {
             case CargoActionId.CatNip_Speed2x_3s:

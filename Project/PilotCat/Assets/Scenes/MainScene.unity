@@ -223,7 +223,7 @@ MonoBehaviour:
   horizontalSpeed: 9
   minX: -11
   maxX: 11
-  cargoTierMenu: {fileID: 0}
+  cargoTierMenu: {fileID: 39394026}
   dualGunVerticalOffset: 0.45
   dualGunSpreadAngle: 8
   bulletPrefab: {fileID: 1570092928986578845, guid: 529348e38a4a40944bd2e38492cbc5b6, type: 3}
@@ -8667,6 +8667,7 @@ MonoBehaviour:
   cargoPanel: {fileID: 0}
   messageText: {fileID: 1469307634}
   messageTime: 1.5
+  pilotInventory: {fileID: 39394027}
   briefingPanel: {fileID: 187122839}
   briefingText: 'Duke, the Watch Dogs are patrolling the Catlantic tonight.
 

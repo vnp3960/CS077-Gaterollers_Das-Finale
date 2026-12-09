@@ -23,6 +23,16 @@ public class PilotInventory : MonoBehaviour
         return entry != null ? entry.count : 0;
     }
 
+    public void SetCount(ItemType type, int newCount)
+    {
+        var entry = FindOrCreate(type, createIfMissing: true);
+        int clamped = Mathf.Clamp(newCount, 0, entry.maxCapacity > 0 ? entry.maxCapacity : 99);
+        if (entry.count == clamped) return;
+
+        entry.count = clamped;
+        OnItemChanged?.Invoke(type, entry.count);
+    }
+
     public int AddItem(ItemType type, int amount)
     {
         if (amount <= 0) return 0;

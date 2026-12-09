@@ -30,6 +30,7 @@ public class ScoreKeeper : MonoBehaviour
     public TMP_Text messageText;   // short pop-ups like "Hold full!"
     public float messageTime = 1.5f;
     float messageTimer;
+    public PilotInventory pilotInventory;
 
     [Header("Briefing")]
     public GameObject briefingPanel;
@@ -170,11 +171,18 @@ public class ScoreKeeper : MonoBehaviour
         return Briefing.Build(briefingText, goal, marketFishNeeded, shieldCost, "");
     }
 
-    void UpdateHud()
+    public void UpdateHud()
     {
+        int nip = cargo.Count(ItemType.CatNip);
         int fish = cargo.Count(ItemType.FishSnack);
 
-        if (catNipText != null) catNipText.text = catNip + " / " + goal;
+        if (pilotInventory != null)
+        {
+            pilotInventory.SetCount(ItemType.CatNip, nip);
+            pilotInventory.SetCount(ItemType.FishSnack, fish);
+        }
+
+        if (catNipText != null) catNipText.text = nip + " / " + goal;
         if (fishText != null) fishText.text = fish.ToString();
         if (killsText != null) killsText.text = kills.ToString();
     }
