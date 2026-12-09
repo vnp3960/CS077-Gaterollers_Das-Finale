@@ -8,8 +8,6 @@
     "path": "arcade",
     "selected": [
       "save",
-      "branch",
-      "inventory",
       "release",
       "tshirt",
       "project-mark",
@@ -18,7 +16,8 @@
       "external",
       "modular",
       "tests",
-      "sales"
+      "sales",
+      "branch"
     ],
     "engine": "Unity / C#",
     "environmentTest": true,
@@ -150,18 +149,6 @@
         "evidence": "Save meaningful state; close and reopen the program; demonstrate correct restoration and invalid-file handling."
       },
       {
-        "id": "branch",
-        "code": "R03",
-        "title": "Branching story or mission state",
-        "evidence": "Demonstrate at least two meaningful outcomes, their conditions and a state-transition test."
-      },
-      {
-        "id": "inventory",
-        "code": "R05",
-        "title": "Inventory or structured collection",
-        "evidence": "Add, remove and inspect structured items. Test limits and invalid actions."
-      },
-      {
         "id": "release",
         "code": "R19",
         "title": "Public release on an approved platform",
@@ -214,6 +201,12 @@
         "code": "R20",
         "title": "Front-facing HTML product page",
         "evidence": "Create an original responsive product page with screenshots, accurate features, credits, accessibility and a working release/download link."
+      },
+      {
+        "id": "branch",
+        "code": "R03",
+        "title": "Branching story or mission state",
+        "evidence": "Demonstrate at least two meaningful outcomes, their conditions and a state-transition test."
       }
     ],
     "tasks": [
