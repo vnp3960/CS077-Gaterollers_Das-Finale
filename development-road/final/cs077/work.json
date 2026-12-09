@@ -8,7 +8,6 @@
     "path": "arcade",
     "selected": [
       "save",
-      "settings",
       "branch",
       "inventory",
       "release",
@@ -149,12 +148,6 @@
         "code": "R02",
         "title": "Save and restore progress",
         "evidence": "Save meaningful state; close and reopen the program; demonstrate correct restoration and invalid-file handling."
-      },
-      {
-        "id": "settings",
-        "code": "R04",
-        "title": "Settings that persist",
-        "evidence": "Provide useful settings, validate changes, save them and demonstrate restoration. This must extend beyond the same progress data."
       },
       {
         "id": "branch",
