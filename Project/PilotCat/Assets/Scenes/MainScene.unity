@@ -231,7 +231,7 @@ MonoBehaviour:
   pickupVolume: 2.5
   fishPerShield: 3
   shieldVisual: {fileID: 139321232}
-  hitRecoverTime: 1.2
+  hitRecoverTime: 1
   bossFightMaxX: 3
   invulnerable: 0
   startingCatNip: 40
@@ -5940,18 +5940,18 @@ MonoBehaviour:
   riseFromY: -12
   playerStart: {x: -6, y: 0}
   introTime: 3
-  bossHealth: 25
-  moveSpeed: 2.5
+  bossHealth: 30
+  moveSpeed: 3
   dodgeSpeed: 8
-  dodgeChance: 0.5
+  dodgeChance: 0.55
   dodgeLookAhead: 6
-  burstMin: 4
-  burstMax: 5
-  shotSpacing: 0.12
-  burstCooldownMin: 1.6
-  burstCooldownMax: 2.4
-  enragedCooldownScale: 0.7
-  bossBulletSpeed: 9
+  burstMin: 5
+  burstMax: 6
+  shotSpacing: 0.1
+  burstCooldownMin: 1.3
+  burstCooldownMax: 2
+  enragedCooldownScale: 0.6
+  bossBulletSpeed: 10
   bossBulletSize: 0.4
   bossBulletColor: {r: 1, g: 0.45, b: 0.1, a: 1}
   bossBulletPrefab: {fileID: 0}
@@ -6412,6 +6412,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 39258cd247f2a544d946e3e30705f6d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NumpadEnterSubmit
+  spaceSubmits: 1
 --- !u!1 &1795566540
 GameObject:
   m_ObjectHideFlags: 0
