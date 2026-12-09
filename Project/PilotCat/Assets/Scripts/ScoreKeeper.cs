@@ -244,7 +244,7 @@ public class ScoreKeeper : MonoBehaviour
             if (pauseMenuPanel != null && pauseMenuPanel.activeSelf)
                 pauseMenuPanel.SetActive(false);
 
-            if (Input.GetKeyDown(KeyCode.R))
+            if (Input.GetKeyDown(KeyCode.R) && !LeaderboardUI.IsTyping)
                 RestartGame();
         }
     }
