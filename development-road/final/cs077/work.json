@@ -125,7 +125,25 @@
     "evidence": {
       "save": {
         "result": "Save and restore of progress in level",
-        "test": "Save",
+        "test": "Save preserve the current progress\nLoad restore committed save point\nObserve",
+        "link": "",
+        "done": true
+      },
+      "core": {
+        "result": "",
+        "test": "",
+        "link": "",
+        "done": true
+      },
+      "release": {
+        "result": "",
+        "test": "",
+        "link": "",
+        "done": false
+      },
+      "tests": {
+        "result": "",
+        "test": "",
         "link": "",
         "done": true
       }
