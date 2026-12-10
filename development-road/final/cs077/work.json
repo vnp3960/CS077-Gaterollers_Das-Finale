@@ -124,8 +124,8 @@
     },
     "evidence": {
       "save": {
-        "result": "",
-        "test": "",
+        "result": "Save and restore of progress in level",
+        "test": "Save",
         "link": "",
         "done": true
       }
