@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using PilotCat.Core;
 
@@ -11,7 +12,7 @@ public enum CargoActionId
     CatNip_Speed2x_3s,
     CatNip_DualGun_3s,
     FishSnack_Shield_2s,
-    FishSnack_Shield_6s
+    FishSnack_Invulnerable_6s
 }
 
 [Serializable]
@@ -29,15 +30,32 @@ public class CargoTierMenuController : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private GameObject panelRoot;
+    [SerializeField] private GameObject pauseMenuPanel;
     [SerializeField] private PilotInventory inventory;
     [SerializeField] private Transform listContainer;
     [SerializeField] private CargoActionRowUI rowPrefab;
     [SerializeField] private Button activateButton;
     [SerializeField] private TMP_Text footerStatusText;
 
+    [Header("Cat Glow (6s Invulnerability)")]
+    [Tooltip("Optional: Drag PilotCat_Aircraft here. If left empty, uses inventory's GameObject.")]
+    [SerializeField] private Transform catRoot;
+    [Tooltip("Optional: Assign specific Renderers. If left empty, auto-finds all child Renderers under Cat Root.")]
+    [SerializeField] private Renderer[] catRenderers;
+    [SerializeField] private Color invulnerableGlowColor = new Color(1f, 0.831f, 0.231f, 1f);
+    [SerializeField] private float glowPulseSpeed = 10f;
+    [SerializeField] private float emissionStrength = 1.6f;
+
     [Header("Icons")]
     [SerializeField] private Sprite catNipIcon;
     [SerializeField] private Sprite fishSnackIcon;
+
+    [Header("Audio")]
+    [SerializeField] private AudioSource uiAudioSource;
+    [SerializeField] private AudioClip selectSound;
+    [SerializeField] private AudioClip activateSound;
+    [SerializeField] private AudioClip lockedSound;
+    [Range(0f, 1f)][SerializeField] private float uiVolume = 0.7f;
 
     [Header("Buff Tuning")]
     [SerializeField] private float speedMultiplier = 2f;
@@ -51,27 +69,47 @@ public class CargoTierMenuController : MonoBehaviour
     public event Action<float> OnSpeedMultiplierChanged;
     public event Action<bool> OnDualGunChanged;
     public event Action<bool> OnShieldChanged;
+    public event Action<bool> OnInvulnerabilityChanged;
+
+    private struct MaterialSnapshot
+    {
+        public Material material;
+        public bool hasColor;
+        public Color baseColor;
+        public bool hasEmissionColor;
+        public Color baseEmissionColor;
+        public bool emissionWasEnabled;
+    }
 
     private readonly List<CargoActionOption> options = new List<CargoActionOption>();
     private readonly List<CargoActionRowUI> spawnedRows = new List<CargoActionRowUI>();
+    private readonly List<MaterialSnapshot> materialSnapshots = new List<MaterialSnapshot>();
 
     private int selectedIndex = 0;
     private bool isOpen = false;
+    private bool reopenedPauseOnClose = false;
 
     private float currentSpeedMultiplier = 1f;
     private bool isDualGunActive = false;
     private bool isShieldActive = false;
+    private bool isInvulnerable = false;
 
     private Coroutine speedRoutine;
     private Coroutine dualGunRoutine;
     private Coroutine shieldRoutine;
+    private Coroutine invulnerabilityRoutine;
 
     public float CurrentSpeedMultiplier => currentSpeedMultiplier;
     public bool IsDualGunActive => isDualGunActive;
     public bool IsShieldActive => isShieldActive;
+    public bool IsInvulnerable => isInvulnerable;
+    public bool IsOpen => isOpen;
 
     private void Awake()
     {
+        ResolveCatRenderers();
+        CacheRendererMaterials();
+        ApplyGlowState(false, 0f);
         BuildDefaultOptions();
 
         if (panelRoot != null)
@@ -91,6 +129,8 @@ public class CargoTierMenuController : MonoBehaviour
     {
         if (inventory != null)
             inventory.OnItemChanged -= HandleItemChanged;
+
+        ApplyGlowState(false, 0f);
     }
 
     private void Update()
@@ -104,6 +144,12 @@ public class CargoTierMenuController : MonoBehaviour
 
         if (!isOpen) return;
 
+        if (EventSystem.current != null && EventSystem.current.currentSelectedGameObject != null)
+        {
+            if (panelRoot == null || !EventSystem.current.currentSelectedGameObject.transform.IsChildOf(panelRoot.transform))
+                EventSystem.current.SetSelectedGameObject(null);
+        }
+
         if (Input.GetKeyDown(KeyCode.Escape))
         {
             Close();
@@ -111,11 +157,53 @@ public class CargoTierMenuController : MonoBehaviour
         }
 
         if (Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.S))
-            SelectIndex((selectedIndex + 1) % options.Count);
+            MoveSelection(1);
         else if (Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W))
-            SelectIndex((selectedIndex - 1 + options.Count) % options.Count);
+            MoveSelection(-1);
         else if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space))
             TriggerSelectedOption();
+    }
+
+    private bool IsOptionUnlocked(int index)
+    {
+        if (index < 0 || index >= options.Count || inventory == null) return false;
+        var opt = options[index];
+        return inventory.GetCount(opt.itemType) >= opt.cost;
+    }
+
+    private int FindFirstUnlockedIndex()
+    {
+        for (int i = 0; i < options.Count; i++)
+        {
+            if (IsOptionUnlocked(i))
+                return i;
+        }
+        return -1;
+    }
+
+    private void MoveSelection(int delta)
+    {
+        if (options.Count == 0) return;
+
+        int start = IsOptionUnlocked(selectedIndex) ? selectedIndex : FindFirstUnlockedIndex();
+        if (start == -1)
+        {
+            PlayUiClip(lockedSound);
+            RefreshFooterAndButton();
+            return;
+        }
+
+        for (int step = 1; step <= options.Count; step++)
+        {
+            int candidate = (start + delta * step + options.Count * options.Count) % options.Count;
+            if (IsOptionUnlocked(candidate))
+            {
+                SelectIndex(candidate, playSound: true);
+                return;
+            }
+        }
+
+        PlayUiClip(lockedSound);
     }
 
     private void BuildDefaultOptions()
@@ -150,11 +238,11 @@ public class CargoTierMenuController : MonoBehaviour
         });
         options.Add(new CargoActionOption
         {
-            actionId = CargoActionId.FishSnack_Shield_6s,
+            actionId = CargoActionId.FishSnack_Invulnerable_6s,
             itemType = ItemType.FishSnack,
             cost = longShieldCost,
-            title = "Heavy Fish Shield",
-            effectSummary = $"Shield for {longShieldDuration:0.#}s",
+            title = "Fish Invulnerability",
+            effectSummary = $"Invulnerable for {longShieldDuration:0.#}s",
             icon = fishSnackIcon
         });
     }
@@ -162,14 +250,36 @@ public class CargoTierMenuController : MonoBehaviour
     public void Open()
     {
         isOpen = true;
+
+        if (pauseMenuPanel != null && pauseMenuPanel.activeSelf)
+        {
+            pauseMenuPanel.SetActive(false);
+            reopenedPauseOnClose = true;
+        }
+        else
+        {
+            reopenedPauseOnClose = false;
+        }
+
+        if (EventSystem.current != null)
+            EventSystem.current.SetSelectedGameObject(null);
+
         if (panelRoot != null)
             panelRoot.SetActive(true);
 
         RefreshRows();
-        SelectIndex(selectedIndex);
 
-        if (panelRoot != null)
-            LayoutRebuilder.ForceRebuildLayoutImmediate(panelRoot.transform as RectTransform);
+        int firstUnlocked = FindFirstUnlockedIndex();
+        if (firstUnlocked >= 0)
+        {
+            SelectIndex(IsOptionUnlocked(selectedIndex) ? selectedIndex : firstUnlocked, playSound: false);
+            PlayUiClip(selectSound);
+        }
+        else
+        {
+            UpdateHighlights();
+            RefreshFooterAndButton();
+        }
     }
 
     public void Close()
@@ -177,6 +287,15 @@ public class CargoTierMenuController : MonoBehaviour
         isOpen = false;
         if (panelRoot != null)
             panelRoot.SetActive(false);
+
+        if (reopenedPauseOnClose && pauseMenuPanel != null)
+        {
+            pauseMenuPanel.SetActive(true);
+            reopenedPauseOnClose = false;
+        }
+
+        if (EventSystem.current != null)
+            EventSystem.current.SetSelectedGameObject(null);
     }
 
     private void HandleItemChanged(ItemType type, int newCount)
@@ -184,7 +303,18 @@ public class CargoTierMenuController : MonoBehaviour
         if (isOpen)
         {
             RefreshRows();
-            SelectIndex(selectedIndex);
+            if (!IsOptionUnlocked(selectedIndex))
+            {
+                int fallback = FindFirstUnlockedIndex();
+                if (fallback >= 0)
+                    SelectIndex(fallback, playSound: false);
+                else
+                    RefreshFooterAndButton();
+            }
+            else
+            {
+                RefreshFooterAndButton();
+            }
         }
     }
 
@@ -203,8 +333,24 @@ public class CargoTierMenuController : MonoBehaviour
         {
             var opt = options[i];
             int stock = inventory.GetCount(opt.itemType);
+            bool unlocked = stock >= opt.cost;
+
             var row = Instantiate(rowPrefab, listContainer);
-            row.Bind(i, opt, stock, SelectIndex, TriggerOptionAtIndex);
+            row.transform.localScale = Vector3.one;
+            row.Bind(i, opt, stock, HandleRowSelectedOrHovered, TriggerOptionAtIndex);
+
+            var selectable = row.GetComponentInChildren<Selectable>();
+            if (selectable != null)
+                selectable.interactable = unlocked;
+
+            var canvasGroup = row.GetComponent<CanvasGroup>();
+            if (canvasGroup != null)
+            {
+                canvasGroup.alpha = unlocked ? 1f : 0.45f;
+                canvasGroup.interactable = unlocked;
+                canvasGroup.blocksRaycasts = unlocked;
+            }
+
             spawnedRows.Add(row);
         }
 
@@ -214,35 +360,80 @@ public class CargoTierMenuController : MonoBehaviour
         UpdateHighlights();
     }
 
-    private void SelectIndex(int index)
+    private void HandleRowSelectedOrHovered(int index)
     {
-        if (options.Count == 0) return;
+        if (!IsOptionUnlocked(index))
+        {
+            PlayUiClip(lockedSound);
+            return;
+        }
+
+        if (index != selectedIndex)
+            SelectIndex(index, playSound: true);
+    }
+
+    private void SelectIndex(int index, bool playSound)
+    {
+        if (options.Count == 0 || !IsOptionUnlocked(index)) return;
+
         selectedIndex = Mathf.Clamp(index, 0, options.Count - 1);
         UpdateHighlights();
 
-        var opt = options[selectedIndex];
-        int stock = inventory != null ? inventory.GetCount(opt.itemType) : 0;
-        bool affordable = stock >= opt.cost;
+        if (playSound)
+            PlayUiClip(selectSound);
+
+        RefreshFooterAndButton();
+    }
+
+    private void RefreshFooterAndButton()
+    {
+        int unlockedIndex = IsOptionUnlocked(selectedIndex) ? selectedIndex : FindFirstUnlockedIndex();
+        bool hasUnlocked = unlockedIndex >= 0;
 
         if (activateButton != null)
-            activateButton.interactable = affordable;
+            activateButton.interactable = hasUnlocked;
 
         if (footerStatusText != null)
         {
-            footerStatusText.text = affordable
-                ? $"Press Enter/Click to use {opt.cost} {(opt.itemType == ItemType.CatNip ? "CN" : "FS")}: {opt.effectSummary}"
-                : $"Need {opt.cost} {(opt.itemType == ItemType.CatNip ? "CN" : "FS")} (have {stock})";
+            if (!hasUnlocked)
+            {
+                footerStatusText.text = "Locked — collect more CN or FS";
+                return;
+            }
+
+            var opt = options[unlockedIndex];
+            string unit = opt.itemType == ItemType.CatNip ? "CN" : "FS";
+            footerStatusText.text = $"{opt.cost} {unit}: {opt.effectSummary}";
         }
     }
 
     private void UpdateHighlights()
     {
+        int activeHighlight = IsOptionUnlocked(selectedIndex) ? selectedIndex : -1;
+
         for (int i = 0; i < spawnedRows.Count; i++)
-            spawnedRows[i].SetSelected(i == selectedIndex);
+        {
+            bool selected = i == activeHighlight;
+            spawnedRows[i].transform.localScale = Vector3.one;
+            spawnedRows[i].SetSelected(selected);
+        }
     }
 
     private void TriggerSelectedOption()
     {
+        if (!IsOptionUnlocked(selectedIndex))
+        {
+            int fallback = FindFirstUnlockedIndex();
+            if (fallback >= 0)
+                selectedIndex = fallback;
+            else
+            {
+                PlayUiClip(lockedSound);
+                RefreshFooterAndButton();
+                return;
+            }
+        }
+
         TriggerOptionAtIndex(selectedIndex);
     }
 
@@ -250,12 +441,22 @@ public class CargoTierMenuController : MonoBehaviour
     {
         if (index < 0 || index >= options.Count || inventory == null) return;
 
+        if (!IsOptionUnlocked(index))
+        {
+            PlayUiClip(lockedSound);
+            return;
+        }
+
         var opt = options[index];
         if (!inventory.TrySpendItem(opt.itemType, opt.cost))
         {
-            SelectIndex(index);
+            PlayUiClip(lockedSound);
+            RefreshRows();
+            RefreshFooterAndButton();
             return;
         }
+
+        PlayUiClip(activateSound);
 
         if (ScoreKeeper.cargo != null)
         {
@@ -280,13 +481,34 @@ public class CargoTierMenuController : MonoBehaviour
                 StartTimedBuff(ref shieldRoutine, ShieldCoroutine(shortShieldDuration));
                 break;
 
-            case CargoActionId.FishSnack_Shield_6s:
-                StartTimedBuff(ref shieldRoutine, ShieldCoroutine(longShieldDuration));
+            case CargoActionId.FishSnack_Invulnerable_6s:
+                StartTimedBuff(ref invulnerabilityRoutine, InvulnerabilityCoroutine(longShieldDuration));
                 break;
         }
 
         RefreshRows();
-        SelectIndex(index);
+
+        if (IsOptionUnlocked(index))
+        {
+            SelectIndex(index, playSound: false);
+        }
+        else
+        {
+            int fallback = FindFirstUnlockedIndex();
+            if (fallback >= 0)
+                SelectIndex(fallback, playSound: false);
+            else
+                RefreshFooterAndButton();
+        }
+    }
+
+    private void PlayUiClip(AudioClip clip)
+    {
+        if (clip == null) return;
+        if (uiAudioSource != null)
+            uiAudioSource.PlayOneShot(clip, uiVolume);
+        else if (Camera.main != null)
+            AudioSource.PlayClipAtPoint(clip, Camera.main.transform.position, uiVolume);
     }
 
     private void StartTimedBuff(ref Coroutine slot, IEnumerator routine)
@@ -324,5 +546,144 @@ public class CargoTierMenuController : MonoBehaviour
         isShieldActive = false;
         OnShieldChanged?.Invoke(false);
         shieldRoutine = null;
+    }
+
+    private IEnumerator InvulnerabilityCoroutine(float duration)
+    {
+        isInvulnerable = true;
+        OnInvulnerabilityChanged?.Invoke(true);
+
+        float elapsed = 0f;
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            float pulse = 0.5f + 0.5f * Mathf.Sin(Time.time * glowPulseSpeed);
+            ApplyGlowState(true, pulse);
+            yield return null;
+        }
+
+        isInvulnerable = false;
+        ApplyGlowState(false, 0f);
+        OnInvulnerabilityChanged?.Invoke(false);
+        invulnerabilityRoutine = null;
+    }
+
+    private void ResolveCatRenderers()
+    {
+        bool hasAnyAssigned = false;
+        if (catRenderers != null)
+        {
+            for (int i = 0; i < catRenderers.Length; i++)
+            {
+                if (catRenderers[i] != null)
+                {
+                    hasAnyAssigned = true;
+                    break;
+                }
+            }
+        }
+
+        if (hasAnyAssigned) return;
+
+        Transform targetRoot = catRoot != null ? catRoot : (inventory != null ? inventory.transform : null);
+        if (targetRoot != null)
+        {
+            catRenderers = targetRoot.GetComponentsInChildren<Renderer>(true);
+        }
+    }
+
+    private void CacheRendererMaterials()
+    {
+        materialSnapshots.Clear();
+        if (catRenderers == null) return;
+
+        for (int i = 0; i < catRenderers.Length; i++)
+        {
+            var r = catRenderers[i];
+            if (r == null) continue;
+
+            var mats = r.materials;
+            for (int m = 0; m < mats.Length; m++)
+            {
+                var mat = mats[m];
+                if (mat == null) continue;
+
+                bool hasColor = mat.HasProperty("_BaseColor") || mat.HasProperty("_Color");
+                Color baseCol = Color.white;
+                if (mat.HasProperty("_BaseColor"))
+                    baseCol = mat.GetColor("_BaseColor");
+                else if (mat.HasProperty("_Color"))
+                    baseCol = mat.GetColor("_Color");
+
+                bool hasEmission = mat.HasProperty("_EmissionColor");
+                Color baseEmission = hasEmission ? mat.GetColor("_EmissionColor") : Color.black;
+                bool emissionEnabled = mat.IsKeywordEnabled("_EMISSION");
+
+                materialSnapshots.Add(new MaterialSnapshot
+                {
+                    material = mat,
+                    hasColor = hasColor,
+                    baseColor = baseCol,
+                    hasEmissionColor = hasEmission,
+                    baseEmissionColor = baseEmission,
+                    emissionWasEnabled = emissionEnabled
+                });
+            }
+        }
+    }
+
+    private void ApplyGlowState(bool active, float pulse)
+    {
+        if (materialSnapshots.Count == 0)
+        {
+            ResolveCatRenderers();
+            CacheRendererMaterials();
+        }
+
+        for (int i = 0; i < materialSnapshots.Count; i++)
+        {
+            var snap = materialSnapshots[i];
+            var mat = snap.material;
+            if (mat == null) continue;
+
+            if (!active)
+            {
+                if (snap.hasColor)
+                {
+                    if (mat.HasProperty("_BaseColor"))
+                        mat.SetColor("_BaseColor", snap.baseColor);
+                    if (mat.HasProperty("_Color"))
+                        mat.SetColor("_Color", snap.baseColor);
+                }
+
+                if (snap.hasEmissionColor)
+                {
+                    mat.SetColor("_EmissionColor", snap.baseEmissionColor);
+                    if (!snap.emissionWasEnabled)
+                        mat.DisableKeyword("_EMISSION");
+                }
+            }
+            else
+            {
+                float blend = 0.35f + 0.65f * pulse;
+
+                if (snap.hasColor)
+                {
+                    Color tinted = Color.Lerp(snap.baseColor, invulnerableGlowColor, blend * 0.75f);
+                    tinted.a = snap.baseColor.a;
+                    if (mat.HasProperty("_BaseColor"))
+                        mat.SetColor("_BaseColor", tinted);
+                    if (mat.HasProperty("_Color"))
+                        mat.SetColor("_Color", tinted);
+                }
+
+                if (snap.hasEmissionColor)
+                {
+                    mat.EnableKeyword("_EMISSION");
+                    Color glowHdr = invulnerableGlowColor * (emissionStrength * (0.4f + 0.6f * pulse));
+                    mat.SetColor("_EmissionColor", glowHdr);
+                }
+            }
+        }
     }
 }
