@@ -1,7 +1,9 @@
+using System.Collections.Generic;
 using UnityEngine;
 using PilotCat.Core;
 
-// Makes Watch Dogs weave up and down, so you can't farm them from one spot.
+// Makes Watch Dogs weave up and down, so you can't farm them from one spot,
+// and keeps nearby dogs spaced apart top-to-bottom so there's room to fly and shoot.
 // Put it on the Hazard prefab, next to Scroll Left. Each dog picks how it flies when it spawns:
 //   Straight (like before), Bob (smooth wave) or Zigzag (sharp diagonals, only after enough Cat Nip).
 // More dogs weave as your Cat Nip goes up. Difficulty Applier makes it fewer and smaller on Easy,
@@ -32,6 +34,19 @@ public class WatchDogWeave : MonoBehaviour
     public float minY = -4.5f;
     public float maxY = 4.5f;
 
+    [Header("Spacing (keeps dogs apart top-to-bottom)")]
+    public bool keepApart = true;
+    [Tooltip("Open space you want between two nearby Watch Dogs, top to bottom. The plane is about 0.8 tall.")]
+    public float minGap = 1.5f;
+    [Tooltip("Dogs closer than this left-to-right count as nearby")]
+    public float nearbyDistance = 8f;
+    [Tooltip("How much of a weaving dog's wave counts as taken space: 1 = all of it, 0 = just its center line")]
+    [Range(0f, 1f)] public float waveCounts = 0.5f;
+    [Tooltip("If a weaving dog doesn't fit, it flies straight instead (straight dogs take less room)")]
+    public bool flyStraightIfNoRoom = true;
+    [Tooltip("If it still doesn't fit, it doesn't spawn at all (a few fewer dogs)")]
+    public bool skipIfNoRoom = true;
+
     [Header("Look")]
     [Tooltip("Tilts the dog as it climbs and dives. Use a negative number if it tilts the wrong way, or 0 for no tilt.")]
     public float maxTilt = 20f;
@@ -47,14 +62,42 @@ public class WatchDogWeave : MonoBehaviour
     public static float difficultyChance = 1f;
     public static float difficultySize = 1f;
 
+    // Every Watch Dog in the scene, so a new one can see where the others are
+    static readonly List<WatchDogWeave> all = new List<WatchDogWeave>();
+
     ScrollLeft mover;
     Quaternion baseRotation;
-    float size, wavesPerSecond, phase, centerY, age, lastOffset, tilt;
+    float size, wavesPerSecond, phase, centerY, age, lastOffset, tilt, halfHeight;
+    bool placed;
+
+    // Clears the list when Play starts (needed because domain reload is off)
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetList()
+    {
+        all.Clear();
+    }
+
+    void Awake()
+    {
+        all.Add(this);
+    }
+
+    void OnDestroy()
+    {
+        all.Remove(this);
+    }
+
+    // How far up and down from its center line this dog can reach
+    float Reach => halfHeight + size * waveCounts;
 
     void Start()
     {
         mover = GetComponent<ScrollLeft>();
         baseRotation = transform.rotation;
+
+        // Half the dog's height, from its Box Collider
+        BoxCollider box = GetComponent<BoxCollider>();
+        halfHeight = box != null ? box.size.y * Mathf.Abs(transform.lossyScale.y) * 0.5f : 0.95f;
 
         // Pick how this dog flies
         int catNip = ScoreKeeper.catNip;
@@ -68,24 +111,77 @@ public class WatchDogWeave : MonoBehaviour
             style = WeaveRules.PickStyle(Random.value, Random.value, chance, catNip, zigzagFromCatNip, zigzagShare);
         }
 
+        // Its own wave size, speed and timing
+        if (style != WeaveStyle.Straight)
+        {
+            bool zig = style == WeaveStyle.Zigzag;
+            size = Random.Range(zig ? zigzagSizeMin : bobSizeMin, zig ? zigzagSizeMax : bobSizeMax) * Mathf.Max(0f, difficultySize);
+            wavesPerSecond = Random.Range(zig ? zigzagSpeedMin : bobSpeedMin, zig ? zigzagSpeedMax : bobSpeedMax);
+            phase = Random.value;
+            size = WeaveRules.FitSize(size, minY, maxY);   // keep the whole wave on screen
+        }
+
+        // Find a spot with room around it
+        if (!FindRoom())
+        {
+            if (style != WeaveStyle.Straight && flyStraightIfNoRoom)
+            {
+                style = WeaveStyle.Straight;
+                size = 0f;
+                if (!FindRoom() && skipIfNoRoom) { RemoveSelf(); return; }
+            }
+            else if (skipIfNoRoom)
+            {
+                RemoveSelf();
+                return;
+            }
+        }
+        placed = true;
+
         if (style == WeaveStyle.Straight)
         {
+            Place(0f);
             enabled = false;   // flies straight like before
             return;
         }
 
-        // Its own wave size, speed and timing
-        bool zig = style == WeaveStyle.Zigzag;
-        size = Random.Range(zig ? zigzagSizeMin : bobSizeMin, zig ? zigzagSizeMax : bobSizeMax) * Mathf.Max(0f, difficultySize);
-        wavesPerSecond = Random.Range(zig ? zigzagSpeedMin : bobSpeedMin, zig ? zigzagSpeedMax : bobSpeedMax);
-        phase = Random.value;
-
-        // Keep the whole wave on screen
-        size = WeaveRules.FitSize(size, minY, maxY);
-        centerY = WeaveRules.FitCenter(transform.position.y, size, minY, maxY);
-
         lastOffset = WeaveRules.Offset(style, 0f, size, wavesPerSecond, phase);
         Place(lastOffset);
+    }
+
+    // Picks this dog's center line. False = no spot leaves Min Gap to the nearby dogs.
+    bool FindRoom()
+    {
+        float low = minY + size, high = maxY - size;
+        if (!keepApart)
+        {
+            centerY = WeaveRules.FitCenter(transform.position.y, size, minY, maxY);
+            return true;
+        }
+
+        // Where the nearby dogs are, and how much room each one takes
+        List<float> centers = new List<float>();
+        List<float> reaches = new List<float>();
+        float x = transform.position.x;
+        foreach (WatchDogWeave other in all)
+        {
+            if (other == null || other == this || !other.placed) continue;
+            if (Mathf.Abs(other.transform.position.x - x) > nearbyDistance) continue;
+            centers.Add(other.centerY);
+            reaches.Add(other.Reach);
+        }
+
+        float[] tries = new float[12];
+        for (int i = 0; i < tries.Length; i++) tries[i] = Random.value;
+
+        return SpacingRules.PickCenter(transform.position.y, low, high, Reach, centers, reaches, minGap, tries, out centerY);
+    }
+
+    // No room: this dog never shows up
+    void RemoveSelf()
+    {
+        gameObject.SetActive(false);
+        Destroy(gameObject);
     }
 
     void Update()
