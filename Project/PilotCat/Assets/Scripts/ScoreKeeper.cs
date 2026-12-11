@@ -429,7 +429,7 @@ public class ScoreKeeper : MonoBehaviour
         if (pauseButton != null) pauseButton.SetActive(false);
         if (pauseMenuPanel != null) pauseMenuPanel.SetActive(false);
 
-        int finalScore = MissionMachine.FinalScore(mission.State, catNip, kills);
+        int finalScore = ScoreMultipliers.FinalScore();
         string doubled = mission.State == MissionState.MarketDelivery ? " x 2" : "";
 
         if (winMessage != null)
@@ -438,7 +438,7 @@ public class ScoreKeeper : MonoBehaviour
             if (endText != null)
             {
                 endText.text = title + "\n"
-                    + "Cat Nip " + catNip + " x Kills " + kills + doubled + "\n"
+                    + "Cat Nip " + catNip + " x Kill Points " + ScoreMultipliers.KillPoints + doubled + "  (" + ScoreMultipliers.DifficultyText + ")\n"
                     + "Score: " + finalScore + "\n"
                     + "Press R to play again";
             }
