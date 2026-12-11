@@ -19,6 +19,7 @@ public class PlayerMover : MonoBehaviour
 
     private float cargoSpeedMultiplier = 1f;
     private bool cargoDualGunActive = false;
+    private bool cargoInvulnerableActive = false;
 
     [Header("Shooting")]
     public GameObject bulletPrefab;
@@ -51,6 +52,8 @@ public class PlayerMover : MonoBehaviour
     public int startingCatNip = 0;      // Cat Nip already in the hold at takeoff (Editor only)
     public int startingFish = 0;        // Fish Snacks already in the hold at takeoff (Editor only)
 
+    private bool IsCurrentlyInvulnerable => (invulnerable && Application.isEditor) || cargoInvulnerableActive;
+
     void OnEnable()
     {
         if (cargoTierMenu != null)
@@ -58,9 +61,11 @@ public class PlayerMover : MonoBehaviour
             cargoTierMenu.OnSpeedMultiplierChanged += HandleSpeedMultiplierChanged;
             cargoTierMenu.OnDualGunChanged += HandleDualGunChanged;
             cargoTierMenu.OnShieldChanged += HandleShieldChanged;
+            cargoTierMenu.OnInvulnerabilityChanged += HandleInvulnerabilityChanged;
 
             cargoSpeedMultiplier = cargoTierMenu.CurrentSpeedMultiplier;
             cargoDualGunActive = cargoTierMenu.IsDualGunActive;
+            cargoInvulnerableActive = cargoTierMenu.IsInvulnerable;
             if (cargoTierMenu.IsShieldActive)
                 SetShield(true);
         }
@@ -73,6 +78,7 @@ public class PlayerMover : MonoBehaviour
             cargoTierMenu.OnSpeedMultiplierChanged -= HandleSpeedMultiplierChanged;
             cargoTierMenu.OnDualGunChanged -= HandleDualGunChanged;
             cargoTierMenu.OnShieldChanged -= HandleShieldChanged;
+            cargoTierMenu.OnInvulnerabilityChanged -= HandleInvulnerabilityChanged;
         }
     }
 
@@ -91,6 +97,16 @@ public class PlayerMover : MonoBehaviour
         SetShield(active);
         if (active)
             Say("Shield up!");
+    }
+
+    void HandleInvulnerabilityChanged(bool active)
+    {
+        cargoInvulnerableActive = active;
+        if (active)
+        {
+            SetVisible(true);
+            Say("Invulnerable for 6s!");
+        }
     }
 
     void Start()
@@ -131,11 +147,14 @@ public class PlayerMover : MonoBehaviour
         // Game is frozen during the briefing and after an ending
         if (Time.timeScale == 0f) return;
 
-        // Blink while recovering from a hit
+        // Blink while recovering from a hit (unless invulnerable)
         if (hitCooldown > 0f)
         {
             hitCooldown -= Time.deltaTime;
-            SetVisible(hitCooldown <= 0f || Mathf.Repeat(hitCooldown, 0.2f) > 0.1f);
+            if (IsCurrentlyInvulnerable)
+                SetVisible(true);
+            else
+                SetVisible(hitCooldown <= 0f || Mathf.Repeat(hitCooldown, 0.2f) > 0.1f);
         }
 
         // No control while the boss makes his entrance
@@ -267,7 +286,7 @@ public class PlayerMover : MonoBehaviour
     // A boss bullet or BossDogg himself: the shield takes it first, then a heart
     void TakeBossHit()
     {
-        if (invulnerable && Application.isEditor) return;
+        if (IsCurrentlyInvulnerable) return;
         if (hearts == null || hearts.IsDead || hitCooldown > 0f) return;
 
         if (shieldUp)
@@ -321,8 +340,12 @@ public class PlayerMover : MonoBehaviour
         }
         else if (other.CompareTag("Hazard"))
         {
-            // Debug: Watch Dogs can't hurt you (only works in the Editor)
-            if (invulnerable && Application.isEditor) return;
+            // Invulnerable from 6s Fish buff or Editor debug toggle: smash/destroy the hazard without taking damage
+            if (IsCurrentlyInvulnerable)
+            {
+                Destroy(other.gameObject);
+                return;
+            }
 
             // In the boss fight a Watch Dog costs a heart like everything else
             if (InBossFight)
@@ -353,6 +376,12 @@ public class PlayerMover : MonoBehaviour
         }
         else if (other.GetComponent<BossBullet>() != null)
         {
+            if (IsCurrentlyInvulnerable)
+            {
+                Destroy(other.gameObject);
+                return;
+            }
+
             TakeBossHit();
             Destroy(other.gameObject);
         }
