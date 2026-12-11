@@ -75,7 +75,7 @@ public class LeaderboardUI : MonoBehaviour
         if (lost ? !showOnLose : !showOnWin) return;
 
         // Let the small "Shot Down!" card show for a moment first (the game is frozen, so use real time)
-        if (waitTimer < 0f) waitTimer = delay;
+        if (waitTimer < 0f) { waitTimer = delay; SelectionGuard.Hold(delay + 0.75f); }
         waitTimer -= Time.unscaledDeltaTime;
         if (waitTimer <= 0f) Open(lost);
     }
