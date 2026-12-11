@@ -375,12 +375,12 @@ MonoBehaviour:
   barGroup: {fileID: 1511873644}
   fadeSpeed: 6
   flashColor: {r: 1, g: 1, b: 1, a: 0.35}
-  audioSource: {fileID: 0}
+  audioSource: {fileID: 13482371}
   sizzleSound: {fileID: 8300000, guid: 586132ebf947d3947b6dceb56c3d4a18, type: 3}
   sizzleVolume: 0.7
   dryFireSound: {fileID: 8300000, guid: d653dc2021d05084daf8978d49a3a04d, type: 3}
   dryFireVolume: 0.5
-  steamPuff: {fileID: 0}
+  steamPuff: {fileID: 1486123204}
 --- !u!1 &22750776
 GameObject:
   m_ObjectHideFlags: 0
@@ -8714,7 +8714,7 @@ ParticleSystem:
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
-        key1: {r: 1, g: 1, b: 1, a: 1}
+        key1: {r: 1, g: 1, b: 1, a: 0}
         key2: {r: 0, g: 0, b: 0, a: 0}
         key3: {r: 0, g: 0, b: 0, a: 0}
         key4: {r: 0, g: 0, b: 0, a: 0}
@@ -8738,7 +8738,7 @@ ParticleSystem:
         atime6: 0
         atime7: 0
         m_Mode: 0
-        m_ColorSpace: -1
+        m_ColorSpace: 0
         m_NumColorKeys: 2
         m_NumAlphaKeys: 2
       minGradient:
