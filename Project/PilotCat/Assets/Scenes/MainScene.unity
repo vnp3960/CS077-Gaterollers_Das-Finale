@@ -220,7 +220,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f66fc9a952ae98045816f7ca55aa6a6c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMover
-  verticalSpeed: 8
+  verticalSpeed: 12
   minY: -5
   maxY: 5
   horizontalSpeed: 9
@@ -240,7 +240,7 @@ MonoBehaviour:
   hitRecoverTime: 1
   bossFightMaxX: 3
   invulnerable: 0
-  startingCatNip: 0
+  startingCatNip: 30
   startingFish: 0
 --- !u!82 &13482371
 AudioSource:
@@ -363,8 +363,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4493183faeb10c4b96c326a92bc0b92, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GunHeat
-  shotsToOverheat: 12
-  coolDelay: 0.25
+  shotsToOverheat: 13
+  coolDelay: 0.5
   coolPerSecond: 0.9
   overheatLockTime: 1.5
   unlockBelow: 0.4
@@ -13763,6 +13763,8 @@ MonoBehaviour:
     bossDodging: 0.6
     gunCooling: 1.25
     overheatLockTime: 1
+    weaveChance: 0.6
+    weaveSize: 0.8
   normal:
     watchDogSpawnRate: 1
     watchDogSpeed: 1
@@ -13774,6 +13776,8 @@ MonoBehaviour:
     bossDodging: 1
     gunCooling: 1
     overheatLockTime: 1.5
+    weaveChance: 1
+    weaveSize: 1
   hard:
     watchDogSpawnRate: 1.4
     watchDogSpeed: 1.2
@@ -13785,6 +13789,8 @@ MonoBehaviour:
     bossDodging: 1.4
     gunCooling: 0.8
     overheatLockTime: 2
+    weaveChance: 1.25
+    weaveSize: 1.2
   useTestDifficulty: 0
   testDifficulty: 2
 --- !u!114 &2009142692

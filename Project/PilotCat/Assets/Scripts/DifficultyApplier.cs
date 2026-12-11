@@ -3,9 +3,9 @@ using UnityEngine;
 using TMPro;
 using PilotCat.Core;
 
-// Reads the difficulty picked in Settings and tunes the Watch Dogs, the boss fight and the gun's
-// overheat to match. Put it on any object in MainScene (e.g. ScoreKeeper), then drag in
-// HazardSpawner, BossFight and the plane (for its Gun Heat).
+// Reads the difficulty picked in Settings and tunes the Watch Dogs (spawning, speed and weaving)
+// and the boss fight to match. Put it on any object in MainScene (e.g. ScoreKeeper), then drag in
+// HazardSpawner and BossFight. The gun is the same on every difficulty (set it on the plane's Gun Heat).
 // Every number can be changed in the Inspector. 1 = no change, so Normal leaves the game as it is.
 public class DifficultyApplier : MonoBehaviour
 {
@@ -28,16 +28,15 @@ public class DifficultyApplier : MonoBehaviour
         public float bossFireRate = 1f;
         [Tooltip("1.4 = BossDogg dodges 40% more often")]
         public float bossDodging = 1f;
-        [Tooltip("1.25 = the gun cools 25% faster, 0.8 = 20% slower")]
-        public float gunCooling = 1f;
-        [Tooltip("Seconds the gun is locked after overheating")]
-        public float overheatLockTime = 1.5f;
+        [Tooltip("1.25 = 25% more Watch Dogs weave, 0.6 = 40% fewer")]
+        public float weaveChance = 1f;
+        [Tooltip("1.2 = weaving Watch Dogs make 20% bigger waves")]
+        public float weaveSize = 1f;
     }
 
     [Header("What to tune")]
     public Spawner watchDogSpawner;     // drag HazardSpawner here (not the Cat Nip or fish spawner)
     public BossFight bossFight;         // drag BossFight here
-    public GunHeat gunHeat;             // drag the plane (PilotCat_Aircraft) here
     public TMP_Text difficultyLabel;    // optional: a HUD text that shows EASY / NORMAL / HARD
 
     [Header("Settings for each difficulty")]
@@ -51,8 +50,8 @@ public class DifficultyApplier : MonoBehaviour
         extraBulletsPerBurst = -1,
         bossFireRate = 0.75f,
         bossDodging = 0.6f,
-        gunCooling = 1.25f,
-        overheatLockTime = 1.0f
+        weaveChance = 0.6f,
+        weaveSize = 0.8f
     };
     public Tuning normal = new Tuning();
     public Tuning hard = new Tuning
@@ -65,8 +64,8 @@ public class DifficultyApplier : MonoBehaviour
         extraBulletsPerBurst = 1,
         bossFireRate = 1.3f,
         bossDodging = 1.4f,
-        gunCooling = 0.8f,
-        overheatLockTime = 2.0f
+        weaveChance = 1.25f,
+        weaveSize = 1.2f
     };
 
     [Header("Testing (Editor only)")]
@@ -104,11 +103,9 @@ public class DifficultyApplier : MonoBehaviour
             bossFight.dodgeChance = Mathf.Clamp01(bossFight.dodgeChance * t.bossDodging);
         }
 
-        if (gunHeat != null)
-        {
-            gunHeat.coolingMultiplier = Mathf.Max(0f, t.gunCooling);
-            gunHeat.overheatLockTime = Mathf.Max(0f, t.overheatLockTime);
-        }
+        // Weaving Watch Dogs read these when they spawn
+        WatchDogWeave.difficultyChance = Mathf.Max(0f, t.weaveChance);
+        WatchDogWeave.difficultySize = Mathf.Max(0f, t.weaveSize);
 
         if (difficultyLabel != null) difficultyLabel.text = DifficultyRules.Label(difficulty);
         Debug.Log("Pilot Cat difficulty: " + DifficultyRules.Label(difficulty));
