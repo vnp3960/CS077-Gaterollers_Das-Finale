@@ -3,12 +3,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using PilotCat.Core;
 
-// BossDogg himself. Put this on the root of your boss prefab, with the boss model as a child.
-// His hitbox is whatever colliders you give the prefab: a Box Collider, or a Mesh Collider
-// on the model so the model itself is the hitbox. They're all made triggers when he spawns.
-// The fight tuning (health, speed, shooting) lives on the BossFight object.
-// He rises in, stays on the right, dodges the player's bullets, fires aimed
-// streams of bullets, flashes when hit and blows up when beaten.
 public class BossDogg : MonoBehaviour
 {
     [Tooltip("The boss model (the child). Leave empty to use the first child.")]
@@ -23,14 +17,19 @@ public class BossDogg : MonoBehaviour
     Health health;
 
     Vector3 modelBasePos;
+    float homeX;
+    float currentXOffset;
     float hitKick;          // pushes the model back a little on each hit
     float dodgeTimer;
     float dodgeTargetY;
+    bool isLunging;
+    bool enrageTriggered;
+    int nextDropThreshold = 3; // drops cargo at 75% (3/4), 50% (2/4), and 25% (1/4) HP
+
     readonly Dictionary<Bullet, bool> bulletDecisions = new Dictionary<Bullet, bool>();
     readonly List<Material> mats = new List<Material>();
     readonly List<Color> baseColors = new List<Color>();
 
-    // Touching him only hurts while he's fighting (not while rising or exploding)
     public bool IsDangerous => phase == Phase.Fighting;
     public float HealthFraction => health.Fraction;
     bool IsEnraged => health.Fraction <= 0.5f;
@@ -40,13 +39,11 @@ public class BossDogg : MonoBehaviour
         fight = owner;
         player = playerTransform;
 
-        // Remove heavy MeshColliders on child models so PhysX never freezes cooking convex hulls
         foreach (MeshCollider mc in GetComponentsInChildren<MeshCollider>(true))
         {
             Destroy(mc);
         }
 
-        // Use only simple colliders (such as the Box Collider already on BossDogg)
         var validColliders = new List<Collider>();
         foreach (Collider c in GetComponentsInChildren<Collider>(true))
         {
@@ -61,7 +58,6 @@ public class BossDogg : MonoBehaviour
         if (model == null && transform.childCount > 0) model = transform.GetChild(0);
         if (model != null) modelBasePos = model.localPosition;
 
-        // Remember each material's colour so hit flashes can put it back
         foreach (Renderer r in GetComponentsInChildren<Renderer>())
         {
             foreach (Material m in r.materials)
@@ -76,6 +72,7 @@ public class BossDogg : MonoBehaviour
 
     public IEnumerator RiseTo(Vector3 target, float time)
     {
+        homeX = target.x;
         Vector3 start = transform.position;
         float t = 0f;
         while (t < time)
@@ -91,22 +88,23 @@ public class BossDogg : MonoBehaviour
     public void StartFighting()
     {
         phase = Phase.Fighting;
-        StartCoroutine(ShootLoop());
+        StartCoroutine(AttackLoop());
     }
 
     // ---------- Movement and dodging ----------
 
     void Update()
     {
-        if (fight == null) return; // not spawned by BossFight (e.g. a copy left in the scene)
+        if (fight == null) return;
 
         if (phase == Phase.Fighting)
         {
             float dt = Time.deltaTime;
-            LookForBullets();
+            if (!isLunging)
+                LookForBullets();
 
             float wantY, speed;
-            if (dodgeTimer > 0f)
+            if (dodgeTimer > 0f && !isLunging)
             {
                 dodgeTimer -= dt;
                 wantY = dodgeTargetY;
@@ -114,13 +112,15 @@ public class BossDogg : MonoBehaviour
             }
             else
             {
-                // Drift toward the player's height with a slow weave
                 float playerY = player != null ? player.position.y : 0f;
-                wantY = playerY * 0.6f + Mathf.Sin(Time.time * 0.9f) * 1.2f;
-                speed = fight.moveSpeed;
+                float weaveFreq = IsEnraged ? 1.45f : 0.9f;
+                float weaveAmp = IsEnraged ? 1.55f : 1.2f;
+                wantY = playerY * 0.6f + Mathf.Sin(Time.time * weaveFreq) * weaveAmp;
+                speed = IsEnraged ? fight.moveSpeed * 1.25f : fight.moveSpeed;
             }
 
             Vector3 pos = transform.position;
+            pos.x = homeX + currentXOffset;
             pos.y = Mathf.MoveTowards(pos.y, Mathf.Clamp(wantY, fight.bossMinY, fight.bossMaxY), speed * dt);
             transform.position = pos;
         }
@@ -142,10 +142,9 @@ public class BossDogg : MonoBehaviour
         {
             Vector3 bp = b.transform.position;
             float ahead = hb.center.x - bp.x;
-            if (ahead <= 0f || ahead > fight.dodgeLookAhead) continue;   // behind him or still far away
-            if (Mathf.Abs(bp.y - y) > halfH + 0.3f) continue;            // going to miss anyway
+            if (ahead <= 0f || ahead > fight.dodgeLookAhead) continue;
+            if (Mathf.Abs(bp.y - y) > halfH + 0.3f) continue;
 
-            // Decide once per bullet whether he reacts, so he isn't perfect
             bool willDodge;
             if (!bulletDecisions.TryGetValue(b, out willDodge))
             {
@@ -155,7 +154,6 @@ public class BossDogg : MonoBehaviour
             }
             if (!willDodge) continue;
 
-            // Move away from the bullet, toward whichever side has room
             float upTarget = bp.y + halfH + 0.6f;
             float downTarget = bp.y - halfH - 0.6f;
             bool goUp = bp.y < y;
@@ -168,25 +166,52 @@ public class BossDogg : MonoBehaviour
         }
     }
 
-    // ---------- Shooting ----------
+    // ---------- Multi-Pattern Attack Rotation ----------
 
-    IEnumerator ShootLoop()
+    IEnumerator AttackLoop()
     {
         yield return new WaitForSeconds(0.8f);
+        int patternIndex = 0;
 
         while (phase == Phase.Fighting)
         {
-            // Aim once at the start of the stream, so the player can fly out of its path
-            int count = Random.Range(fight.burstMin, fight.burstMax + 1);
-            Vector3 dir = player != null ? player.position - Muzzle() : Vector3.left;
-            dir.z = 0f;
-            dir = dir.sqrMagnitude > 0.01f ? dir.normalized : Vector3.left;
-
-            for (int i = 0; i < count && phase == Phase.Fighting; i++)
+            if (IsEnraged)
             {
-                fight.FireBossBullet(Muzzle(), dir);
-                yield return new WaitForSeconds(fight.shotSpacing);
+                // Phase 2 cycles: 5-Way Fan -> Sine-Wave Barrage -> Charge Lunge + Spread -> Aimed Stream
+                switch (patternIndex % 4)
+                {
+                    case 0:
+                        yield return StartCoroutine(FireFanSpread(5, 36f));
+                        break;
+                    case 1:
+                        yield return StartCoroutine(FireWaveBarrage());
+                        break;
+                    case 2:
+                        yield return StartCoroutine(ChargeLungeAttack());
+                        break;
+                    case 3:
+                        yield return StartCoroutine(FireAimedBurst());
+                        break;
+                }
             }
+            else
+            {
+                // Phase 1 cycles: Aimed Stream -> 3-Way Fan -> Charge Lunge
+                switch (patternIndex % 3)
+                {
+                    case 0:
+                        yield return StartCoroutine(FireAimedBurst());
+                        break;
+                    case 1:
+                        yield return StartCoroutine(FireFanSpread(3, 26f));
+                        break;
+                    case 2:
+                        yield return StartCoroutine(ChargeLungeAttack());
+                        break;
+                }
+            }
+
+            patternIndex++;
 
             float wait = Random.Range(fight.burstCooldownMin, fight.burstCooldownMax);
             if (IsEnraged) wait *= fight.enragedCooldownScale;
@@ -194,14 +219,118 @@ public class BossDogg : MonoBehaviour
         }
     }
 
-    // The front (left edge) of his hitbox
+    IEnumerator FireAimedBurst()
+    {
+        int count = Random.Range(fight.burstMin, fight.burstMax + 1);
+        Vector3 dir = AimDirection();
+
+        for (int i = 0; i < count && phase == Phase.Fighting; i++)
+        {
+            fight.FireBossBullet(Muzzle(), dir);
+            yield return new WaitForSeconds(fight.shotSpacing);
+        }
+    }
+
+    IEnumerator FireFanSpread(int wayCount, float totalAngleDeg)
+    {
+        // Brief telegraph flash before firing a wide fan
+        SetTint(Color.yellow);
+        yield return new WaitForSeconds(0.22f);
+        RestoreTint();
+
+        if (phase != Phase.Fighting) yield break;
+
+        Vector3 baseDir = AimDirection();
+        float baseAngle = Mathf.Atan2(baseDir.y, baseDir.x) * Mathf.Rad2Deg;
+        float startAngle = baseAngle - totalAngleDeg * 0.5f;
+        float step = wayCount > 1 ? totalAngleDeg / (wayCount - 1) : 0f;
+
+        Vector3 muzzle = Muzzle();
+        for (int i = 0; i < wayCount; i++)
+        {
+            float rad = (startAngle + step * i) * Mathf.Deg2Rad;
+            Vector3 shotDir = new Vector3(Mathf.Cos(rad), Mathf.Sin(rad), 0f);
+            fight.FireBossBullet(muzzle, shotDir, speedMultiplier: 0.92f);
+        }
+    }
+
+    IEnumerator FireWaveBarrage()
+    {
+        int count = 4;
+        for (int i = 0; i < count && phase == Phase.Fighting; i++)
+        {
+            float sign = (i % 2 == 0) ? 1f : -1f;
+            fight.FireBossBullet(Muzzle(), Vector3.left, speedMultiplier: 0.9f, waveAmp: 1.35f * sign, waveFreq: 5.5f);
+            yield return new WaitForSeconds(0.24f);
+        }
+    }
+
+    IEnumerator ChargeLungeAttack()
+    {
+        isLunging = true;
+
+        // 1. Telegraph: pull back slightly & flash orange-gold
+        SetTint(new Color(1f, 0.65f, 0.15f));
+        float t = 0f;
+        while (t < 0.35f && phase == Phase.Fighting)
+        {
+            t += Time.deltaTime;
+            currentXOffset = Mathf.Lerp(0f, 0.9f, t / 0.35f);
+            yield return null;
+        }
+        RestoreTint();
+
+        // 2. Lunge forward toward mid-screen
+        float lungeDistance = IsEnraged ? -4.2f : -3.2f;
+        t = 0f;
+        while (t < 0.32f && phase == Phase.Fighting)
+        {
+            t += Time.deltaTime;
+            float k = Mathf.SmoothStep(0f, 1f, t / 0.32f);
+            currentXOffset = Mathf.Lerp(0.9f, lungeDistance, k);
+            yield return null;
+        }
+
+        // 3. Fire a 3-way shotgun blast at closest range
+        if (phase == Phase.Fighting)
+        {
+            Vector3 muzzle = Muzzle();
+            for (int i = -1; i <= 1; i++)
+            {
+                float rad = (180f + i * 16f) * Mathf.Deg2Rad;
+                fight.FireBossBullet(muzzle, new Vector3(Mathf.Cos(rad), Mathf.Sin(rad), 0f), speedMultiplier: 1.05f);
+            }
+        }
+
+        yield return new WaitForSeconds(0.25f);
+
+        // 4. Retreat smoothly back to homeX
+        t = 0f;
+        while (t < 0.55f && phase == Phase.Fighting)
+        {
+            t += Time.deltaTime;
+            float k = Mathf.SmoothStep(0f, 1f, t / 0.55f);
+            currentXOffset = Mathf.Lerp(lungeDistance, 0f, k);
+            yield return null;
+        }
+
+        currentXOffset = 0f;
+        isLunging = false;
+    }
+
+    Vector3 AimDirection()
+    {
+        Vector3 dir = player != null ? player.position - Muzzle() : Vector3.left;
+        dir.z = 0f;
+        return dir.sqrMagnitude > 0.01f ? dir.normalized : Vector3.left;
+    }
+
     Vector3 Muzzle()
     {
         Bounds b = Hitbox();
         return new Vector3(b.min.x, b.center.y, transform.position.z);
     }
 
-    // One bounding box around all his colliders (or his root, if he has none)
     Bounds Hitbox()
     {
         if (hitboxes == null || hitboxes.Length == 0) return new Bounds(transform.position, Vector3.one);
@@ -212,7 +341,6 @@ public class BossDogg : MonoBehaviour
 
     // ---------- Getting hit ----------
 
-    // Called by Bullet. Returns true if the hit counted (so the bullet is used up).
     public bool TakeHit(Vector3 hitPoint)
     {
         if (phase != Phase.Fighting) return false;
@@ -221,6 +349,21 @@ public class BossDogg : MonoBehaviour
         hitKick = 0.35f;
         fight.OnBossHit(hitPoint, health.Fraction);
         StartCoroutine(Flash());
+
+        // Drop a bonus Fish Snack / Cat Nip crate at 75%, 50%, and 25% HP
+        float quarterThreshold = nextDropThreshold * 0.25f;
+        if (nextDropThreshold > 0 && health.Fraction <= quarterThreshold)
+        {
+            nextDropThreshold--;
+            fight.SpawnBonusCargo(Muzzle());
+        }
+
+        // Trigger Phase 2 Enrage at 50% HP
+        if (!enrageTriggered && IsEnraged)
+        {
+            enrageTriggered = true;
+            fight.OnBossEnraged(Hitbox().center);
+        }
 
         if (health.IsDead) StartCoroutine(Die());
         return true;
@@ -236,6 +379,7 @@ public class BossDogg : MonoBehaviour
     IEnumerator Die()
     {
         phase = Phase.Dying;
+        isLunging = false;
         RestoreTint();
         fight.ClearBossBullets();
 
@@ -245,7 +389,6 @@ public class BossDogg : MonoBehaviour
         float t = 0f;
         int pops = 0;
 
-        // A chain of explosions while he sinks and tips over
         while (t < 1.8f)
         {
             t += Time.deltaTime;
@@ -276,7 +419,11 @@ public class BossDogg : MonoBehaviour
 
     void RestoreTint()
     {
-        for (int i = 0; i < mats.Count; i++) SetColor(mats[i], baseColors[i]);
+        for (int i = 0; i < mats.Count; i++)
+        {
+            Color target = IsEnraged ? Color.Lerp(baseColors[i], new Color(1f, 0.35f, 0.3f), 0.38f) : baseColors[i];
+            SetColor(mats[i], target);
+        }
     }
 
     static Color GetColor(Material m)

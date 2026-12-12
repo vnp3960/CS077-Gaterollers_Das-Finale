@@ -45,6 +45,7 @@ public class CargoTierMenuController : MonoBehaviour
     [SerializeField] private Color invulnerableGlowColor = new Color(1f, 0.831f, 0.231f, 1f);
     [SerializeField] private float glowPulseSpeed = 10f;
     [SerializeField] private float emissionStrength = 1.6f;
+    [SerializeField] private float glowFadeDuration = 1.5f;
 
     [Header("Icons")]
     [SerializeField] private Sprite catNipIcon;
@@ -52,6 +53,9 @@ public class CargoTierMenuController : MonoBehaviour
 
     [Header("Audio")]
     [SerializeField] private AudioSource uiAudioSource;
+    [Tooltip("Optional: Drag your background music AudioSource here. If left empty, auto-detects any looping AudioSource.")]
+    [SerializeField] private AudioSource musicAudioSource;
+    [SerializeField] private float invulnerableMusicPitch = 1.25f;
     [SerializeField] private AudioClip selectSound;
     [SerializeField] private AudioClip activateSound;
     [SerializeField] private AudioClip lockedSound;
@@ -88,6 +92,7 @@ public class CargoTierMenuController : MonoBehaviour
     private int selectedIndex = 0;
     private bool isOpen = false;
     private bool reopenedPauseOnClose = false;
+    private float normalMusicPitch = 1f;
 
     private float currentSpeedMultiplier = 1f;
     private bool isDualGunActive = false;
@@ -109,8 +114,11 @@ public class CargoTierMenuController : MonoBehaviour
     {
         ResolveCatRenderers();
         CacheRendererMaterials();
-        ApplyGlowState(false, 0f);
+        ApplyGlowState(false, 0f, 0f);
         BuildDefaultOptions();
+
+        if (musicAudioSource != null)
+            normalMusicPitch = musicAudioSource.pitch;
 
         if (panelRoot != null)
             panelRoot.SetActive(false);
@@ -130,7 +138,10 @@ public class CargoTierMenuController : MonoBehaviour
         if (inventory != null)
             inventory.OnItemChanged -= HandleItemChanged;
 
-        ApplyGlowState(false, 0f);
+        ApplyGlowState(false, 0f, 0f);
+
+        if (musicAudioSource != null)
+            musicAudioSource.pitch = normalMusicPitch;
 
         if (isOpen)
         {
@@ -498,7 +509,6 @@ public class CargoTierMenuController : MonoBehaviour
                 break;
         }
 
-        // Automatically close the menu and resume flight once an item is activated
         Close();
     }
 
@@ -509,6 +519,24 @@ public class CargoTierMenuController : MonoBehaviour
             uiAudioSource.PlayOneShot(clip, uiVolume);
         else if (Camera.main != null)
             AudioSource.PlayClipAtPoint(clip, Camera.main.transform.position, uiVolume);
+    }
+
+    private AudioSource ResolveMusicSource()
+    {
+        if (musicAudioSource != null)
+            return musicAudioSource;
+
+        AudioSource[] sources = FindObjectsByType<AudioSource>(FindObjectsSortMode.None);
+        for (int i = 0; i < sources.Length; i++)
+        {
+            if (sources[i] != null && sources[i] != uiAudioSource && sources[i].isPlaying && sources[i].loop)
+            {
+                musicAudioSource = sources[i];
+                normalMusicPitch = musicAudioSource.pitch;
+                return musicAudioSource;
+            }
+        }
+        return null;
     }
 
     private void StartTimedBuff(ref Coroutine slot, IEnumerator routine)
@@ -553,17 +581,35 @@ public class CargoTierMenuController : MonoBehaviour
         isInvulnerable = true;
         OnInvulnerabilityChanged?.Invoke(true);
 
+        AudioSource activeMusic = ResolveMusicSource();
+        float fadeTime = Mathf.Clamp(glowFadeDuration, 0f, duration);
+        float fadeStart = duration - fadeTime;
+
         float elapsed = 0f;
         while (elapsed < duration)
         {
             elapsed += Time.deltaTime;
-            float pulse = 0.5f + 0.5f * Mathf.Sin(Time.time * glowPulseSpeed);
-            ApplyGlowState(true, pulse);
+
+            if (activeMusic != null)
+                activeMusic.pitch = invulnerableMusicPitch;
+
+            float fadeProgress = 0f;
+            if (fadeTime > 0f && elapsed >= fadeStart)
+                fadeProgress = Mathf.Clamp01((elapsed - fadeStart) / fadeTime);
+
+            float intensity = 1f - fadeProgress;
+            float currentPulseSpeed = Mathf.Lerp(glowPulseSpeed, glowPulseSpeed * 0.4f, fadeProgress);
+            float pulse = 0.5f + 0.5f * Mathf.Sin(Time.time * currentPulseSpeed);
+            ApplyGlowState(true, pulse, intensity);
             yield return null;
         }
 
         isInvulnerable = false;
-        ApplyGlowState(false, 0f);
+        ApplyGlowState(false, 0f, 0f);
+
+        if (activeMusic != null)
+            activeMusic.pitch = normalMusicPitch;
+
         OnInvulnerabilityChanged?.Invoke(false);
         invulnerabilityRoutine = null;
     }
@@ -632,7 +678,7 @@ public class CargoTierMenuController : MonoBehaviour
         }
     }
 
-    private void ApplyGlowState(bool active, float pulse)
+    private void ApplyGlowState(bool active, float pulse, float intensity = 1f)
     {
         if (materialSnapshots.Count == 0)
         {
@@ -640,13 +686,15 @@ public class CargoTierMenuController : MonoBehaviour
             CacheRendererMaterials();
         }
 
+        intensity = Mathf.Clamp01(intensity);
+
         for (int i = 0; i < materialSnapshots.Count; i++)
         {
             var snap = materialSnapshots[i];
             var mat = snap.material;
             if (mat == null) continue;
 
-            if (!active)
+            if (!active || intensity <= 0.001f)
             {
                 if (snap.hasColor)
                 {
@@ -665,7 +713,7 @@ public class CargoTierMenuController : MonoBehaviour
             }
             else
             {
-                float blend = 0.35f + 0.65f * pulse;
+                float blend = (0.35f + 0.65f * pulse) * intensity;
 
                 if (snap.hasColor)
                 {
@@ -680,7 +728,8 @@ public class CargoTierMenuController : MonoBehaviour
                 if (snap.hasEmissionColor)
                 {
                     mat.EnableKeyword("_EMISSION");
-                    Color glowHdr = invulnerableGlowColor * (emissionStrength * (0.4f + 0.6f * pulse));
+                    Color targetEmission = invulnerableGlowColor * (emissionStrength * (0.4f + 0.6f * pulse));
+                    Color glowHdr = Color.Lerp(snap.baseEmissionColor, targetEmission, intensity);
                     mat.SetColor("_EmissionColor", glowHdr);
                 }
             }

@@ -3,10 +3,6 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-// Runs the boss fight that starts after either delivery.
-// Put this on an empty object in MainScene and drag your BossDogg prefab into Boss Prefab
-// (or leave a preloaded BossDogg object off-screen in the scene).
-// The "BOSS INCOMING" warning, the player's hearts and the boss health bar are built here at runtime.
 public class BossFight : MonoBehaviour
 {
     public static BossFight instance;
@@ -24,11 +20,11 @@ public class BossFight : MonoBehaviour
     public float introTime = 3f;               // how long BOSS INCOMING shows while he rises
 
     [Header("Boss Stats")]
-    public int bossHealth = 25;
+    public int bossHealth = 35;                // bumped from 25 -> 35 so both phases shine
     public float moveSpeed = 2.5f;
     public float dodgeSpeed = 8f;
-    [Range(0f, 1f)] public float dodgeChance = 0.5f;   // chance he dodges each bullet aimed at him
-    public float dodgeLookAhead = 6f;                  // how far ahead he notices bullets
+    [Range(0f, 1f)] public float dodgeChance = 0.5f;
+    public float dodgeLookAhead = 6f;
 
     [Header("Boss Shooting")]
     public int burstMin = 4;
@@ -36,11 +32,15 @@ public class BossFight : MonoBehaviour
     public float shotSpacing = 0.12f;
     public float burstCooldownMin = 1.6f;
     public float burstCooldownMax = 2.4f;
-    public float enragedCooldownScale = 0.7f;   // below half health he shoots more often
+    public float enragedCooldownScale = 0.7f;
     public float bossBulletSpeed = 9f;
     public float bossBulletSize = 0.4f;
     public Color bossBulletColor = new Color(1f, 0.45f, 0.1f);
-    public GameObject bossBulletPrefab;         // optional: leave empty for glowing orange balls
+    public GameObject bossBulletPrefab;
+
+    [Header("Mid-Fight Cargo Drops (Optional)")]
+    [Tooltip("Prefabs dropped by BossDogg at 75%, 50%, and 25% health (e.g., FishSnack / CatNip prefabs).")]
+    public GameObject[] bonusCargoPrefabs;
 
     [Header("Player")]
     public int playerHearts = 3;
@@ -48,15 +48,15 @@ public class BossFight : MonoBehaviour
     [Header("Effects")]
     public GameObject hitEffect;                // drag BalloonPop here
     public Color hitFlashColor = new Color(1f, 0.35f, 0.35f);
-    public AudioClip hitSound;                  // e.g. the explosion sound
+    public AudioClip hitSound;
     [Range(0f, 1f)] public float hitVolume = 0.4f;
-    public AudioClip playerHurtSound;           // drag Cat_Hurt here
+    public AudioClip playerHurtSound;
     [Range(0f, 1f)] public float playerHurtVolume = 0.85f;
-    public AudioClip defeatSound;               // leave None if ScoreKeeper plays Victory Sound
-    public AudioClip warningSound;              // drag Boss_Warning here
+    public AudioClip defeatSound;
+    public AudioClip warningSound;
 
     [Header("UI")]
-    public TMP_FontAsset uiFont;                // optional: e.g. Fredoka-Bold SDF
+    public TMP_FontAsset uiFont;
 
     bool running;
     int lastHearts;
@@ -65,7 +65,6 @@ public class BossFight : MonoBehaviour
     Material bulletMaterial;
     Sprite heartSprite;
 
-    // UI built at runtime
     GameObject uiRoot, warningGroup, heartsRoot, bossBarRoot;
     TextMeshProUGUI warningText;
     Image[] heartImages;
@@ -86,9 +85,6 @@ public class BossFight : MonoBehaviour
         if (instance == this) instance = null;
     }
 
-    // ---------- Start of the fight ----------
-
-    // Called by ScoreKeeper right after a delivery
     public void Begin()
     {
         if (running) return;
@@ -106,7 +102,6 @@ public class BossFight : MonoBehaviour
         if (warningGroup != null) warningGroup.SetActive(true);
         PlaySound(warningSound, 0.8f);
 
-        // Duke glides to the left while BossDogg rises on the right
         float z = player != null ? player.transform.position.z : 0f;
         if (player != null)
         {
@@ -124,7 +119,6 @@ public class BossFight : MonoBehaviour
             yield break;
         }
 
-        // Fight from where the boss is placed in the scene (Boss X is only used if he's spawned from the prefab)
         Vector3 fightPos = preloaded != null ? preloaded.transform.position : new Vector3(bossX, 0f, z);
         boss = SpawnBoss(new Vector3(fightPos.x, riseFromY, fightPos.z));
         yield return boss.StartCoroutine(boss.RiseTo(fightPos, introTime));
@@ -142,7 +136,6 @@ public class BossFight : MonoBehaviour
         boss.StartFighting();
     }
 
-    // Cat Nip and Watch Dogs stop; Fish Snacks keep coming so the player can make shields
     void StopSpawnersAndClear()
     {
         foreach (Spawner s in FindObjectsByType<Spawner>())
@@ -151,7 +144,6 @@ public class BossFight : MonoBehaviour
             if (!isFish) s.enabled = false;
         }
 
-        // Clear everything still scrolling (Watch Dogs, Cat Nip, beacons) except fish
         foreach (ScrollLeft mover in FindObjectsByType<ScrollLeft>())
         {
             if (!mover.CompareTag("FishSnack")) Destroy(mover.gameObject);
@@ -177,9 +169,8 @@ public class BossFight : MonoBehaviour
 
     // ---------- Called by BossDogg ----------
 
-    public void FireBossBullet(Vector3 pos, Vector3 dir)
+    public void FireBossBullet(Vector3 pos, Vector3 dir, float speedMultiplier = 1f, float waveAmp = 0f, float waveFreq = 6f)
     {
-        // Lock bullets to the 2D gameplay Z-plane so they never clip behind the camera or skybox
         float playZ = player != null ? player.transform.position.z : 0f;
         pos.z = playZ;
         dir.z = 0f;
@@ -206,7 +197,29 @@ public class BossFight : MonoBehaviour
 
         BossBullet bullet = b.GetComponent<BossBullet>();
         if (bullet == null) bullet = b.AddComponent<BossBullet>();
-        bullet.velocity = dir * bossBulletSpeed;
+        bullet.velocity = dir * (bossBulletSpeed * speedMultiplier);
+        bullet.waveAmplitude = waveAmp;
+        bullet.waveFrequency = waveFreq;
+    }
+
+    public void OnBossEnraged(Vector3 bossCenter)
+    {
+        SpawnHitEffect(bossCenter);
+        PlaySound(warningSound, 0.75f);
+        if (ScoreKeeper.instance != null)
+            ScoreKeeper.instance.ShowMessage(bossName + " IS ENRAGED!");
+    }
+
+    public void SpawnBonusCargo(Vector3 spawnPos)
+    {
+        if (bonusCargoPrefabs == null || bonusCargoPrefabs.Length == 0) return;
+
+        GameObject prefab = bonusCargoPrefabs[Random.Range(0, bonusCargoPrefabs.Length)];
+        if (prefab == null) return;
+
+        float playZ = player != null ? player.transform.position.z : 0f;
+        spawnPos.z = playZ;
+        Instantiate(prefab, spawnPos, prefab.transform.rotation);
     }
 
     Material BulletMaterial(Renderer r)
@@ -250,11 +263,8 @@ public class BossFight : MonoBehaviour
         if (ScoreKeeper.instance != null) ScoreKeeper.instance.BossDefeated();
     }
 
-    // ---------- Called by PlayerMover ----------
-
     public void ShowHearts(int current, int max)
     {
-        // Play Pilot Cat's hurt sound whenever a heart is lost (while still alive; 0 hearts plays LoseSound)
         if (current < lastHearts && current > 0)
         {
             PlaySound(playerHurtSound, playerHurtVolume);
@@ -269,13 +279,10 @@ public class BossFight : MonoBehaviour
         }
     }
 
-    // ---------- UI ----------
-
     void Update()
     {
         if (!running || uiRoot == null) return;
 
-        // Flashing warning
         if (warningGroup.activeSelf)
         {
             float pulse = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 10f);
@@ -284,7 +291,6 @@ public class BossFight : MonoBehaviour
             warningText.rectTransform.localScale = new Vector3(s, s, 1f);
         }
 
-        // Health bar drains smoothly and flashes white on each hit
         if (barFill != null)
         {
             barShown = Mathf.MoveTowards(barShown, barTarget, Time.deltaTime * 1.5f);
@@ -304,9 +310,8 @@ public class BossFight : MonoBehaviour
 
         uiRoot = NewUI("BossFightUI", canvas.rootCanvas.transform);
         Stretch(uiRoot.GetComponent<RectTransform>());
-        uiRoot.transform.SetAsFirstSibling(); // the end-of-game text still draws on top
+        uiRoot.transform.SetAsFirstSibling();
 
-        // BOSS INCOMING: a dark red band with big flashing text
         warningGroup = NewUI("Warning", uiRoot.transform);
         Stretch(warningGroup.GetComponent<RectTransform>());
         Image band = NewImage("Band", warningGroup.transform, new Color(0.45f, 0f, 0f, 0.55f), null);
@@ -315,7 +320,6 @@ public class BossFight : MonoBehaviour
         Place(warningText.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1600f, 200f));
         warningGroup.SetActive(false);
 
-        // Player hearts: top-left, under the score
         heartSprite = MakeHeartSprite();
         heartsRoot = NewUI("Hearts", uiRoot.transform);
         Place(heartsRoot.GetComponent<RectTransform>(), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(40f, -160f), new Vector2(300f, 70f));
@@ -327,7 +331,6 @@ public class BossFight : MonoBehaviour
         }
         heartsRoot.SetActive(false);
 
-        // Boss health bar with his name: top-right, above where he flies
         bossBarRoot = NewUI("BossBar", uiRoot.transform);
         Place(bossBarRoot.GetComponent<RectTransform>(), new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-40f, -30f), new Vector2(560f, 90f));
 
@@ -348,8 +351,6 @@ public class BossFight : MonoBehaviour
 
         barShown = barTarget = 1f;
     }
-
-    // ---------- Small UI helpers ----------
 
     static GameObject NewUI(string name, Transform parent)
     {
@@ -398,7 +399,6 @@ public class BossFight : MonoBehaviour
         rt.sizeDelta = size;
     }
 
-    // A white heart drawn in code, tinted red or grey by the Image colour
     static Sprite MakeHeartSprite()
     {
         const int s = 64;

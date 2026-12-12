@@ -241,7 +241,7 @@ MonoBehaviour:
   bossFightMaxX: 3
   invulnerable: 0
   startingCatNip: 30
-  startingFish: 0
+  startingFish: 30
 --- !u!82 &13482371
 AudioSource:
   m_ObjectHideFlags: 0
@@ -564,6 +564,9 @@ MonoBehaviour:
   catNipIcon: {fileID: 1818469699477572137, guid: 9b1b16202ac658747ae2582655228eeb, type: 3}
   fishSnackIcon: {fileID: 1836687565157783243, guid: ed7411db54120a64daf440dca63a9357, type: 3}
   uiAudioSource: {fileID: 0}
+  musicAudioSource: {fileID: 0}
+  invulnerableMusicPitch: 1.25
+  musicFadeDuration: 1.5
   selectSound: {fileID: 0}
   activateSound: {fileID: 0}
   lockedSound: {fileID: 0}
@@ -10316,6 +10319,9 @@ MonoBehaviour:
   bossBulletSize: 0.4
   bossBulletColor: {r: 1, g: 0.45, b: 0.1, a: 1}
   bossBulletPrefab: {fileID: 0}
+  bonusCargoPrefabs:
+  - {fileID: 8445056022737733608, guid: ff86d3b9bde242e49818508f02660aaa, type: 3}
+  - {fileID: 8445056022737733608, guid: 1f1ca6ddbfc91294b9a4f5058e9fcd1b, type: 3}
   playerHearts: 3
   hitEffect: {fileID: 4136333051071567694, guid: 7270eabdb9f0e944498af779660eb526, type: 3}
   hitFlashColor: {r: 1, g: 0.35, b: 0.35, a: 1}
