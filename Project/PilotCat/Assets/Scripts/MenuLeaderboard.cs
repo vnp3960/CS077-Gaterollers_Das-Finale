@@ -24,9 +24,17 @@ public class MenuLeaderboard : MonoBehaviour
 
     void Update()
     {
-        // Esc also closes the page
-        if (leaderboardPanel != null && leaderboardPanel.activeSelf && Input.GetKeyDown(KeyCode.Escape))
-            Close();
+        if (leaderboardPanel == null) return;
+
+        if (leaderboardPanel.activeSelf)
+        {
+            if (Input.GetKeyDown(KeyCode.Escape))
+                Close();
+        }
+        else if (Input.GetKeyDown(KeyCode.L))
+        {
+            Open();
+        }
     }
 
     public void Open()

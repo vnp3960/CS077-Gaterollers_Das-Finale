@@ -131,6 +131,12 @@ public class CargoTierMenuController : MonoBehaviour
             inventory.OnItemChanged -= HandleItemChanged;
 
         ApplyGlowState(false, 0f);
+
+        if (isOpen)
+        {
+            isOpen = false;
+            Time.timeScale = 1f;
+        }
     }
 
     private void Update()
@@ -250,6 +256,7 @@ public class CargoTierMenuController : MonoBehaviour
     public void Open()
     {
         isOpen = true;
+        Time.timeScale = 0f;
 
         if (pauseMenuPanel != null && pauseMenuPanel.activeSelf)
         {
@@ -292,6 +299,11 @@ public class CargoTierMenuController : MonoBehaviour
         {
             pauseMenuPanel.SetActive(true);
             reopenedPauseOnClose = false;
+            Time.timeScale = 0f;
+        }
+        else
+        {
+            Time.timeScale = 1f;
         }
 
         if (EventSystem.current != null)
@@ -486,20 +498,8 @@ public class CargoTierMenuController : MonoBehaviour
                 break;
         }
 
-        RefreshRows();
-
-        if (IsOptionUnlocked(index))
-        {
-            SelectIndex(index, playSound: false);
-        }
-        else
-        {
-            int fallback = FindFirstUnlockedIndex();
-            if (fallback >= 0)
-                SelectIndex(fallback, playSound: false);
-            else
-                RefreshFooterAndButton();
-        }
+        // Automatically close the menu and resume flight once an item is activated
+        Close();
     }
 
     private void PlayUiClip(AudioClip clip)
