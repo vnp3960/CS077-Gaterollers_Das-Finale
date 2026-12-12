@@ -176,7 +176,7 @@ public class PlayerMover : MonoBehaviour
         transform.position = pos;
 
         // Spacebar shoots (single or 2-directional when Cat Nip Barrage is active)
-        if (Input.GetKeyDown(KeyCode.Space) && bulletPrefab != null)
+        if (Input.GetKeyDown(KeyCode.Space) && bulletPrefab != null && GunHeat.TryFire())
         {
             FireBullets();
             if (pickupAudio != null && shootSound != null) pickupAudio.PlayOneShot(shootSound, shootVolume);

@@ -96,7 +96,7 @@ public class SettingsMenu : MonoBehaviour
         if (infoText != null)
         {
             infoText.text = "<size=140%><b>SETTINGS</b></size>\n\n"
-                          + "Difficulty: <b>" + DifficultyRules.Label(current) + "</b>\n"
+                          + "Difficulty: <b>" + DifficultyRules.Label(current) + "</b>    Score <b>x" + DifficultyRules.MultiplierNumber(DifficultyRules.ScoreMultiplier(current)) + "</b>\n"
                           + InfoFor(current);
         }
     }

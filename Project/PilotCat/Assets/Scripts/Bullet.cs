@@ -27,7 +27,7 @@ public class Bullet : MonoBehaviour
 
         if (other.CompareTag("Hazard"))
         {
-            ScoreKeeper.kills++;
+            ScoreMultipliers.RegisterKill();
 
             // Play the boom at the camera so it's always full volume
             if (explodeSound != null)

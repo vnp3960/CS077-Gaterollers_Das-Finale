@@ -41,5 +41,22 @@ namespace PilotCat.Core
             int scaled = (int)System.Math.Round(health * (double)multiplier);
             return scaled < 1 ? 1 : scaled;
         }
+
+        // Final score multiplier for each difficulty. Change the numbers here.
+        public static float ScoreMultiplier(Difficulty difficulty)
+        {
+            switch (difficulty)
+            {
+                case Difficulty.Easy: return 1f;
+                case Difficulty.Hard: return 2f;
+                default: return 1.5f;
+            }
+        }
+
+        // "1", "1.5", "2" (always with a dot, whatever the computer's language)
+        public static string MultiplierNumber(float multiplier)
+        {
+            return multiplier.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+        }
     }
 }

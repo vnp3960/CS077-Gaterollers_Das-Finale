@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 956162263602884872}
   - component: {fileID: 2038029752992976885}
   - component: {fileID: 502338330003516778}
+  - component: {fileID: 6501148532062556035}
   m_Layer: 0
   m_Name: Hazard
   m_TagString: Hazard
@@ -127,6 +128,37 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrollLeft
   speed: 8
+--- !u!114 &6501148532062556035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 59143007212044190}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a15400a551766f429e3d16631a9520a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WatchDogWeave
+  startChance: 0.5
+  maxChance: 0.75
+  fullChanceAtCatNip: 50
+  zigzagFromCatNip: 20
+  zigzagShare: 0.4
+  bobSizeMin: 0.8
+  bobSizeMax: 2
+  bobSpeedMin: 0.3
+  bobSpeedMax: 0.6
+  zigzagSizeMin: 1
+  zigzagSizeMax: 2.2
+  zigzagSpeedMin: 0.35
+  zigzagSpeedMax: 0.7
+  minY: -4.5
+  maxY: 4.5
+  maxTilt: 20
+  forceStyle: 0
+  forcedStyle: 2
+  style: 0
 --- !u!1001 &8615622674352219873
 PrefabInstance:
   m_ObjectHideFlags: 0

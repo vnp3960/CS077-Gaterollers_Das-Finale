@@ -3,8 +3,9 @@ using UnityEngine;
 using TMPro;
 using PilotCat.Core;
 
-// Reads the difficulty picked in Settings and tunes the Watch Dogs and the boss fight to match.
-// Put it on any object in MainScene (e.g. ScoreKeeper), then drag in HazardSpawner and BossFight.
+// Reads the difficulty picked in Settings and tunes the Watch Dogs (spawning, speed and weaving)
+// and the boss fight to match. Put it on any object in MainScene (e.g. ScoreKeeper), then drag in
+// HazardSpawner and BossFight. The gun is the same on every difficulty (set it on the plane's Gun Heat).
 // Every number can be changed in the Inspector. 1 = no change, so Normal leaves the game as it is.
 public class DifficultyApplier : MonoBehaviour
 {
@@ -27,6 +28,10 @@ public class DifficultyApplier : MonoBehaviour
         public float bossFireRate = 1f;
         [Tooltip("1.4 = BossDogg dodges 40% more often")]
         public float bossDodging = 1f;
+        [Tooltip("1.25 = 25% more Watch Dogs weave, 0.6 = 40% fewer")]
+        public float weaveChance = 1f;
+        [Tooltip("1.2 = weaving Watch Dogs make 20% bigger waves")]
+        public float weaveSize = 1f;
     }
 
     [Header("What to tune")]
@@ -44,7 +49,9 @@ public class DifficultyApplier : MonoBehaviour
         bossBulletSpeed = 0.8f,
         extraBulletsPerBurst = -1,
         bossFireRate = 0.75f,
-        bossDodging = 0.6f
+        bossDodging = 0.6f,
+        weaveChance = 0.6f,
+        weaveSize = 0.8f
     };
     public Tuning normal = new Tuning();
     public Tuning hard = new Tuning
@@ -56,7 +63,9 @@ public class DifficultyApplier : MonoBehaviour
         bossBulletSpeed = 1.2f,
         extraBulletsPerBurst = 1,
         bossFireRate = 1.3f,
-        bossDodging = 1.4f
+        bossDodging = 1.4f,
+        weaveChance = 1.25f,
+        weaveSize = 1.2f
     };
 
     [Header("Testing (Editor only)")]
@@ -93,6 +102,10 @@ public class DifficultyApplier : MonoBehaviour
             bossFight.burstCooldownMax = DifficultyRules.ScaleInterval(bossFight.burstCooldownMax, t.bossFireRate);
             bossFight.dodgeChance = Mathf.Clamp01(bossFight.dodgeChance * t.bossDodging);
         }
+
+        // Weaving Watch Dogs read these when they spawn
+        WatchDogWeave.difficultyChance = Mathf.Max(0f, t.weaveChance);
+        WatchDogWeave.difficultySize = Mathf.Max(0f, t.weaveSize);
 
         if (difficultyLabel != null) difficultyLabel.text = DifficultyRules.Label(difficulty);
         Debug.Log("Pilot Cat difficulty: " + DifficultyRules.Label(difficulty));

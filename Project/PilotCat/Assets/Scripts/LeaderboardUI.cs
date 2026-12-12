@@ -86,7 +86,7 @@ public class LeaderboardUI : MonoBehaviour
         title = lost ? "SHOT DOWN!" : "MISSION COMPLETE!";
         fish = ScoreKeeper.cargo.Count(ItemType.FishSnack);
         kills = ScoreKeeper.kills;
-        score = MissionMachine.FinalScore(ScoreKeeper.mission.State, ScoreKeeper.catNip, kills);
+        score = ScoreMultipliers.FinalScore();
         board = LeaderboardStore.Load();
 
         // Swap the small ending card for the leaderboard
@@ -145,7 +145,7 @@ public class LeaderboardUI : MonoBehaviour
         var text = new StringBuilder();
 
         text.Append("<color=#").Append(brown).Append("><size=130%><b>").Append(title).Append("</b></size></color>\n");
-        text.Append("Fish ").Append(fish).Append("    Kills ").Append(kills).Append("    Score <b>").Append(score).Append("</b>\n");
+        text.Append("Fish ").Append(fish).Append("    Kills ").Append(kills).Append("    Score <b>").Append(score).Append("</b>  (").Append(ScoreMultipliers.DifficultyText).Append(")\n");
         if (!string.IsNullOrEmpty(message)) text.Append(message).Append("\n");
         text.Append("\n");
 
