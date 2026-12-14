@@ -14,6 +14,13 @@ namespace PilotCat.Core
             return 3;
         }
 
+        // Same, with both zone edges moved left by "shift" units, so the x3 zone is bigger and x1 smaller
+        // (x2 keeps its width). 0 = even thirds; a negative shift moves the edges right.
+        public static int ZoneMultiplier(float x, float minX, float maxX, float shift)
+        {
+            return ZoneMultiplier(x + shift, minX, maxX);
+        }
+
         // A score after the difficulty multiplier, rounded to a whole number.
         // A multiplier of 0 or less would wipe the score, so it's ignored.
         public static int ApplyMultiplier(int score, float multiplier)
