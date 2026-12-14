@@ -23,7 +23,7 @@
 | **Developer** | Roman Calles | Gameplay programming, C# systems implementation, and functional testing. |
 | **Developer** | Luisa Ramirez | Narrative design, character development, game design, and documentation. |
 | **Media & PR** | Kevin F | Visual presentation, promotional graphics, branding assets, and project media. |
-| **Test Development** | Paulina Ramirez | Gameplay test development that collaborates with external play testers to gather feedback, identify issues, and improve overall game quality. | 
+| **Test Developer** | Paulina Ramirez | Gameplay test development that collaborates with external play testers to gather feedback, identify issues, and improve overall game quality. | 
 
 ---
 
