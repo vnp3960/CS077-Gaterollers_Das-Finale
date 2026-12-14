@@ -289,6 +289,7 @@ public class PlayerMover : MonoBehaviour
 | **Luisa Ramirez** | Developer | Original story, character development, game design and narrative lore; project documentation, including the Attention Accord docs |
 | **Kevin F** | Media Director | Visual presentation, promotional materials, graphics and project media |
 | **Pascual Ramirez** | Coordinator | Team communication and task delegation; whiteboard facilitation; Git repo initialization and repository structure; documentation and submission evidence |
+| **Paulina Ramirez** | Test Developer | Gameplay test development that collaborates with external play testers to gather feedback, identify issues, and improve overall game quality. |
 
 > Individual contributions will be updated as team members complete their assigned requirements (see [Section 6](#6-final-requirements--task-assignments)).
 

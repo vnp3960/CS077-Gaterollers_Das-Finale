@@ -72,8 +72,8 @@
 | **R20** | **Front-Facing HTML Product Page** | 75 | `Luisa` | `Completed` |
 | **R24** | **Project T-Shirt Design + Mockup** | 3 | `Kevin` | `Completed` |
 | **R25** | **AI-assisted promotional illustration** | 3 | `Kevin` | `Completed` |
-| **R26** | **Project logo or title treatment** | 3 | `Kevin` | `Pending` |
-| **R27** | **Illustrated Player Quick Start** | 3 | `Kevin` | `Pending` |
+| **R26** | **Project logo or title treatment** | 3 | `Kevin` | `Completed` |
+| **R27** | **Illustrated Player Quick Start** | 3 | `Kevin` | `Completed` |
 
 <details>
 <summary><strong>📂 View Detailed Deliverable Criteria (Click to Expand)</strong></summary>
