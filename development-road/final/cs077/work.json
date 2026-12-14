@@ -423,6 +423,17 @@
           "d3469ae0-9377-4759-a712-0ced42b56741",
           "7b54f06c-4ad8-4ffe-b37d-ec6d312a6d73"
         ]
+      },
+      {
+        "id": "db9bd194-b26e-4d86-9869-3b8942c7c268",
+        "title": "Playtest reports",
+        "owner": "Vinh Khang Nguyen Pham",
+        "due": "",
+        "done": false,
+        "result": "",
+        "description": "",
+        "nodeId": "",
+        "dependsOn": []
       }
     ],
     "dailyNotes": [
