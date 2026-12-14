@@ -289,6 +289,7 @@ public class PlayerMover : MonoBehaviour
 | **Luisa Ramirez** | Developer | Original story, character development, game design and narrative lore; project documentation, including the Attention Accord docs |
 | **Kevin F** | Media Director | Visual presentation, promotional materials, graphics and project media |
 | **Pascual Ramirez** | Coordinator | Team communication and task delegation; whiteboard facilitation; Git repo initialization and repository structure; documentation and submission evidence |
+| **Paulina Ramirez** | Test Developer | Gameplay test development that collaborates with external play testers to gather feedback, identify issues, and improve overall game quality. |
 
 > Individual contributions will be updated as team members complete their assigned requirements (see [Section 6](#6-final-requirements--task-assignments)).
 
@@ -329,21 +330,21 @@ The Gateroller team aims to turn *Pilot Cat* into a complete, playable, document
 ### 6.2 Master Task Assignment Tracker
 | # | Requirement | Points | Task Owner | Status |
 | :---: | :--- | :---: | :--- | :---: |
-| R01 | Working Project Foundation | 150 | Everyone | IN PROGRESS |
-| R02 | Save and Restore Progress | 50 | Roman + Luisa | IN PROGRESS |
-| R03 | Branching Story or Mission State | 75 | Vinh | IN PROGRESS |
-| R04 | Settings That Persist | 50 | Roman + Luisa | IN PROGRESS |
-| R05 | Inventory or Structured Collection | 75 | Roman + Luisa | IN PROGRESS |
-| R09 | Modular Architecture | 75 | Everyone | IN PROGRESS |
-| R10 | Automated Regression Tests | 75 | Roman + Luisa | IN PROGRESS |
-| R13 | External Playtest and Revision | 75 | Everyone | IN PROGRESS |
+| R01 | Working Project Foundation | 150 | Everyone | Completed |
+| R02 | Save and Restore Progress | 50 | Roman + Luisa | Completed |
+| R03 | Branching Story or Mission State | 75 | Vinh | Completed |
+| R04 | Settings That Persist | 50 | Roman + Luisa | Completed |
+| R05 | Inventory or Structured Collection | 75 | Roman + Luisa | Completed |
+| R09 | Modular Architecture | 75 | Everyone | Completed |
+| R10 | Automated Regression Tests | 75 | Roman + Luisa | Completed |
+| R13 | External Playtest and Revision | 75 | Paulina | IN PROGRESS |
 | R19 | Public Release on Approved Platform | 100 | Pascual | IN PROGRESS |
-| R20 | Front-Facing HTML Product Page | 75 | Luisa | IN PROGRESS |
-| R24 | Project T-Shirt Design + Mockup | 3 | Kevin | IN PROGRESS |
-| R25 | AI-assisted promotional illustration | 3 | Kevin | IN PROGRESS |
-| R26 | Project logo or title treatment | 3 | Kevin | IN PROGRESS |
-| R27 | Illustrated Player Quick Start | 3 | Kevin | IN PROGRESS |
-| | **TOTAL** | **731** | | |
+| R20 | Front-Facing HTML Product Page | 75 | Luisa | Completed |
+| R24 | Project T-Shirt Design + Mockup | 3 | Kevin | Completed |
+| R25 | AI-assisted promotional illustration | 3 | Kevin | Completed |
+| R26 | Project logo or title treatment | 3 | Kevin | Completed |
+| R27 | Illustrated Player Quick Start | 3 | Kevin | Completed |
+| | **TOTAL** | **812** | | |
 
 ### 6.3 Required Deliverables
 | # | Requirement | Points | Required Deliverables |
