@@ -240,8 +240,8 @@ MonoBehaviour:
   hitRecoverTime: 1
   bossFightMaxX: 3
   invulnerable: 0
-  startingCatNip: 30
-  startingFish: 30
+  startingCatNip: 0
+  startingFish: 0
 --- !u!82 &13482371
 AudioSource:
   m_ObjectHideFlags: 0
@@ -561,12 +561,12 @@ MonoBehaviour:
   invulnerableGlowColor: {r: 1, g: 0.831, b: 0.231, a: 1}
   glowPulseSpeed: 10
   emissionStrength: 1.4
+  glowFadeDuration: 1.5
   catNipIcon: {fileID: 1818469699477572137, guid: 9b1b16202ac658747ae2582655228eeb, type: 3}
   fishSnackIcon: {fileID: 1836687565157783243, guid: ed7411db54120a64daf440dca63a9357, type: 3}
   uiAudioSource: {fileID: 0}
   musicAudioSource: {fileID: 0}
   invulnerableMusicPitch: 1.25
-  musicFadeDuration: 1.5
   selectSound: {fileID: 0}
   activateSound: {fileID: 0}
   lockedSound: {fileID: 0}
@@ -12743,6 +12743,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScoreMultipliers
   player: {fileID: 13482370}
   multiplierText: {fileID: 1992319417}
+  zoneShift: 1
   x1Color: {r: 1, g: 1, b: 1, a: 1}
   x2Color: {r: 1, g: 0.84, b: 0.29, a: 1}
   x3Color: {r: 1, g: 0.45, b: 0.25, a: 1}
