@@ -69,6 +69,7 @@ public class CargoTierMenuController : MonoBehaviour
     [SerializeField] private float shortShieldDuration = 2f;
     [SerializeField] private int longShieldCost = 6;
     [SerializeField] private float longShieldDuration = 6f;
+    [SerializeField] private float invulnerableSpeedMultiplier = 1.5f;
 
     public event Action<float> OnSpeedMultiplierChanged;
     public event Action<bool> OnDualGunChanged;
@@ -94,6 +95,8 @@ public class CargoTierMenuController : MonoBehaviour
     private bool reopenedPauseOnClose = false;
     private float normalMusicPitch = 1f;
 
+    private float boostSpeedMultiplier = 1f;
+    private float invulnSpeedMultiplier = 1f;
     private float currentSpeedMultiplier = 1f;
     private bool isDualGunActive = false;
     private bool isShieldActive = false;
@@ -137,6 +140,10 @@ public class CargoTierMenuController : MonoBehaviour
     {
         if (inventory != null)
             inventory.OnItemChanged -= HandleItemChanged;
+
+        boostSpeedMultiplier = 1f;
+        invulnSpeedMultiplier = 1f;
+        RecalculateSpeedMultiplier();
 
         ApplyGlowState(false, 0f, 0f);
 
@@ -259,7 +266,7 @@ public class CargoTierMenuController : MonoBehaviour
             itemType = ItemType.FishSnack,
             cost = longShieldCost,
             title = "Fish Invulnerability",
-            effectSummary = $"Invulnerable for {longShieldDuration:0.#}s",
+            effectSummary = $"Invulnerable + Speed x{invulnerableSpeedMultiplier:0.#} for {longShieldDuration:0.#}s",
             icon = fishSnackIcon
         });
     }
@@ -546,13 +553,23 @@ public class CargoTierMenuController : MonoBehaviour
         slot = StartCoroutine(routine);
     }
 
+    private void RecalculateSpeedMultiplier()
+    {
+        float nextMultiplier = Mathf.Max(1f, boostSpeedMultiplier, invulnSpeedMultiplier);
+        if (!Mathf.Approximately(currentSpeedMultiplier, nextMultiplier))
+        {
+            currentSpeedMultiplier = nextMultiplier;
+            OnSpeedMultiplierChanged?.Invoke(currentSpeedMultiplier);
+        }
+    }
+
     private IEnumerator SpeedCoroutine(float mult, float duration)
     {
-        currentSpeedMultiplier = mult;
-        OnSpeedMultiplierChanged?.Invoke(currentSpeedMultiplier);
+        boostSpeedMultiplier = Mathf.Max(1f, mult);
+        RecalculateSpeedMultiplier();
         yield return new WaitForSeconds(duration);
-        currentSpeedMultiplier = 1f;
-        OnSpeedMultiplierChanged?.Invoke(currentSpeedMultiplier);
+        boostSpeedMultiplier = 1f;
+        RecalculateSpeedMultiplier();
         speedRoutine = null;
     }
 
@@ -579,6 +596,8 @@ public class CargoTierMenuController : MonoBehaviour
     private IEnumerator InvulnerabilityCoroutine(float duration)
     {
         isInvulnerable = true;
+        invulnSpeedMultiplier = Mathf.Max(1f, invulnerableSpeedMultiplier);
+        RecalculateSpeedMultiplier();
         OnInvulnerabilityChanged?.Invoke(true);
 
         AudioSource activeMusic = ResolveMusicSource();
@@ -605,6 +624,8 @@ public class CargoTierMenuController : MonoBehaviour
         }
 
         isInvulnerable = false;
+        invulnSpeedMultiplier = 1f;
+        RecalculateSpeedMultiplier();
         ApplyGlowState(false, 0f, 0f);
 
         if (activeMusic != null)

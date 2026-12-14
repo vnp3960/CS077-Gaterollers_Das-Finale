@@ -240,8 +240,8 @@ MonoBehaviour:
   hitRecoverTime: 1
   bossFightMaxX: 3
   invulnerable: 0
-  startingCatNip: 0
-  startingFish: 0
+  startingCatNip: 15
+  startingFish: 15
 --- !u!82 &13482371
 AudioSource:
   m_ObjectHideFlags: 0
@@ -375,6 +375,8 @@ MonoBehaviour:
   barGroup: {fileID: 1511873644}
   fadeSpeed: 6
   flashColor: {r: 1, g: 1, b: 1, a: 0.35}
+  barrageNoHeat: 1
+  cargoMenu: {fileID: 0}
   audioSource: {fileID: 13482371}
   sizzleSound: {fileID: 8300000, guid: 586132ebf947d3947b6dceb56c3d4a18, type: 3}
   sizzleVolume: 0.7
