@@ -1,9 +1,12 @@
+using System.Collections.Generic;
 using System.Text;
+using System.Threading.Tasks;
 using UnityEngine;
 using TMPro;
 using PilotCat.Core;
+using CoreLeaderboardEntry = PilotCat.Core.LeaderboardEntry;
 
-// Leaderboard page on the title screen: shows the saved top 10 without having to play.
+// Leaderboard page on the title screen: shows the cloud top 10 without having to play.
 // Button On Click hookups: LeaderboardButton -> Open, the page's Back button -> Close.
 public class MenuLeaderboard : MonoBehaviour
 {
@@ -17,9 +20,19 @@ public class MenuLeaderboard : MonoBehaviour
     public string subtitle = "Top 10 pilots";
     public string emptyMessage = "No scores yet. Go set the first one!";
 
+    readonly List<CoreLeaderboardEntry> displayedEntries = new List<CoreLeaderboardEntry>();
+    bool isLoading;
+    int refreshToken;
+
     void Start()
     {
         if (leaderboardPanel != null) leaderboardPanel.SetActive(false);
+        _ = WarmUpCloudAsync();
+    }
+
+    async Task WarmUpCloudAsync()
+    {
+        await CloudLeaderboardService.EnsureReadyAsync();
     }
 
     void Update()
@@ -40,36 +53,62 @@ public class MenuLeaderboard : MonoBehaviour
     public void Open()
     {
         if (leaderboardPanel == null) return;
-        Refresh();   // load fresh every time, so new scores always show
         leaderboardPanel.SetActive(true);
         if (menuButtons != null) menuButtons.SetActive(false);
+        _ = RefreshAsync();   // fetch fresh cloud scores every time the page opens
     }
 
     public void Close()
     {
+        refreshToken++; // cancels any in-flight refresh from updating UI after closing
+        isLoading = false;
         if (leaderboardPanel != null) leaderboardPanel.SetActive(false);
         if (menuButtons != null) menuButtons.SetActive(true);
     }
 
-    void Refresh()
+    async Task RefreshAsync()
     {
         if (boardText == null) return;
 
-        Leaderboard board = LeaderboardStore.Load();
+        int currentToken = ++refreshToken;
+        isLoading = true;
+        Redraw("Loading cloud leaderboard...");
+
+        List<CoreLeaderboardEntry> cloudEntries =
+            await CloudLeaderboardService.GetTopEntriesAsync(Leaderboard.MaxEntries);
+
+        if (currentToken != refreshToken || leaderboardPanel == null || !leaderboardPanel.activeSelf)
+            return;
+
+        displayedEntries.Clear();
+        if (cloudEntries != null && cloudEntries.Count > 0)
+        {
+            displayedEntries.AddRange(cloudEntries);
+        }
+
+        isLoading = false;
+        string statusLine = displayedEntries.Count == 0 ? emptyMessage : subtitle;
+        Redraw(statusLine);
+    }
+
+    void Redraw(string statusLine)
+    {
+        if (boardText == null) return;
+
         string gold = ColorUtility.ToHtmlStringRGB(titleColor);
         var text = new StringBuilder();
 
         text.Append("<color=#").Append(gold).Append("><size=130%><b>LEADERBOARD</b></size></color>\n");
-        text.Append(board.Count == 0 ? emptyMessage : subtitle).Append("\n\n");
+        text.Append(statusLine).Append("\n\n");
 
         // Monospace so the columns line up (same layout as the end-of-game leaderboard)
         text.Append("<mspace=0.6em>");
         text.Append("<color=#").Append(gold).Append("><b>").Append(Row("#", "NAME", "FISH", "KILLS", "SCORE")).Append("</b></color>\n");
         for (int i = 0; i < Leaderboard.MaxEntries; i++)
         {
-            if (i < board.Count)
+            if (!isLoading && i < displayedEntries.Count)
             {
-                LeaderboardEntry e = board.entries[i];
+                CoreLeaderboardEntry e = displayedEntries[i];
                 text.Append(Row((i + 1) + ".", e.name, e.fish.ToString(), e.kills.ToString(), e.score.ToString()));
             }
             else

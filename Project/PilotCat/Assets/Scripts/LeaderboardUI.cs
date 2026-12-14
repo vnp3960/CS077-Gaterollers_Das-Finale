@@ -1,15 +1,18 @@
 using System.Collections;
+using System.Collections.Generic;
 using System.Text;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using TMPro;
 using PilotCat.Core;
+using CoreLeaderboardEntry = PilotCat.Core.LeaderboardEntry;
 
 // Top 10 leaderboard that pops up after the game ends.
 // Put this on an object that's always on (e.g. ScoreKeeper). The panel itself is built in the scene,
 // so you can move and restyle everything; this script only fills in the text.
-// Right-click this component > Clear Leaderboard to wipe the saved scores while testing.
+// Right-click this component > Clear Leaderboard to clear local cache while testing.
 public class LeaderboardUI : MonoBehaviour
 {
     public static LeaderboardUI instance;
@@ -36,7 +39,8 @@ public class LeaderboardUI : MonoBehaviour
         && instance.panel.activeInHierarchy && instance.nameInput.isFocused;
 
     Leaderboard board;
-    bool opened, saved;
+    readonly List<CoreLeaderboardEntry> displayedEntries = new List<CoreLeaderboardEntry>();
+    bool opened, saved, submitting;
     float waitTimer = -1f;
     string title;
     int fish, kills, score;
@@ -65,6 +69,14 @@ public class LeaderboardUI : MonoBehaviour
             // Enter saves the name
             nameInput.onSubmit.AddListener(_ => SubmitName());
         }
+
+        // Warm up Unity Services and anonymous sign-in early in the background
+        _ = WarmUpCloudAsync();
+    }
+
+    async Task WarmUpCloudAsync()
+    {
+        await CloudLeaderboardService.EnsureReadyAsync();
     }
 
     void Update()
@@ -77,24 +89,40 @@ public class LeaderboardUI : MonoBehaviour
         // Let the small "Shot Down!" card show for a moment first (the game is frozen, so use real time)
         if (waitTimer < 0f) { waitTimer = delay; SelectionGuard.Hold(delay + 0.75f); }
         waitTimer -= Time.unscaledDeltaTime;
-        if (waitTimer <= 0f) Open(lost);
+        if (waitTimer <= 0f) _ = OpenAsync(lost);
     }
 
-    void Open(bool lost)
+    async Task OpenAsync(bool lost)
     {
         opened = true;
+        saved = false;
+        submitting = false;
+        placed = -1;
+
         title = lost ? "SHOT DOWN!" : "MISSION COMPLETE!";
         fish = ScoreKeeper.cargo.Count(ItemType.FishSnack);
         kills = ScoreKeeper.kills;
         score = ScoreMultipliers.FinalScore();
+
+        // Keep local load as a fallback reference if cloud fetch fails
         board = LeaderboardStore.Load();
 
         // Swap the small ending card for the leaderboard
         if (ScoreKeeper.instance != null && ScoreKeeper.instance.winMessage != null)
             ScoreKeeper.instance.winMessage.SetActive(false);
         if (panel != null) panel.SetActive(true);
+        if (nameEntry != null) nameEntry.SetActive(false);
 
-        bool canEnter = board.Qualifies(score);
+        Redraw("Loading cloud leaderboard...");
+
+        List<CoreLeaderboardEntry> cloudEntries = await CloudLeaderboardService.GetTopEntriesAsync(Leaderboard.MaxEntries);
+        displayedEntries.Clear();
+        if (cloudEntries != null && cloudEntries.Count > 0)
+        {
+            displayedEntries.AddRange(cloudEntries);
+        }
+
+        bool canEnter = CanEnterCloudLeaderboard(score, displayedEntries);
         if (nameEntry != null) nameEntry.SetActive(canEnter);
 
         string message;
@@ -104,6 +132,23 @@ public class LeaderboardUI : MonoBehaviour
         Redraw(message);
 
         if (canEnter && nameInput != null) StartCoroutine(FocusNameBox());
+    }
+
+    static bool CanEnterCloudLeaderboard(int currentScore, List<CoreLeaderboardEntry> entries)
+    {
+        if (currentScore <= 0) return false;
+        if (entries == null || entries.Count < Leaderboard.MaxEntries) return true;
+
+        int lowestScore = int.MaxValue;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            if (entries[i].score < lowestScore)
+            {
+                lowestScore = entries[i].score;
+            }
+        }
+
+        return currentScore >= lowestScore;
     }
 
     IEnumerator FocusNameBox()
@@ -117,15 +162,42 @@ public class LeaderboardUI : MonoBehaviour
     // Hook the Save button's On Click here (Enter in the name box also calls it)
     public void SubmitName()
     {
-        if (saved || board == null || !board.Qualifies(score)) return;
-        saved = true;
+        _ = SubmitNameAsync();
+    }
 
-        string typed = nameInput != null ? nameInput.text : "";
-        placed = board.Add(typed, fish, kills, score);
-        LeaderboardStore.Save(board);
+    async Task SubmitNameAsync()
+    {
+        if (saved || submitting || score <= 0) return;
+        submitting = true;
 
         if (nameEntry != null) nameEntry.SetActive(false);
-        Redraw(placed >= 0 ? "Saved! You're <b>#" + (placed + 1) + "</b>" : "");
+        Redraw("Saving score to cloud...");
+
+        string typed = nameInput != null ? nameInput.text : "";
+        int cloudRank = await CloudLeaderboardService.SubmitScoreAsync(typed, fish, kills, score);
+
+        // Also keep a local copy if you still want offline backup
+        if (board != null)
+        {
+            board.Add(typed, fish, kills, score);
+            LeaderboardStore.Save(board);
+        }
+
+        List<CoreLeaderboardEntry> refreshed = await CloudLeaderboardService.GetTopEntriesAsync(Leaderboard.MaxEntries);
+        displayedEntries.Clear();
+        if (refreshed != null && refreshed.Count > 0)
+        {
+            displayedEntries.AddRange(refreshed);
+        }
+
+        placed = (cloudRank >= 0 && cloudRank < Leaderboard.MaxEntries) ? cloudRank : -1;
+        saved = true;
+        submitting = false;
+
+        string statusText = placed >= 0
+            ? "Saved! You're <b>#" + (placed + 1) + "</b>"
+            : "Saved to cloud leaderboard!";
+        Redraw(statusText);
         StartCoroutine(SelectAfterSaving());
     }
 
@@ -138,7 +210,7 @@ public class LeaderboardUI : MonoBehaviour
 
     void Redraw(string message)
     {
-        if (boardText == null || board == null) return;
+        if (boardText == null) return;
 
         string brown = ColorUtility.ToHtmlStringRGB(titleColor);
         string highlight = ColorUtility.ToHtmlStringRGB(highlightColor);
@@ -155,9 +227,9 @@ public class LeaderboardUI : MonoBehaviour
         for (int i = 0; i < Leaderboard.MaxEntries; i++)
         {
             string line;
-            if (i < board.Count)
+            if (i < displayedEntries.Count)
             {
-                LeaderboardEntry e = board.entries[i];
+                CoreLeaderboardEntry e = displayedEntries[i];
                 line = Row((i + 1) + ".", e.name, e.fish.ToString(), e.kills.ToString(), e.score.ToString());
             }
             else
@@ -182,6 +254,6 @@ public class LeaderboardUI : MonoBehaviour
     void ClearSavedScores()
     {
         LeaderboardStore.Clear();
-        Debug.Log("Leaderboard cleared");
+        Debug.Log("Local leaderboard cache cleared");
     }
 }
