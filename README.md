@@ -80,17 +80,18 @@
 
 <br>
 
-1. **Working Project Foundation (150 pts):** Working source code and build, authored program logic, meaningful tests, run guide, evidence map, and individual explanation.
-2. **Save and Restore Progress (50 pts):** Save meaningful player progress, close and reopen the game, demonstrate restoration, and handle invalid save files.
-3. **Settings That Persist (50 pts):** Create useful settings, validate changes, save settings, and demonstrate restoration after reopening (separate from progress data).
-4. **Branching Story or Mission State (75 pts):** Implement at least two meaningful outcomes, define outcome conditions, and demonstrate state-transition testing.
-5. **Inventory or Structured Collection (75 pts):** Add, remove, and inspect items; test inventory limits and invalid actions.
-6. **Public Release (100 pts):** Publish an accessible working build with versioned release notes and installation/run instructions on an approved platform.
-7. **HTML Product Page (75 pts):** Responsive website with screenshots, accurate features, credits, accessibility info, and a working release/download link.
-8. **Project T-Shirt Design (3 pts):** Original project graphic, editable source or export, readable PNG, shirt mockup, and short explanation.
-9. **Illustrated Player Quick Start (3 pts):** One-page illustrated controls guide (source + export) and documentation of one person trying the instructions.
-10. **External Playtest and Revision (75 pts):** Obtain consent from at least three testers, document feedback, implement improvements, and provide retest evidence.
-11. **Automated Regression Tests (75 pts):** Run normal, boundary, and failure tests; demonstrate a defect detected by the test suite.
+R01. **Working Project Foundation (150 pts):** Working source code and build, authored program logic, meaningful tests, run guide, evidence map, and individual explanation.
+R02. **Save and Restore Progress (50 pts):** Save meaningful player progress, close and reopen the game, demonstrate restoration, and handle invalid save files.
+R03. **Branching Story or Mission State (75 pts):** Implement at least two meaningful outcomes, define outcome conditions, and demonstrate state-transition testing.
+R04. **Settings That Persist (50 pts):** Create useful settings, validate changes, save settings, and demonstrate restoration after reopening (separate from progress data).
+R05. **Inventory or Structured Collection (75 pts):** Add, remove, and inspect items; test inventory limits and invalid actions.
+R10. **Automated Regression Tests (75 pts):** 
+R13. **External Playtest and Revision (75 pts):** Obtain consent from at least three testers, document feedback, implement improvements, and provide retest evidence.
+R19. **Public Release (100 pts):** Publish an accessible working build with versioned release notes and installation/run instructions on an approved platform.
+R20. **HTML Product Page (75 pts):** Responsive website with screenshots, accurate features, credits, accessibility info, and a working release/download link.
+R24. **Project T-Shirt Design (3 pts):** Original project graphic, editable source or export, readable PNG, shirt mockup, and short explanation.
+R26. **Project logo or title treatment (3 pts):** 
+R27. **Illustrated Player Quick Start (3 pts):** One-page illustrated controls guide (source + export) and documentation of one person trying the instructions. 
 
 </details>
 
