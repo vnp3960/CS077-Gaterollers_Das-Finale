@@ -23,6 +23,7 @@
 | **Developer** | Roman Calles | Gameplay programming, C# systems implementation, and functional testing. |
 | **Developer** | Luisa Ramirez | Narrative design, character development, game design, and documentation. |
 | **Media & PR** | Kevin F | Visual presentation, promotional graphics, branding assets, and project media. |
+| **Test Development** | Paulina Ramirez | Gameplay test development that collaborates with external play testers to gather feedback, identify issues, and improve overall game quality. | 
 
 ---
 
@@ -66,11 +67,11 @@
 | **R05** | **Inventory or Structured Collection** | 75 | `Luisa + Roman` | `Completed` |
 | **R09** | **Modular Architecture** | 75 | `Luisa + Roman` | `Completed` |
 | **R10** | **Automated Regression Tests** | 75 | `Luisa + Roman` | `Completed` |
-| **R13** | **External Playtest and Revision** | 75 | `Dweller` | `Pending` |
+| **R13** | **External Playtest and Revision** | 75 | `Paulina` | `Pending` |
 | **R19** | **Public Release on Approved Platform** | 100 | `Kevin + Pascual` | `Pending` |
 | **R20** | **Front-Facing HTML Product Page** | 75 | `Luisa` | `Completed` |
-| **R24** | **Project T-Shirt Design + Mockup** | 3 | `Kevin` | `Pending` |
-| **R25** | **AI-assisted promotional illustration** | 3 | `Kevin` | `Pending` |
+| **R24** | **Project T-Shirt Design + Mockup** | 3 | `Kevin` | `Completed` |
+| **R25** | **AI-assisted promotional illustration** | 3 | `Kevin` | `Completed` |
 | **R26** | **Project logo or title treatment** | 3 | `Kevin` | `Pending` |
 | **R27** | **Illustrated Player Quick Start** | 3 | `Kevin` | `Pending` |
 
