@@ -85,12 +85,12 @@ R02. **Save and Restore Progress (50 pts):** Save meaningful player progress, cl
 R03. **Branching Story or Mission State (75 pts):** Implement at least two meaningful outcomes, define outcome conditions, and demonstrate state-transition testing.
 R04. **Settings That Persist (50 pts):** Create useful settings, validate changes, save settings, and demonstrate restoration after reopening (separate from progress data).
 R05. **Inventory or Structured Collection (75 pts):** Add, remove, and inspect items; test inventory limits and invalid actions.
-R10. **Automated Regression Tests (75 pts):** 
+R10. **Automated Regression Tests (75 pts):** Run meaningful normal, boundary and failure tests. Show a defect the suite detects.
 R13. **External Playtest and Revision (75 pts):** Obtain consent from at least three testers, document feedback, implement improvements, and provide retest evidence.
 R19. **Public Release (100 pts):** Publish an accessible working build with versioned release notes and installation/run instructions on an approved platform.
 R20. **HTML Product Page (75 pts):** Responsive website with screenshots, accurate features, credits, accessibility info, and a working release/download link.
 R24. **Project T-Shirt Design (3 pts):** Original project graphic, editable source or export, readable PNG, shirt mockup, and short explanation.
-R26. **Project logo or title treatment (3 pts):** 
+R26. **Project logo or title treatment (3 pts):** Design a project-specific logo or title mark. Include the editable source, a clean export, one in-context use and a short explanation. Use a separate artifact from the T-shirt graphic.
 R27. **Illustrated Player Quick Start (3 pts):** One-page illustrated controls guide (source + export) and documentation of one person trying the instructions. 
 
 </details>
