@@ -93,8 +93,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 22
-  m_fontSizeBase: 22
+  m_fontSize: 25
+  m_fontSizeBase: 25
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -153,7 +153,7 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: -1
   m_MinHeight: -1
-  m_PreferredWidth: 320
+  m_PreferredWidth: 300
   m_PreferredHeight: -1
   m_FlexibleWidth: 1
   m_FlexibleHeight: -1
@@ -352,8 +352,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 22
-  m_fontSizeBase: 22
+  m_fontSize: 25
+  m_fontSizeBase: 25
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -412,7 +412,7 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: -1
   m_MinHeight: -1
-  m_PreferredWidth: 140
+  m_PreferredWidth: 150
   m_PreferredHeight: -1
   m_FlexibleWidth: 1
   m_FlexibleHeight: -1
@@ -538,8 +538,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 22
-  m_fontSizeBase: 22
+  m_fontSize: 25
+  m_fontSizeBase: 25
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -598,7 +598,7 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: -1
   m_MinHeight: -1
-  m_PreferredWidth: 280
+  m_PreferredWidth: 340
   m_PreferredHeight: -1
   m_FlexibleWidth: 0
   m_FlexibleHeight: -1
@@ -724,7 +724,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 760, y: 74}
+  m_SizeDelta: {x: 900, y: 74}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1448790338057470294
 CanvasRenderer:
@@ -848,10 +848,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CargoActionRowUI
   rowButton: {fileID: 1933350790930686960}
   selectedHighlight: {fileID: 7224185156603803725}
+  highlightImage: {fileID: 0}
+  selectionAccentBar: {fileID: 0}
   iconImage: {fileID: 872596000882066420}
   titleText: {fileID: 4424628503485790579}
   detailText: {fileID: 3229553979163286419}
   stockText: {fileID: 4984479655075142923}
+  selectedFillColor: {r: 1, g: 0.831, b: 0.231, a: 0.32}
+  selectedTitleColor: {r: 1, g: 0.88, b: 0.42, a: 1}
+  selectedDetailColor: {r: 1, g: 1, b: 1, a: 1}
+  selectedStockColor: {r: 1, g: 0.94, b: 0.72, a: 1}
 --- !u!114 &9114893262692365362
 MonoBehaviour:
   m_ObjectHideFlags: 0
