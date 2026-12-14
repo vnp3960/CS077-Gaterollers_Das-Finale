@@ -338,7 +338,8 @@
         "nodeId": "",
         "dependsOn": [
           "69fdeda5-6042-4a32-aa2a-ecdcedc94776",
-          "4f5c39e3-3bce-4e9a-8204-84ed8450b9b5"
+          "4f5c39e3-3bce-4e9a-8204-84ed8450b9b5",
+          "db9bd194-b26e-4d86-9869-3b8942c7c268"
         ]
       },
       {
@@ -427,13 +428,20 @@
       {
         "id": "db9bd194-b26e-4d86-9869-3b8942c7c268",
         "title": "Playtest reports",
-        "owner": "Vinh Khang Nguyen Pham",
-        "due": "",
+        "owner": "Paulina Ramirez",
+        "due": "2026-12-17T20:00",
         "done": false,
         "result": "",
-        "description": "",
+        "description": "get at least 3 playtest reports",
         "nodeId": "",
-        "dependsOn": []
+        "dependsOn": [
+          "aba50f89-f5a2-4f78-81a7-ae488d6c77bb",
+          "609b996b-d62c-47bd-8a88-a56e209e4b85",
+          "754c8ed2-a0b2-47c6-9eb6-abcc0448e707",
+          "a99a6e50-742e-4b02-8737-c295d1377d27",
+          "69fdeda5-6042-4a32-aa2a-ecdcedc94776",
+          "4f5c39e3-3bce-4e9a-8204-84ed8450b9b5"
+        ]
       }
     ],
     "dailyNotes": [
