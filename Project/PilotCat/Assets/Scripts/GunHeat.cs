@@ -6,17 +6,17 @@ using PilotCat.Core;
 // Every shot adds heat; about 12 shots in a row fill the bar and lock the gun for a moment
 // (the bar flashes, a sizzle plays, and an optional steam puff pops off the plane).
 // The bar is a small world-space canvas that follows the plane and stays level when it tilts.
+// While Luisa's Cat Nip Barrage is running, shots add no heat (and work even if the gun was overheated).
 // Put this on the plane (PilotCat_Aircraft). PlayerMover asks GunHeat.TryFire() before each shot.
-// Difficulty Applier sets the cooling speed and lock time for Easy / Normal / Hard.
 public class GunHeat : MonoBehaviour
 {
     [Header("Heat")]
     public int shotsToOverheat = 12;
     public float coolDelay = 0.25f;        // seconds after the last shot before cooling starts
     public float coolPerSecond = 0.9f;     // how much of the bar cools per second (1 = a full bar in 1 s)
-    public float overheatLockTime = 1.5f;  // seconds the gun is locked (Difficulty Applier sets this)
+    public float overheatLockTime = 1.5f;  // seconds the gun is locked after overheating
     [Range(0f, 1f)] public float unlockBelow = 0.4f;   // the bar level the gun unlocks at
-    [HideInInspector] public float coolingMultiplier = 1f;   // set by Difficulty Applier
+    [HideInInspector] public float coolingMultiplier = 1f;   // 1 = normal cooling
 
     [Header("Bar (HeatBarCanvas, follows the plane)")]
     public Transform bar;                  // the world-space canvas
@@ -25,6 +25,10 @@ public class GunHeat : MonoBehaviour
     public CanvasGroup barGroup;           // fades the bar out when the gun is cool
     public float fadeSpeed = 6f;
     public Color flashColor = new Color(1f, 1f, 1f, 0.35f);   // the fill flashes to this while overheated
+
+    [Header("Cat Nip Barrage")]
+    public bool barrageNoHeat = true;      // untick to make the barrage heat the gun like normal shots
+    public CargoTierMenuController cargoMenu;   // leave empty: uses the one linked on the plane's Player Mover
 
     [Header("Overheat effects")]
     public AudioSource audioSource;        // any AudioSource on the plane (e.g. the pickup one)
@@ -40,6 +44,9 @@ public class GunHeat : MonoBehaviour
 
     public float Heat => gun.Heat;
     public bool IsOverheated => gun.Locked;
+
+    // True while the Cat Nip Barrage is keeping the gun cool
+    public bool BarrageActive => barrageNoHeat && cargoMenu != null && cargoMenu.IsDualGunActive;
 
     // PlayerMover calls this when Space is pressed. True = shoot, false = the gun is overheated.
     // With no GunHeat in the scene, the gun always fires.
@@ -60,6 +67,13 @@ public class GunHeat : MonoBehaviour
 
     void Start()
     {
+        // Find the cargo menu through the plane's Player Mover (read only; nothing in it is changed)
+        if (cargoMenu == null)
+        {
+            PlayerMover mover = GetComponent<PlayerMover>();
+            if (mover != null) cargoMenu = mover.cargoTierMenu;
+        }
+
         if (barGroup != null) barGroup.alpha = 0f;
         if (fill != null) fill.fillAmount = 0f;
     }
@@ -67,6 +81,9 @@ public class GunHeat : MonoBehaviour
     bool Fire()
     {
         SyncSettings();
+
+        // Cat Nip Barrage: free shots, no heat
+        if (BarrageActive) return true;
 
         bool overheatedNow;
         if (!gun.TryFire(out overheatedNow))
