@@ -240,8 +240,8 @@ MonoBehaviour:
   hitRecoverTime: 1
   bossFightMaxX: 3
   invulnerable: 0
-  startingCatNip: 30
-  startingFish: 30
+  startingCatNip: 0
+  startingFish: 0
 --- !u!82 &13482371
 AudioSource:
   m_ObjectHideFlags: 0
