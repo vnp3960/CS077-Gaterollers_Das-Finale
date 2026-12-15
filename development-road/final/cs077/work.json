@@ -150,8 +150,8 @@
     },
     "dailyDraft": {
       "meeting": "CS077-2026-12-09",
-      "worked": "",
-      "next": "Continue to monitor team and get game play test",
+      "worked": "Admit Paulina into team\nUpdated requirements status on GDD and Readme on github with Pascual",
+      "next": "Continue to oversee the team until the end",
       "blocker": "",
       "evidence": ""
     },
@@ -338,8 +338,7 @@
         "nodeId": "",
         "dependsOn": [
           "69fdeda5-6042-4a32-aa2a-ecdcedc94776",
-          "4f5c39e3-3bce-4e9a-8204-84ed8450b9b5",
-          "db9bd194-b26e-4d86-9869-3b8942c7c268"
+          "4f5c39e3-3bce-4e9a-8204-84ed8450b9b5"
         ]
       },
       {
@@ -423,24 +422,6 @@
           "5d1f7cae-8950-4f36-a7e2-401d6854d248",
           "d3469ae0-9377-4759-a712-0ced42b56741",
           "7b54f06c-4ad8-4ffe-b37d-ec6d312a6d73"
-        ]
-      },
-      {
-        "id": "db9bd194-b26e-4d86-9869-3b8942c7c268",
-        "title": "Playtest reports",
-        "owner": "Paulina Ramirez",
-        "due": "2026-12-17T20:00",
-        "done": false,
-        "result": "",
-        "description": "get at least 3 playtest reports",
-        "nodeId": "",
-        "dependsOn": [
-          "aba50f89-f5a2-4f78-81a7-ae488d6c77bb",
-          "609b996b-d62c-47bd-8a88-a56e209e4b85",
-          "754c8ed2-a0b2-47c6-9eb6-abcc0448e707",
-          "a99a6e50-742e-4b02-8737-c295d1377d27",
-          "69fdeda5-6042-4a32-aa2a-ecdcedc94776",
-          "4f5c39e3-3bce-4e9a-8204-84ed8450b9b5"
         ]
       }
     ],
@@ -547,6 +528,34 @@
         "revision": 1,
         "worked": "Double tap on team requirements & tasks\nCompleted character dialogues script",
         "next": "Continue to monitor team and get game play test",
+        "blocker": "",
+        "evidence": "",
+        "tasks": [
+          {
+            "title": "World Story",
+            "due": "2026-11-18T23:59",
+            "done": false,
+            "result": "Character Dialogs"
+          },
+          {
+            "title": "External Playtest Coordination",
+            "due": "2026-12-11T23:59",
+            "done": false,
+            "result": ""
+          },
+          {
+            "title": "Release",
+            "due": "2026-12-18T23:59",
+            "done": false,
+            "result": ""
+          }
+        ]
+      },
+      {
+        "date": "2026-12-09",
+        "revision": 2,
+        "worked": "Admit Paulina into team\nUpdated requirements status on GDD and Readme on github with Pascual",
+        "next": "Continue to oversee the team until the end",
         "blocker": "",
         "evidence": "",
         "tasks": [
