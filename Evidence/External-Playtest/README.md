@@ -25,8 +25,7 @@
     - Improve difficulty
 
 ### Developer Notes
-
-**Feedback received:** 
+**Issues:** Lag.
 
 **Changes made:** 
 
@@ -51,9 +50,9 @@
     - Would add different difficulty levels
     
 ### Developer Notes
-**Feedback received:** 
+**Issues:**  None
 
-**Changes made:** 
+**Changes made:** None, everything worked well.
 
 **Retest results:**
 
@@ -86,7 +85,7 @@
     
 ### Developer Notes
 
-**Feedback received:** 
+**Issues:** 
 
 **Changes made:** 
 
