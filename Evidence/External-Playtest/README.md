@@ -21,7 +21,7 @@
 9. Did you experience any bugs or glitches?
    - It felt unoptimized like laggy
      
-10. What is one thing you would improve or change?
+10. What is one thing you would suggest to improve or change?
     - Improve difficulty
 
 ### Developer Notes
@@ -56,7 +56,7 @@
     - No
   
 
-11. What is one thing you would improve or change?
+11. What is one thing you would suggest to improve or change?
     - Would add different difficulty levels
     
 ### Developer Notes
