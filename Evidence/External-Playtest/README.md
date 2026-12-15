@@ -59,4 +59,10 @@
 11. What is one thing you would improve or change?
     - Would add different difficulty levels
     
+### Developer Notes
 
+**Feedback received:** 
+
+**Changes made:** 
+
+**Retest results:**
