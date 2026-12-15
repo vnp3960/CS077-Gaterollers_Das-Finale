@@ -13,13 +13,13 @@
    - Yes
 
 5. Were the controls easy to use?
-  -  Yes
+  - Yes
 
 7. Did anything confuse you or make the game difficult?
   - No
 
 9. Did you experience any bugs or glitches?
-   - It felt unoptimized
+  - It felt unoptimized
      
 10. What is one thing you would improve or change?
    - Improve difficulty
@@ -57,6 +57,6 @@
   
 
 11. What is one thing you would improve or change?
-    Would add easy medium and hard levels
+    - Would add different difficulty levels
     
 
