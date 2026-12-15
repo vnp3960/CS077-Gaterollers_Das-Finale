@@ -9,24 +9,23 @@
 1. What did you think of the game overall?
    - It was good.
 
-3. Was the game easy to understand and play?
+2. Was the game easy to understand and play?
    - Yes
 
-5. Were the controls easy to use?
+3. Were the controls easy to use?
    - Yes
 
-7. Did anything confuse you or make the game difficult?
+4. Did anything confuse you or make the game difficult?
    - No
 
-9. Did you experience any bugs or glitches?
-   - It felt unoptimized like laggy
+5. Did you experience any bugs or glitches?
+   - It felt unoptimized like a bit laggy
      
-10. What is one thing you would suggest to improve or change?
+6. What is one thing you would suggest to improve or change?
     - Improve difficulty
 
 ### Developer Notes
-
-**Feedback received:** 
+**Issues:** Lag.
 
 **Changes made:** 
 
@@ -39,30 +38,57 @@
 
 1. What did you think of the game overall?
    - Pretty fun
-   
-
-3. Was the game easy to understand and play?
+2. Was the game easy to understand and play?
     - Yes   
-
-5. Were the controls easy to use?
+3. Were the controls easy to use?
    - Yes
-   
-
-7. Did anything confuse you or make the game difficult?
+4. Did anything confuse you or make the game difficult?
    - No
-   
-
-9. Did you experience any bugs or glitches?
+5. Did you experience any bugs or glitches?
     - No
-  
-
-11. What is one thing you would suggest to improve or change?
+6. What is one thing you would suggest to improve or change?
     - Would add different difficulty levels
     
 ### Developer Notes
+**Issues:**  None
 
-**Feedback received:** 
+**Changes made:** None, everything worked well.
+
+**Retest results:**
+
+**Tester:**  David
+**Date:**  12/15/2026
+**Consent to participate:** Yes
+### Questions
+
+1. What did you think of the game overall?
+   - a
+   
+
+2. Was the game easy to understand and play?
+    - a   
+
+3. Were the controls easy to use?
+   - a
+   
+
+4. Did anything confuse you or make the game difficult?
+   - a
+   
+
+5. Did you experience any bugs or glitches?
+    - a
+  
+
+6. What is one thing you would suggest to improve or change?
+    - a
+    
+### Developer Notes
+
+**Issues:** 
 
 **Changes made:** 
 
 **Retest results:**
+
+
