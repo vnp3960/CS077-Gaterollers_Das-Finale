@@ -63,26 +63,26 @@
 ### Questions
 
 1. What did you think of the game overall?
-   - fgngv
+   - a
    
 
 2. Was the game easy to understand and play?
-    - ejfngv   
+    - a   
 
 3. Were the controls easy to use?
-   - rggwg
+   - a
    
 
 4. Did anything confuse you or make the game difficult?
-   - gwgr
+   - a
    
 
 5. Did you experience any bugs or glitches?
-    - wgftt
+    - a
   
 
 6. What is one thing you would suggest to improve or change?
-    - origlgri
+    - a
     
 ### Developer Notes
 
