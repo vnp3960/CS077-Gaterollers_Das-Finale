@@ -13,7 +13,7 @@
    - Yes
 
 5. Were the controls easy to use?
-  - Yes
+   - Yes
 
 7. Did anything confuse you or make the game difficult?
    - No
