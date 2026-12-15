@@ -32,26 +32,31 @@
 
 **Retest results:**
 
-**Tester:**  
+**Tester:**  Leah
 **Date:**  12/15/2026
 **Consent to participate:** Yes
 ### Questions
 
 1. What did you think of the game overall?
+   Pretty fun
    
 
 3. Was the game easy to understand and play?
-   
+ Yes   
 
 5. Were the controls easy to use?
+   Yes
    
 
 7. Did anything confuse you or make the game difficult?
+   No
    
 
 9. Did you experience any bugs or glitches?
+    No
   
 
-10. What is one thing you would improve or change?
+11. What is one thing you would improve or change?
+    Would add easy medium and hard levels
     
 
