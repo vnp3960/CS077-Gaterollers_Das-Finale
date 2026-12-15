@@ -1,32 +1,57 @@
 # Use consented feedback from at least three testers; document problems, fixes and retest evidence.
 # Game Playtest Feedback
 
-**Tester:** 
-**Date:** 
-**Consent to participate:** Yes / No
-
+**Tester:**  Lexxie
+**Date:**  12/15/2026
+**Consent to participate:** Yes
 ### Questions
 
 1. What did you think of the game overall?
+   It was good.
 
-2. Was the game easy to understand and play?
+3. Was the game easy to understand and play?
+   Yeah
 
-3. Were the controls easy to use?
+5. Were the controls easy to use?
+   Yes
 
-5. Did anything confuse you or make the game difficult?
+7. Did anything confuse you or make the game difficult?
+   No
 
-6. Did you experience any bugs or glitches?
+9. Did you experience any bugs or glitches?
+    It felt unoptimized like machine coded
 
-7. What did you like most about the game?
-
-8. What did you like least about the game?
-
-9. What is one thing you would improve or change?
+10. What is one thing you would improve or change?
+    Improve difficulty
 
 ### Developer Notes
 
 **Feedback received:**
 
-**Changes made:**
+**Changes made:** 
 
 **Retest results:**
+
+**Tester:**  
+**Date:**  12/15/2026
+**Consent to participate:** Yes
+### Questions
+
+1. What did you think of the game overall?
+   
+
+3. Was the game easy to understand and play?
+   
+
+5. Were the controls easy to use?
+   
+
+7. Did anything confuse you or make the game difficult?
+   
+
+9. Did you experience any bugs or glitches?
+  
+
+10. What is one thing you would improve or change?
+    
+
