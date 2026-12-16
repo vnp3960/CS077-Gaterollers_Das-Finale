@@ -4,7 +4,7 @@
 | :--- | :--- | :---: | :--- | :---: | :---: | :---: | :--- | :--- |
 | Lexxie | 12/15/2026 | Yes | It was good. | Yes | Yes | No | Felt unoptimized; a bit laggy. | Improve difficulty. |
 | Leah | 12/15/2026 | Yes | Pretty fun. | Yes | Yes | No | No | Add different difficulty levels. |
-| David | 12/15/2026 | Yes | Fun and dynamic | Yes | Yes | Nothing was confusing | Issue with the main menu | Adding a progress bar so user knows how far they are into the game |
+| David | 12/15/2026 | Yes | Fun and dynamic | Yes | Yes | No | Issue with the main menu | Adding a progress bar so user knows how far they are into the game |
 
 ## Developer Notes
 
