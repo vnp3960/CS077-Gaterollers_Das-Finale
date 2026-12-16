@@ -6,31 +6,28 @@ using TMPro;
 using UnityEngine.InputSystem;
 #endif
 
-// Decides when a button is allowed to stay highlighted (selected), so Space/Enter only press
-// a button you meant to pick:
-//  - Menus open with nothing highlighted. Arrow keys / WASD highlight a button, the mouse hovers one.
-//  - Moving the mouse off a button un-highlights it.
-//  - Right after the game freezes (you die, or pause) nothing can be highlighted for a moment,
-//    so mashing Space or WASD from flying can't press Play Again by accident.
-// Text boxes (the leaderboard name) are always left alone.
-// Put one on the EventSystem in each scene.
-[DefaultExecutionOrder(1000)]   // runs after the other UI scripts each frame
+// Keeps arrow-key / WASD navigation flowing smoothly between buttons while still
+// protecting against accidental presses right after a pause/death freeze and leaving
+// TMP_InputField boxes alone.
+[DefaultExecutionOrder(1000)]
 public class SelectionGuard : MonoBehaviour
 {
     [Tooltip("Seconds after the game freezes (death, pause) before keys can highlight a button")]
     public float graceTime = 0.75f;
 
+    [Tooltip("Mouse movement distance in pixels before switching out of keyboard navigation mode")]
+    public float mouseMoveThresholdPixels = 6f;
+
     static float graceUntil;
 
-    bool keyboardMode;            // true = player is using keys, false = using the mouse
+    bool keyboardMode;
     bool inGameScene;
     float lastTimeScale;
     Vector2 lastMouse;
     GameObject lastSelected;
-    GameObject keyboardPicked;    // the button the keys chose
-    GameObject waiting;           // a button a menu tried to highlight by itself; the next arrow key picks it
+    GameObject keyboardPicked;
+    GameObject waiting;
 
-    // Other scripts call this to block key highlighting for a while (e.g. while the leaderboard appears)
     public static void Hold(float seconds)
     {
         graceUntil = Mathf.Max(graceUntil, Time.unscaledTime + seconds);
@@ -51,22 +48,37 @@ public class SelectionGuard : MonoBehaviour
         EventSystem es = EventSystem.current;
         if (es == null) return;
 
-        // The game just froze (you died or paused): start the grace period
-        if (inGameScene && lastTimeScale > 0f && Time.timeScale == 0f) Hold(graceTime);
+        // Start grace period when the game freezes (pause or end-of-run freeze)
+        if (inGameScene && lastTimeScale > 0f && Time.timeScale == 0f)
+        {
+            Hold(graceTime);
+        }
         lastTimeScale = Time.timeScale;
 
-        // Which did the player touch last, the keys or the mouse?
+        bool navPressed = NavKeyPressed();
+        bool navHeld = NavKeyHeld();
+
+        // Switch to mouse mode only on meaningful mouse movement while not using nav keys
         Vector2 mouse = MousePosition();
-        if ((mouse - lastMouse).sqrMagnitude > 1f) keyboardMode = false;
+        float thresholdSq = mouseMoveThresholdPixels * mouseMoveThresholdPixels;
+        if (!navPressed && !navHeld && (mouse - lastMouse).sqrMagnitude > thresholdSq)
+        {
+            if (ButtonHoverScale.CurrentHovered != null || lastSelected == null)
+            {
+                keyboardMode = false;
+            }
+        }
         lastMouse = mouse;
 
-        bool navHeld = NavKeyHeld();
-        if (navHeld) keyboardMode = true;
+        if (navPressed || navHeld)
+        {
+            keyboardMode = true;
+        }
 
         GameObject selected = es.currentSelectedGameObject;
 
-        // Nothing highlighted and an arrow key was pressed: highlight the button the menu wanted
-        if (selected == null && !Holding && NavKeyPressed() && IsUsable(waiting))
+        // If nothing is selected and a nav key is pressed, restore the queued/first button
+        if ((selected == null || !IsUsable(selected)) && !Holding && navPressed && IsUsable(waiting))
         {
             es.SetSelectedGameObject(waiting);
             selected = waiting;
@@ -76,15 +88,23 @@ public class SelectionGuard : MonoBehaviour
 
         if (selected != null && !IsTextBox(selected))
         {
-            // Picked with the keys this frame (arrow keys moving between buttons count too)
-            if (selected != lastSelected && navHeld && !Holding) keyboardPicked = selected;
+            // Approve movement to a newly selected button when using arrow keys / WASD
+            if (selected != lastSelected && (navPressed || navHeld) && !Holding && IsUsable(selected))
+            {
+                keyboardPicked = selected;
+                keyboardMode = true;
+            }
 
-            bool hovered = selected == ButtonHoverScale.CurrentHovered;
-            bool allowed = !Holding && (keyboardMode ? selected == keyboardPicked : hovered);
+            bool hovered = ButtonHoverScale.CurrentHovered != null && selected == ButtonHoverScale.CurrentHovered;
+            bool validKeyPick = keyboardMode && selected == keyboardPicked && IsUsable(selected);
+            bool allowed = !Holding && (validKeyPick || hovered);
 
             if (!allowed)
             {
-                waiting = selected;
+                if (IsUsable(selected))
+                {
+                    waiting = selected;
+                }
                 es.SetSelectedGameObject(null);
                 selected = null;
             }
@@ -117,7 +137,6 @@ public class SelectionGuard : MonoBehaviour
 #endif
     }
 
-    // Arrow keys or WASD held down
     static bool NavKeyHeld()
     {
 #if ENABLE_INPUT_SYSTEM
@@ -134,7 +153,6 @@ public class SelectionGuard : MonoBehaviour
 #endif
     }
 
-    // Arrow keys or WASD pressed this frame
     static bool NavKeyPressed()
     {
 #if ENABLE_INPUT_SYSTEM

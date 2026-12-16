@@ -8,6 +8,8 @@ using UnityEngine.InputSystem;
 public class ArrowKeySelect : MonoBehaviour
 {
     [SerializeField] private Selectable firstButton;
+    [Tooltip("Optional parent container for this menu's buttons. Leave empty if placed on EventSystem.")]
+    [SerializeField] private Transform menuScope;
 
     private void OnEnable()
     {
@@ -19,20 +21,32 @@ public class ArrowKeySelect : MonoBehaviour
         if (EventSystem.current == null || firstButton == null || !firstButton.isActiveAndEnabled || !firstButton.interactable)
             return;
 
-        GameObject current = EventSystem.current.currentSelectedGameObject;
-        bool hasValidChildSelected = current != null
-            && current.activeInHierarchy
-            && current.transform.IsChildOf(transform);
+        if (SelectionGuard.Holding)
+            return;
 
-        if (!hasValidChildSelected && WasArrowPressed())
+        GameObject current = EventSystem.current.currentSelectedGameObject;
+        bool hasValidSelection = current != null
+            && current.activeInHierarchy
+            && IsSelectableAndInteractable(current)
+            && (menuScope == null || current.transform.IsChildOf(menuScope));
+
+        if (!hasValidSelection && WasArrowPressed())
         {
             GameObject target = ButtonHoverScale.CurrentHovered != null
-                && ButtonHoverScale.CurrentHovered.transform.IsChildOf(transform)
-                ? ButtonHoverScale.CurrentHovered
-                : firstButton.gameObject;
+                && ButtonHoverScale.CurrentHovered.activeInHierarchy
+                && IsSelectableAndInteractable(ButtonHoverScale.CurrentHovered)
+                && (menuScope == null || ButtonHoverScale.CurrentHovered.transform.IsChildOf(menuScope))
+                    ? ButtonHoverScale.CurrentHovered
+                    : firstButton.gameObject;
 
             EventSystem.current.SetSelectedGameObject(target);
         }
+    }
+
+    private static bool IsSelectableAndInteractable(GameObject go)
+    {
+        Selectable s = go.GetComponent<Selectable>();
+        return s != null && s.isActiveAndEnabled && s.interactable;
     }
 
     private void SelectFirstButton()
