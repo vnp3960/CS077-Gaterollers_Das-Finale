@@ -1,0 +1,3 @@
+| # | Requirement | Points | Required Deliverables / Evidence Directory |
+| :---: | :--- | :---: | :--- |
+| R09 | **Modular Architecture** | 75 | Document Pilot Cat's modular software architecture using a module/class diagram that illustrates the game's systems, classes, relationships, and responsibilities. Explain the purpose of each major module and how the systems interact. Provide source code examples demonstrating separation of responsibilities and evidence of at least one feature, modification, or improvement implemented within a specific module without requiring unrelated systems to be rewritten. |
