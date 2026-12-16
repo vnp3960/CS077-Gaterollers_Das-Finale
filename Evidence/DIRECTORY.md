@@ -15,7 +15,7 @@
 | R24 | Project T-Shirt Design | 3 | Create an original project graphic, provide editable source or export, readable PNG, shirt mockup, and short explanation. [Evidence/T-Shirt-Design](https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/tree/main/Evidence/T-Shirt-Design) |
 | R25 | AI-Assisted Promotional Illustration | 3 | Create a project-specific concept or promotional render. Save the tool name, prompt, selected output, revisions, and credits. Label concept artwork clearly; it is not evidence of working gameplay. [Evidence/AI-Promo](https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/tree/main/Evidence/AI-Promo) |
 | R26 | Project Logo or Title Treatment | 3 | Design a project-specific logo or title mark. Include editable source, clean export, one in-context use, and short explanation. [Evidence/Logo](https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/tree/main/Evidence/Logo) |
-| R27 | Illustrated Player Quick Start | 3 | Create a one-page illustrated controls guide for your actual project. Include source and export, and document one person trying the instructions. [Evidence/Quick-Start](https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/tree/main/Evidence/Quick-Start) |
+| R27 | Illustrated Player Quick Start | 3 | Create a one-page illustrated controls guide for your actual project. Include source and export, and document one person trying the instructions. [Evidence/Quick-Start](https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/tree/main/Evidence/Quick-Start](https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/tree/main/Evidence/R27_Illustrated_Player_Quick_Start) |
 
 ---
 
