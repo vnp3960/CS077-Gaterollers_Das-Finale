@@ -1,6 +1,6 @@
 ### Required Deliverables Directory
 | # | Requirement | Points | Required Deliverables | 
-| :---: | :--- | :---: | :--- | :--- |
+| :---: | :--- | :---: | :--- | :---|
 | R01 | Working Project Foundation | 150 | Working source code and build, authored program logic, meaningful tests, run guide, evidence map, and individual explanation | https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/tree/main/Evidence/Core |
 | R02 | Save and Restore Progress | 50 | Save meaningful player progress, close and reopen the game, demonstrate restoration, and handle invalid save files |
 | R03 | Branching Story or Mission State | 75 | Implement at least two meaningful outcomes, define outcome conditions, and demonstrate state-transition testing |
