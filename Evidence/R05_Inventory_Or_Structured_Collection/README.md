@@ -1,3 +1,3 @@
 | # | Requirement | Points | Required Deliverables / Evidence Directory |
 | :---: | :--- | :---: | :--- |
-| R05 | **Inventory or Structured Collection** | 75 | Implement a functional inventory or structured item collection system for Pilot Cat. Demonstrate the ability to add, remove, view, and inspect collected items. Include evidence of item management, inventory capacity limits, and handling of invalid actions such as attempting to collect duplicate items, remove nonexistent items, or exceed inventory capacity. Provide screenshots, source code, and test results demonstrating that the system works correctly. |
+| R05 | **Inventory or Structured Collection** | 75 | Add, remove, and inspect items; test inventory limits and invalid actions. |
