@@ -136,10 +136,10 @@
         "done": true
       },
       "release": {
-        "result": "itch.io game page with downloadable",
+        "result": "itch.io game page with downloadable installer and built game zipped folder",
         "test": "",
         "link": "",
-        "done": false
+        "done": true
       },
       "tests": {
         "result": "",
