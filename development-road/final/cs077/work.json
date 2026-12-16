@@ -155,9 +155,9 @@
       }
     },
     "dailyDraft": {
-      "meeting": "CS077-2026-12-09",
-      "worked": "Admit Paulina into team\nUpdated requirements status on GDD and Readme on github with Pascual",
-      "next": "Continue to oversee the team until the end",
+      "meeting": "CS077-2026-12-16",
+      "worked": "Team check in and preparation for final submission",
+      "next": "submit",
       "blocker": "",
       "evidence": ""
     },
@@ -581,6 +581,50 @@
             "title": "Release",
             "due": "2026-12-18T23:59",
             "done": false,
+            "result": ""
+          }
+        ]
+      },
+      {
+        "date": "2026-12-14",
+        "revision": 1,
+        "worked": "Admit Paulina into team\nUpdated requirements status on GDD and Readme on github with Pascual",
+        "next": "Today's daily report 16DEC2026",
+        "blocker": "",
+        "evidence": "",
+        "tasks": [
+          {
+            "title": "World Story",
+            "due": "2026-11-18T23:59",
+            "done": true,
+            "result": "Character Dialogs"
+          },
+          {
+            "title": "Release",
+            "due": "2026-12-18T23:59",
+            "done": true,
+            "result": ""
+          }
+        ]
+      },
+      {
+        "date": "2026-12-16",
+        "revision": 1,
+        "worked": "Team check in and preparation for final submission",
+        "next": "submit",
+        "blocker": "",
+        "evidence": "",
+        "tasks": [
+          {
+            "title": "World Story",
+            "due": "2026-11-18T23:59",
+            "done": true,
+            "result": "Character Dialogs"
+          },
+          {
+            "title": "Release",
+            "due": "2026-12-18T23:59",
+            "done": true,
             "result": ""
           }
         ]
