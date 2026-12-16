@@ -58,8 +58,11 @@ public class CargoTierMenuController : MonoBehaviour
     [SerializeField] private float invulnerableMusicPitch = 1.25f;
     [SerializeField] private AudioClip selectSound;
     [SerializeField] private AudioClip activateSound;
+    [SerializeField] private AudioClip transformSound;
     [SerializeField] private AudioClip lockedSound;
     [Range(0f, 1f)][SerializeField] private float uiVolume = 0.7f;
+    [Range(0f, 1f)][SerializeField] private float transformVolume = 0.85f;
+    [SerializeField] private Vector2 selectPitchRange = new Vector2(0.96f, 1.04f);
 
     [Header("Buff Tuning")]
     [SerializeField] private float speedMultiplier = 2f;
@@ -91,6 +94,7 @@ public class CargoTierMenuController : MonoBehaviour
     private readonly List<MaterialSnapshot> materialSnapshots = new List<MaterialSnapshot>();
 
     private int selectedIndex = 0;
+    private int openFrameCount = -1;
     private bool isOpen = false;
     private bool reopenedPauseOnClose = false;
     private float normalMusicPitch = 1f;
@@ -293,6 +297,7 @@ public class CargoTierMenuController : MonoBehaviour
             panelRoot.SetActive(true);
 
         RefreshRows();
+        openFrameCount = Time.frameCount;
 
         int firstUnlocked = FindFirstUnlockedIndex();
         if (firstUnlocked >= 0)
@@ -392,6 +397,13 @@ public class CargoTierMenuController : MonoBehaviour
 
     private void HandleRowSelectedOrHovered(int index)
     {
+        if (Time.frameCount - openFrameCount <= 1)
+        {
+            if (IsOptionUnlocked(index) && index != selectedIndex)
+                SelectIndex(index, playSound: false);
+            return;
+        }
+
         if (!IsOptionUnlocked(index))
         {
             PlayUiClip(lockedSound);
@@ -487,6 +499,7 @@ public class CargoTierMenuController : MonoBehaviour
         }
 
         PlayUiClip(activateSound);
+        PlayTransformClip(transformSound);
 
         if (ScoreKeeper.cargo != null)
         {
@@ -522,10 +535,34 @@ public class CargoTierMenuController : MonoBehaviour
     private void PlayUiClip(AudioClip clip)
     {
         if (clip == null) return;
+
         if (uiAudioSource != null)
+        {
+            float prevPitch = uiAudioSource.pitch;
+            if (clip == selectSound)
+                uiAudioSource.pitch = UnityEngine.Random.Range(selectPitchRange.x, selectPitchRange.y);
+
             uiAudioSource.PlayOneShot(clip, uiVolume);
+            uiAudioSource.pitch = prevPitch;
+        }
         else if (Camera.main != null)
+        {
             AudioSource.PlayClipAtPoint(clip, Camera.main.transform.position, uiVolume);
+        }
+    }
+
+    private void PlayTransformClip(AudioClip clip)
+    {
+        if (clip == null) return;
+
+        if (uiAudioSource != null)
+        {
+            uiAudioSource.PlayOneShot(clip, transformVolume);
+        }
+        else if (Camera.main != null)
+        {
+            AudioSource.PlayClipAtPoint(clip, Camera.main.transform.position, transformVolume);
+        }
     }
 
     private AudioSource ResolveMusicSource()

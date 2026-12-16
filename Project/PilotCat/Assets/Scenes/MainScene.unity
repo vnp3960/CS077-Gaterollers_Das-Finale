@@ -531,6 +531,7 @@ GameObject:
   - component: {fileID: 39394028}
   - component: {fileID: 39394027}
   - component: {fileID: 39394026}
+  - component: {fileID: 39394029}
   m_Layer: 0
   m_Name: CargoSystems
   m_TagString: Untagged
@@ -566,13 +567,16 @@ MonoBehaviour:
   glowFadeDuration: 1.5
   catNipIcon: {fileID: 1818469699477572137, guid: 9b1b16202ac658747ae2582655228eeb, type: 3}
   fishSnackIcon: {fileID: 1836687565157783243, guid: ed7411db54120a64daf440dca63a9357, type: 3}
-  uiAudioSource: {fileID: 0}
+  uiAudioSource: {fileID: 39394029}
   musicAudioSource: {fileID: 0}
   invulnerableMusicPitch: 1.25
-  selectSound: {fileID: 0}
-  activateSound: {fileID: 0}
+  selectSound: {fileID: 8300000, guid: 0ce01ac23a4373245ad5c9856b5906d7, type: 3}
+  activateSound: {fileID: 8300000, guid: 5be063f7abe08314483a87b9f38df53c, type: 3}
+  transformSound: {fileID: 8300000, guid: 73d665816f533ad4a8a256b3e8b14daf, type: 3}
   lockedSound: {fileID: 0}
   uiVolume: 0.7
+  transformVolume: 0.85
+  selectPitchRange: {x: 0.96, y: 1.04}
   speedMultiplier: 2
   speedDuration: 3
   dualGunDuration: 3
@@ -615,6 +619,103 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &39394029
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 39394025}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &47234451
 GameObject:
   m_ObjectHideFlags: 0
@@ -1587,6 +1688,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArrowKeySelect
   firstButton: {fileID: 505044497}
+  menuScope: {fileID: 0}
 --- !u!1 &193310898
 GameObject:
   m_ObjectHideFlags: 0
@@ -3018,6 +3120,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArrowKeySelect
   firstButton: {fileID: 308517362}
+  menuScope: {fileID: 0}
 --- !u!114 &488207695
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4434,6 +4537,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArrowKeySelect
   firstButton: {fileID: 453859666}
+  menuScope: {fileID: 0}
 --- !u!1001 &752792749
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11262,6 +11366,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectionGuard
   graceTime: 0.75
+  mouseMoveThresholdPixels: 6
 --- !u!1 &1795566540
 GameObject:
   m_ObjectHideFlags: 0
