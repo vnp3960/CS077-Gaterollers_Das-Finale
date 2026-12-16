@@ -1,3 +1,3 @@
 | # | Requirement | Points | Required Deliverables / Evidence Directory |
 | :---: | :--- | :---: | :--- |
-| R04 | **Settings That Persist** | 50 | Implement a functional settings system for Pilot Cat that allows players to customize useful game preferences, such as audio volume, display options, resolution, or control preferences. Validate setting changes, save preferences independently of player progress data, and demonstrate that settings remain correctly configured after closing and reopening the game. Include source code, screenshots, validation evidence, and test results demonstrating successful saving, loading, and restoration of settings. |
+| R04 | **Settings That Persist** | 50 | Create useful settings, validate changes, save settings, and demonstrate restoration after reopening. Settings must extend beyond the same progress data. |
