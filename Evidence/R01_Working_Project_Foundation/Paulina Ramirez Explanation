@@ -1,5 +1,7 @@
 Individual Explanation
 Paulina Ramirez
 
-Pilot Cat is a 2D aircraft game developed in Unity by Team Gateroller. During the game players navigate obstacles, collect Cat Nip, and encounter different enemies. The game allows users to use WASD to move around the screen and use the space bar to shoot enemies down. The user’s goal is to collect Cat Nip and defeat the final boss. The user can also choose from three different difficulty levels including easy, normal, and hard.
+Pilot Cat is a 2D aircraft game developed in Unity by Team Gateroller. During the game players navigate obstacles, collect Cat Nip, and encounter different enemies.
+The game allows users to use WASD to move around the screen and use the space bar to shoot enemies down. The user’s goal is to collect Cat Nip and defeat the final boss. 
+The user can also choose from three different difficulty levels including easy, normal, and hard.
 The game features aircraft movement, dynamic animations, scrolling environments, projectile mechanics, enemy spawning, resource collection, and score tracking.
