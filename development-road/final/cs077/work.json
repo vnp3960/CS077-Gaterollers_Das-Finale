@@ -127,22 +127,28 @@
         "result": "Save and restore of progress in level",
         "test": "Save preserve the current progress\nLoad restore committed save point\nObserve",
         "link": "",
-        "done": true
+        "done": false
       },
       "core": {
         "result": "",
         "test": "",
         "link": "",
-        "done": false
+        "done": true
       },
       "release": {
-        "result": "",
+        "result": "itch.io game page with downloadable installer and built game zipped folder",
         "test": "",
         "link": "",
-        "done": false
+        "done": true
       },
       "tests": {
         "result": "",
+        "test": "",
+        "link": "",
+        "done": true
+      },
+      "project-mark": {
+        "result": "Project and team logo",
         "test": "",
         "link": "",
         "done": true
@@ -247,7 +253,7 @@
         "title": "World Story",
         "owner": "Vinh Khang Nguyen Pham",
         "due": "2026-11-18T23:59",
-        "done": false,
+        "done": true,
         "result": "Character Dialogs",
         "description": "Understanding of the world's story",
         "nodeId": "a8ea11a7-c709-4734-9c37-7f1644dc02ac",
@@ -332,7 +338,7 @@
         "title": "External Playtest Coordination",
         "owner": "Vinh Khang Nguyen Pham",
         "due": "2026-12-11T23:59",
-        "done": false,
+        "done": true,
         "result": "",
         "description": "Full playtest and reports for refinement and improvement",
         "nodeId": "",
@@ -383,7 +389,7 @@
         "title": "Release",
         "owner": "Vinh Khang Nguyen Pham",
         "due": "2026-12-18T23:59",
-        "done": false,
+        "done": true,
         "result": "",
         "description": "Releasing through the ADD/P2P platform",
         "nodeId": "",

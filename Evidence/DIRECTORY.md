@@ -1,9 +1,17 @@
+# Additional Folder Directory
+
+| # | Not Required | Points | Required Deliverables / Evidence Directory |
+| :---: | :--- | :---: | :--- |
+| A01 | Art | N/A | Working source code and build, authored program logic, meaningful tests, run guide, evidence map, and individual explanation. [A01_Art](https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/tree/main/Evidence/A01_Art) |
+| A02 | Character Dialogs And Scripts | N/A | Save meaningful player progress, close and reopen the game, demonstrate restoration, and handle invalid save files. [Character_Dialogs_And_Scripts](https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/tree/main/Evidence/A02_Character_Dialogs_And_Scripts) |
+| A03 | Screenshots | N/A | Save meaningful player progress, close and reopen the game, demonstrate restoration, and handle invalid save files. [A03_Screenshots](https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/tree/main/Evidence/A03_Screenshots) |
+
 # Required Deliverables Directory
 
 | # | Requirement | Points | Required Deliverables / Evidence Directory |
 | :---: | :--- | :---: | :--- |
-| R01 | Working Project Foundation | 150 | Working source code and build, authored program logic, meaningful tests, run guide, evidence map, and individual explanation. [Evidence/Core](https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/tree/main/Evidence/Core) |
-| R02 | Save and Restore Progress | 50 | Save meaningful player progress, close and reopen the game, demonstrate restoration, and handle invalid save files. [Evidence/Save](https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/tree/main/Evidence/Save) |
+| R01 | Working Project Foundation | 150 | Working source code and build, authored program logic, meaningful tests, run guide, evidence map, and individual explanation. [R01_Working_Project_Foundation](https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/tree/main/Evidence/R01_Working_Project_Foundation) |
+| R02 | Save and Restore Progress | 50 | Save meaningful player progress, close and reopen the game, demonstrate restoration, and handle invalid save files. [R02_Save_And_Restore_Progress](https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/tree/main/Evidence/R02_Save_And_Restore_Progress) |
 | R03 | Branching Story or Mission State | 75 | Implement at least two meaningful outcomes, define outcome conditions, and demonstrate state-transition testing. [R03_Branching_Story_Or_Mission_State](https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/tree/main/Evidence/R03_Branching_Story_Or_Mission_State) |
 | R04 | Settings That Persist | 50 | Create useful settings, validate changes, save settings, and demonstrate restoration after reopening. Settings must extend beyond the same progress data. [R04_Settings_That_Persist](https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/tree/main/Evidence/R04_Settings_That_Persist) |
 | R05 | Inventory or Structured Collection | 75 | Add, remove, and inspect items; test inventory limits and invalid actions. [R05_Inventory_Or_Structured_Collection](https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/tree/main/Evidence/R05_Inventory_Or_Structured_Collection) |
