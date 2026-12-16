@@ -205,7 +205,7 @@
       text-shadow: 0 4px 0 var(--ink-brown), 0 8px 18px rgba(58, 28, 18, 0.22);
     }
 
-    /* Sticky Full-Width Navigation (No backdrop-filter blur to prevent mobile zoom detachment) */
+    /* Sticky Full-Width Navigation */
     header {
       position: sticky;
       top: 0;
@@ -391,6 +391,11 @@
       box-shadow: 0 2px 0 var(--btn-cream-lip);
     }
 
+    .paw-btn-compact {
+      padding: 9px 18px;
+      font-size: 0.92rem;
+    }
+
     .paw-icon {
       width: 18px;
       height: 18px;
@@ -574,6 +579,74 @@
     .parchment-card p {
       color: var(--body-brown);
       font-size: 0.96rem;
+    }
+
+    /* Live Leaderboard Card */
+    .leaderboard-card {
+      background: var(--parchment-card);
+      border: 3px solid var(--ink-brown);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 7px 0 rgba(58, 28, 18, 0.22);
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .leaderboard-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .leaderboard-status {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink-brown);
+      background: var(--parchment-bg);
+      border: 2px solid var(--parchment-border);
+      border-radius: 12px;
+      padding: 8px 14px;
+      flex: 1 1 260px;
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+
+    .rank-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-family: "Fredoka", "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: 2px solid var(--ink-brown);
+      background: var(--btn-cream);
+      color: var(--ink-brown);
+    }
+
+    .rank-pill.rank-1 {
+      background: var(--callout-amber);
+    }
+
+    .rank-pill.rank-2 {
+      background: var(--btn-peach);
+    }
+
+    .rank-pill.rank-3 {
+      background: #ead9be;
+    }
+
+    .score-value {
+      font-family: "Fredoka", "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+      color: var(--ink-brown);
+      font-size: 1rem;
     }
 
     /* Story Box */
@@ -1024,6 +1097,7 @@
       <a href="#" class="brand">🐈 PILOT CAT</a>
       <nav aria-label="Primary Navigation">
         <ul>
+          <li><a href="#leaderboard">Leaderboard</a></li>
           <li><a href="#story">Story</a></li>
           <li><a href="#features">Features</a></li>
           <li><a href="#screenshots">Media</a></li>
@@ -1042,7 +1116,11 @@
         Take the controls of the <em>Golden Claw</em> as Duke—Catlandia's most notorious airborne smuggler—dodging the Watch Dogs Order across the vast Catlantic.
       </p>
       <div class="cta-group">
-        <a href="https://github.com/vnp3960/CS077-Gaterollers_Das-Finale" target="_blank" rel="noopener noreferrer" class="paw-btn paw-btn-primary">
+        <a href="#leaderboard" class="paw-btn paw-btn-primary">
+          <svg class="paw-icon" aria-hidden="true"><use href="#paw-mark"></use></svg>
+          <span>View High Scores</span>
+        </a>
+        <a href="https://github.com/vnp3960/CS077-Gaterollers_Das-Finale" target="_blank" rel="noopener noreferrer" class="paw-btn paw-btn-secondary">
           <svg class="paw-icon" aria-hidden="true"><use href="#paw-mark"></use></svg>
           <span>View Dev Build &amp; Repo</span>
         </a>
@@ -1131,6 +1209,43 @@
   </div>
 
   <main id="main-content">
+      <!-- Live Leaderboard Section -->
+      <section id="leaderboard" aria-labelledby="leaderboard-heading">
+          <div class="section-head">
+              <h2 id="leaderboard-heading" class="outlined-heading">Live Pilot High Scores</h2>
+              <p class="section-lead">Top scores pulled live from Unity Leaderboards (<code>pilot_cat_high_scores</code>) through our Vercel serverless proxy.</p>
+          </div>
+
+          <div class="leaderboard-card">
+              <div class="leaderboard-toolbar">
+                  <div class="leaderboard-status" id="leaderboard-status" role="status" aria-live="polite">
+                      Loading live scores from /api/leaderboard...
+                  </div>
+                  <button type="button" class="paw-btn paw-btn-primary paw-btn-compact" id="refresh-leaderboard">
+                      <svg class="paw-icon" aria-hidden="true"><use href="#paw-mark"></use></svg>
+                      <span>Refresh Scores</span>
+                  </button>
+              </div>
+
+              <div class="table-wrap">
+                  <table>
+                      <thead>
+                          <tr>
+                              <th scope="col">Rank</th>
+                              <th scope="col">Pilot</th>
+                              <th scope="col">Score</th>
+                          </tr>
+                      </thead>
+                      <tbody id="leaderboard-body">
+                          <tr>
+                              <td colspan="3">Loading leaderboard entries...</td>
+                          </tr>
+                      </tbody>
+                  </table>
+              </div>
+          </div>
+      </section>
+
       <!-- Pre-Release Download Section -->
       <section id="download" aria-labelledby="download-heading">
           <div class="section-head">
@@ -1505,6 +1620,8 @@
 
   <script>
     (function () {
+      const LEADERBOARD_FEED_URL = "/api/leaderboard";
+
       // Compact sticky header once scrolled past 24px
       const siteHeader = document.querySelector("header");
       if (siteHeader) {
@@ -1525,6 +1642,104 @@
         );
         updateHeaderCompact();
       }
+
+      // Live Unity Leaderboard via Vercel Serverless Proxy
+      const leaderboardBody = document.getElementById("leaderboard-body");
+      const leaderboardStatus = document.getElementById("leaderboard-status");
+      const refreshBtn = document.getElementById("refresh-leaderboard");
+
+      function formatScore(value) {
+        const numeric = Number(value);
+        return Number.isFinite(numeric) ? numeric.toLocaleString() : String(value ?? 0);
+      }
+
+      function renderLeaderboardRows(results) {
+        if (!leaderboardBody) return;
+        leaderboardBody.innerHTML = "";
+
+        if (!Array.isArray(results) || results.length === 0) {
+          const emptyRow = document.createElement("tr");
+          const emptyCell = document.createElement("td");
+          emptyCell.colSpan = 3;
+          emptyCell.textContent = "No high scores posted yet. Complete a flight run in Pilot Cat to claim #1!";
+          emptyRow.appendChild(emptyCell);
+          leaderboardBody.appendChild(emptyRow);
+          return;
+        }
+
+        results.forEach((entry, index) => {
+          const rankNum = entry.rank ?? index + 1;
+          const row = document.createElement("tr");
+
+          const rankCell = document.createElement("td");
+          const badge = document.createElement("span");
+          badge.className = "rank-pill" + (rankNum <= 3 ? ` rank-${rankNum}` : "");
+          badge.textContent = `#${rankNum}`;
+          rankCell.appendChild(badge);
+
+          const nameCell = document.createElement("td");
+          const strongName = document.createElement("strong");
+          strongName.textContent = entry.playerName || entry.playerId || "Pilot";
+          nameCell.appendChild(strongName);
+
+          const scoreCell = document.createElement("td");
+          const scoreSpan = document.createElement("span");
+          scoreSpan.className = "score-value";
+          scoreSpan.textContent = formatScore(entry.score);
+          scoreCell.appendChild(scoreSpan);
+
+          row.appendChild(rankCell);
+          row.appendChild(nameCell);
+          row.appendChild(scoreCell);
+          leaderboardBody.appendChild(row);
+        });
+      }
+
+      async function loadLeaderboard() {
+        if (!leaderboardBody || !leaderboardStatus) return;
+
+        if (refreshBtn) refreshBtn.disabled = true;
+        leaderboardStatus.textContent = "Fetching live scores from Unity Leaderboards...";
+
+        try {
+          const res = await fetch(LEADERBOARD_FEED_URL, { cache: "no-store" });
+          const payload = await res.json().catch(() => ({}));
+
+          if (!res.ok) {
+            throw new Error(payload.error || `Leaderboard request failed (${res.status})`);
+          }
+
+          const entries = Array.isArray(payload.results) ? payload.results : [];
+          renderLeaderboardRows(entries);
+
+          const timeLabel = new Date().toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit"
+          });
+          leaderboardStatus.textContent =
+            entries.length > 0
+              ? `Live data (${entries.length} pilots) • Updated at ${timeLabel}`
+              : `Live feed connected • Updated at ${timeLabel}`;
+        } catch (err) {
+          leaderboardBody.innerHTML = "";
+          const errRow = document.createElement("tr");
+          const errCell = document.createElement("td");
+          errCell.colSpan = 3;
+          errCell.textContent = "Could not load live scores right now. Click Refresh Scores to try again.";
+          errRow.appendChild(errCell);
+          leaderboardBody.appendChild(errRow);
+
+          leaderboardStatus.textContent = `Leaderboard offline or unavailable (${err.message || "check /api/leaderboard"})`;
+        } finally {
+          if (refreshBtn) refreshBtn.disabled = false;
+        }
+      }
+
+      if (refreshBtn) {
+        refreshBtn.addEventListener("click", loadLeaderboard);
+      }
+      loadLeaderboard();
 
       const toggleBtn = document.getElementById("toggle-secret");
       const secretText = document.getElementById("secret-text");
@@ -1584,4 +1799,3 @@
   </script>
 </body>
 </html>
-```[cite: 7, 8]
