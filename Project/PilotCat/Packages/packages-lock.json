@@ -210,15 +210,14 @@
       "url": "https://packages.unity.com"
     },
     "com.unity.services.leaderboards": {
-      "version": "2.4.1",
+      "version": "file:com.unity.services.leaderboards",
       "depth": 0,
-      "source": "registry",
+      "source": "embedded",
       "dependencies": {
+        "com.unity.services.authentication": "3.9.1",
         "com.unity.services.core": "1.19.1",
-        "com.unity.services.deployment": "1.8.1",
-        "com.unity.services.authentication": "3.9.1"
-      },
-      "url": "https://packages.unity.com"
+        "com.unity.services.deployment": "1.8.1"
+      }
     },
     "com.unity.shadergraph": {
       "version": "17.6.0",
