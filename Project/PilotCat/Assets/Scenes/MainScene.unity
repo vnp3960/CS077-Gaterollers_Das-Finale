@@ -12984,6 +12984,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 545069831414135647, guid: 09901765c6302c84fbc5f3249ae688e0, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1199290278947795694, guid: 09901765c6302c84fbc5f3249ae688e0, type: 3}
       propertyPath: m_Name
       value: BossDogg
