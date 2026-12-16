@@ -6,10 +6,8 @@ export default async function handler(req, res) {
   const projectId = process.env.UNITY_PROJECT_ID;
   const keyId = process.env.UNITY_KEY_ID;
   const keySecret = process.env.UNITY_KEY_SECRET;
-  const environmentName =
-    process.env.UNITY_ENVIRONMENT_ID ||
-    process.env.UNITY_ENVIRONMENT ||
-    "Development";
+  const environmentId =
+    process.env.UNITY_ENVIRONMENT_ID || "674a7593-d9c5-47e8-a361-d5e37478e5f5";
 
   if (!projectId || !keyId || !keySecret) {
     return res
@@ -19,7 +17,9 @@ export default async function handler(req, res) {
 
   try {
     const basicAuth = Buffer.from(`${keyId}:${keySecret}`).toString("base64");
-    const tokenUrl = `https://services.api.unity.com/auth/v1/token-exchange?projectId=${encodeURIComponent(projectId)}`;
+    const tokenUrl =
+      `https://services.api.unity.com/auth/v1/token-exchange?projectId=${encodeURIComponent(projectId)}` +
+      `&environmentId=${encodeURIComponent(environmentId)}`;
 
     const tokenRes = await fetch(tokenUrl, {
       method: "POST",
@@ -52,7 +52,7 @@ export default async function handler(req, res) {
     const scoresRes = await fetch(scoresUrl, {
       headers: {
         Authorization: `Bearer ${accessToken}`,
-        UnityEnvironment: environmentName
+        UnityEnvironment: "Development"
       }
     });
 
