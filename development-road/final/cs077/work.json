@@ -127,13 +127,13 @@
         "result": "Save and restore of progress in level",
         "test": "Save preserve the current progress\nLoad restore committed save point\nObserve",
         "link": "",
-        "done": true
+        "done": false
       },
       "core": {
         "result": "",
         "test": "",
         "link": "",
-        "done": false
+        "done": true
       },
       "release": {
         "result": "",
@@ -143,6 +143,12 @@
       },
       "tests": {
         "result": "",
+        "test": "",
+        "link": "",
+        "done": true
+      },
+      "project-mark": {
+        "result": "Project and team logo",
         "test": "",
         "link": "",
         "done": true
