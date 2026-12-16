@@ -4,7 +4,7 @@
 | :---: | :--- | :---: | :--- |
 | A01 | Art | N/A | Reference folder for art to use as reference if needed. [A01_Art](https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/tree/main/Evidence/A01_Art) |
 | A02 | Character Dialogs And Scripts | N/A | Character dialog and script for Pilot Cat. [Character_Dialogs_And_Scripts](https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/tree/main/Evidence/A02_Character_Dialogs_And_Scripts) |
-| A03 | Screenshots | N/A | Screenshots of committed work to use a reference if needed. [A03_Screenshots](https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/tree/main/Evidence/A03_Screenshots) |
+| A03 | Screenshots | N/A | Screenshots of committed work stored for reference when needed. [A03_Screenshots](https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/tree/main/Evidence/A03_Screenshots) |
 
 # Required Deliverables Directory
 
