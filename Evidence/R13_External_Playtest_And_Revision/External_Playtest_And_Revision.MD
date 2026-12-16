@@ -11,5 +11,5 @@
 | Tester | Issues Identified | Changes Made | Retest Results |
 | :--- | :--- | :--- | :--- |
 | Lexxie | Lag and performance issues. |Game was updates to a new version and optimized. |Game runs smoother. |
-| Leah | None; everything worked well. | None. |Game works well. |
+| Leah | None; everything worked well. | None needed, different difficulty levels were added. |Game works well. |
 | David |Issue in the controls menu and "exit" button" clipping |Controls menu was updated | Controls menu no longer glitches. |
