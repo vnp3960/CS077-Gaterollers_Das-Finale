@@ -124,6 +124,24 @@
     },
     "evidence": {
       "save": {
+        "result": "Save and restore of progress in level",
+        "test": "Save preserve the current progress\nLoad restore committed save point\nObserve",
+        "link": "",
+        "done": true
+      },
+      "core": {
+        "result": "",
+        "test": "",
+        "link": "",
+        "done": false
+      },
+      "release": {
+        "result": "",
+        "test": "",
+        "link": "",
+        "done": false
+      },
+      "tests": {
         "result": "",
         "test": "",
         "link": "",
@@ -131,9 +149,9 @@
       }
     },
     "dailyDraft": {
-      "meeting": "CS077-2026-12-07",
-      "worked": "Updated readme project requirements status\nProvide resources for CC0/CC-BY musics\nCommunication on status of requirements, adjustments, and confirmation\nUpdated character scripts",
-      "next": "Get character scripts implemented into game with Roman and Luisa",
+      "meeting": "CS077-2026-12-09",
+      "worked": "Admit Paulina into team\nUpdated requirements status on GDD and Readme on github with Pascual",
+      "next": "Continue to oversee the team until the end",
       "blocker": "",
       "evidence": ""
     },
@@ -504,6 +522,62 @@
             "result": ""
           }
         ]
+      },
+      {
+        "date": "2026-12-09",
+        "revision": 1,
+        "worked": "Double tap on team requirements & tasks\nCompleted character dialogues script",
+        "next": "Continue to monitor team and get game play test",
+        "blocker": "",
+        "evidence": "",
+        "tasks": [
+          {
+            "title": "World Story",
+            "due": "2026-11-18T23:59",
+            "done": false,
+            "result": "Character Dialogs"
+          },
+          {
+            "title": "External Playtest Coordination",
+            "due": "2026-12-11T23:59",
+            "done": false,
+            "result": ""
+          },
+          {
+            "title": "Release",
+            "due": "2026-12-18T23:59",
+            "done": false,
+            "result": ""
+          }
+        ]
+      },
+      {
+        "date": "2026-12-09",
+        "revision": 2,
+        "worked": "Admit Paulina into team\nUpdated requirements status on GDD and Readme on github with Pascual",
+        "next": "Continue to oversee the team until the end",
+        "blocker": "",
+        "evidence": "",
+        "tasks": [
+          {
+            "title": "World Story",
+            "due": "2026-11-18T23:59",
+            "done": false,
+            "result": "Character Dialogs"
+          },
+          {
+            "title": "External Playtest Coordination",
+            "due": "2026-12-11T23:59",
+            "done": false,
+            "result": ""
+          },
+          {
+            "title": "Release",
+            "due": "2026-12-18T23:59",
+            "done": false,
+            "result": ""
+          }
+        ]
       }
     ]
   },
@@ -511,7 +585,7 @@
     "name": "Gaterollers",
     "mode": "team",
     "project": "Gaterollers",
-    "projectRepo": "",
+    "projectRepo": "https://github.com/vnp3960/CS077-Gaterollers_Das-Finale",
     "members": [
       {
         "name": "Vinh Khang Nguyen Pham",
@@ -532,6 +606,10 @@
       {
         "name": "Pascual Ramirez",
         "role": "Coordinator"
+      },
+      {
+        "name": "Paulina Ramirez",
+        "role": "Playtest Organizer"
       }
     ]
   },
@@ -627,7 +705,7 @@
         "title": "World Story",
         "owner": "Vinh Khang Nguyen Pham",
         "due": "2026-11-18T23:59",
-        "done": true,
+        "done": false,
         "result": "Character Dialogs",
         "description": "Understanding of the world's story",
         "nodeId": "a8ea11a7-c709-4734-9c37-7f1644dc02ac",
