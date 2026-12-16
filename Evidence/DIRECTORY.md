@@ -1,3 +1,10 @@
+# Additional Folder Directory
+
+| # | Not Required | Points | Required Deliverables / Evidence Directory |
+| :---: | :--- | :---: | :--- |
+| A01 | Art | N/A | Working source code and build, authored program logic, meaningful tests, run guide, evidence map, and individual explanation. [A01_Art](https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/tree/main/Evidence/A01_Art) |
+| A02 | Character Dialogs And Scripts | N/A | Save meaningful player progress, close and reopen the game, demonstrate restoration, and handle invalid save files. [Character_Dialogs_And_Scripts](https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/tree/main/Evidence/A02_Character_Dialogs_And_Scripts) |
+
 # Required Deliverables Directory
 
 | # | Requirement | Points | Required Deliverables / Evidence Directory |
