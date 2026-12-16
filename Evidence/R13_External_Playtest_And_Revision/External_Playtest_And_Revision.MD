@@ -12,4 +12,4 @@
 | :--- | :--- | :--- | :--- |
 | Lexxie | Lag and performance issues. | | |
 | Leah | None; everything worked well. | None. | |
-| David | | | |
+| David |Issue in the controls menu and "exit" button" clipping |Controls menu was updated | Controls menu no longer glitches |
