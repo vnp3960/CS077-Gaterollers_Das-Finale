@@ -1620,7 +1620,10 @@
 
   <script>
     (function () {
-      const LEADERBOARD_FEED_URL = "/api/leaderboard";
+      const LEADERBOARD_FEED_URL =
+        window.location.protocol === "file:"
+          ? "https://pilot-cat.vercel.app/api/leaderboard"
+          : "/api/leaderboard";
 
       // Compact sticky header once scrolled past 24px
       const siteHeader = document.querySelector("header");
@@ -1653,6 +1656,19 @@
         return Number.isFinite(numeric) ? numeric.toLocaleString() : String(value ?? 0);
       }
 
+      function formatPlayerName(rawName, fallbackId) {
+        const baseName = typeof rawName === "string" ? rawName.split("#")[0].trim() : "";
+        return baseName || fallbackId || "Pilot";
+      }
+
+      function resolveRank(rawRank, index) {
+        if (rawRank === null || rawRank === undefined || rawRank === "") {
+          return index + 1;
+        }
+        const numeric = Number(rawRank);
+        return Number.isFinite(numeric) && numeric >= 1 ? numeric : index + 1;
+      }
+
       function renderLeaderboardRows(results) {
         if (!leaderboardBody) return;
         leaderboardBody.innerHTML = "";
@@ -1668,7 +1684,7 @@
         }
 
         results.forEach((entry, index) => {
-          const rankNum = entry.rank ?? index + 1;
+          const rankNum = resolveRank(entry.rank, index);
           const row = document.createElement("tr");
 
           const rankCell = document.createElement("td");
@@ -1679,7 +1695,7 @@
 
           const nameCell = document.createElement("td");
           const strongName = document.createElement("strong");
-          strongName.textContent = entry.playerName || entry.playerId || "Pilot";
+          strongName.textContent = formatPlayerName(entry.playerName, entry.playerId);
           nameCell.appendChild(strongName);
 
           const scoreCell = document.createElement("td");
@@ -1719,7 +1735,7 @@
           });
           leaderboardStatus.textContent =
             entries.length > 0
-              ? `Live data (${entries.length} pilots) • Updated at ${timeLabel}`
+              ? `Live data (${entries.length} ${entries.length === 1 ? "pilot" : "pilots"}) • Updated at ${timeLabel}`
               : `Live feed connected • Updated at ${timeLabel}`;
         } catch (err) {
           leaderboardBody.innerHTML = "";

@@ -1,5 +1,26 @@
+function parseOneBasedRank(rawRank, index) {
+  if (rawRank === null || rawRank === undefined || rawRank === "") {
+    return index + 1;
+  }
+  const numeric = Number(rawRank);
+  // Unity Leaderboards REST API returns 0-based ranks (0 = #1)
+  return Number.isFinite(numeric) && numeric >= 0 ? numeric + 1 : index + 1;
+}
+
+function formatPlayerName(rawName, playerId) {
+  const baseName = typeof rawName === "string" ? rawName.split("#")[0].trim() : "";
+  return baseName || playerId || "Pilot";
+}
+
 // scoped to Development
 export default async function handler(req, res) {
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
+
+  if (req.method === "OPTIONS") {
+    return res.status(204).end();
+  }
+
   if (req.method !== "GET") {
     return res.status(405).json({ error: "Method not allowed" });
   }
@@ -9,6 +30,7 @@ export default async function handler(req, res) {
   const keySecret = process.env.UNITY_KEY_SECRET;
   const environmentId =
     process.env.UNITY_ENVIRONMENT_ID || "674a7593-d9c5-47e8-a361-d5e37478e5f5";
+  const environmentName = process.env.UNITY_ENVIRONMENT || "Development";
 
   if (!projectId || !keyId || !keySecret) {
     return res
@@ -53,7 +75,7 @@ export default async function handler(req, res) {
     const scoresRes = await fetch(scoresUrl, {
       headers: {
         Authorization: `Bearer ${accessToken}`,
-        UnityEnvironment: "Development"
+        UnityEnvironment: environmentName
       }
     });
 
@@ -67,9 +89,9 @@ export default async function handler(req, res) {
 
     const data = await scoresRes.json();
     const results = (data.results || []).map((entry, index) => ({
-      rank: entry.rank ?? index + 1,
-      playerName: entry.playerName || entry.playerId || "Pilot",
-      score: entry.score ?? 0
+      rank: parseOneBasedRank(entry.rank, index),
+      playerName: formatPlayerName(entry.playerName, entry.playerId),
+      score: Number.isFinite(Number(entry.score)) ? Math.round(Number(entry.score)) : 0
     }));
 
     res.setHeader("Cache-Control", "s-maxage=30, stale-while-revalidate");
