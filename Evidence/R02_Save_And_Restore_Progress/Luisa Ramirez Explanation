@@ -1,0 +1,11 @@
+Luisa Ramirez — R02: Save and Restore Progress
+
+Pilot Cat saves and restores active flight progress through SaveManager (Project/PilotCat/Assets/Scripts/SaveManager.cs), PauseManager, ScoreKeeper, PlayerMover, and MainMenu. 
+When the player pauses mid-flight and selects Save (PauseManager.SaveGame, blocked during the BOSSDOGG boss fight, briefing, or ended runs), ScoreKeeper.SaveCurrentProgress 
+packages meaningful state into a PilotCatSaveData object—Cat Nip count, Fish Snacks count, enemy kills, the plane's X/Y/Z coordinates, and whether Duke's shield is active—serializes 
+it to JSON via JsonUtility.ToJson, and persists it in PlayerPrefs under the PilotCat_SaveData key. As demonstrated in Save.mp4, leaving the flight back to the Main Menu (or closing and 
+reopening the game) enables the Load button whenever SaveManager.HasSave() is true; clicking Load sets SaveManager.PendingLoad = true and opens MainScene, where ScoreKeeper.ApplyLoadedSave 
+restores cargo counts into CargoHold and PilotInventory, restores kills, calls PlayerMover.RestoreState to reposition Duke and reactivate any saved shield, updates the HUD, and resumes flight 
+with a "Progress Loaded!" banner. To handle missing, invalid, or corrupted save files safely without crashing, SaveManager.LoadGame routes raw JSON through SaveManager.ParseAndValidate, which 
+guards empty strings, wraps deserialization in a try/catch block that clears malformed JSON via DeleteSave() and returns null so ScoreKeeper falls back cleanly to a fresh mission briefing ("Invalid 
+or corrupted save ignored."), and clamps negative counts or non-finite NaN/Infinity coordinates before applying any state.

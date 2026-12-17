@@ -101,6 +101,10 @@ public class ScoreKeeper : MonoBehaviour
                 ApplyLoadedSave(data);
                 return;
             }
+
+            ShowBriefing();
+            ShowMessage("Invalid or corrupted save ignored.");
+            return;
         }
 
         ShowBriefing();
@@ -114,7 +118,7 @@ public class ScoreKeeper : MonoBehaviour
         if (data.fishSnacks > 0)
             cargo.TryAdd(ItemType.FishSnack, data.fishSnacks);
 
-        kills = data.kills;
+        kills = Mathf.Max(0, data.kills);
 
         PlayerMover player = FindAnyObjectByType<PlayerMover>();
         if (player != null)
