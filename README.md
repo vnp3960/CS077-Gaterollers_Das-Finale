@@ -67,8 +67,8 @@
 | **R05** | **Inventory or Structured Collection** | 75 | `Luisa + Roman` | `Completed` |
 | **R09** | **Modular Architecture** | 75 | `Luisa + Roman` | `Completed` |
 | **R10** | **Automated Regression Tests** | 75 | `Luisa + Roman` | `Completed` |
-| **R13** | **External Playtest and Revision** | 75 | `Paulina` | `Pending` |
-| **R19** | **Public Release on Approved Platform** | 100 | `Kevin + Pascual` | `Pending` |
+| **R13** | **External Playtest and Revision** | 75 | `Paulina` | `Completed` |
+| **R19** | **Public Release on Approved Platform** | 100 | `Kevin + Pascual` | `Completed` |
 | **R20** | **Front-Facing HTML Product Page** | 75 | `Luisa` | `Completed` |
 | **R24** | **Project T-Shirt Design + Mockup** | 3 | `Kevin` | `Completed` |
 | **R25** | **AI-assisted promotional illustration** | 3 | `Kevin` | `Completed` |
