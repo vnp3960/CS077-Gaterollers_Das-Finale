@@ -1,9 +1,0 @@
-Luisa Ramirez — R05: Inventory or Structured Collection
-
-Pilot Cat manages collected items through a structured collection split between the core CargoHold class (Project/PilotCat/Assets/Scripts/Core/CargoHold.cs) and the Unity PilotInventory component 
-(Assets/Scripts/PilotInventory.cs). CargoHold uses typed dictionaries keyed by ItemType (CatNip capped at 50 and FishSnack with CargoHold.Unlimited) and exposes TryAdd, TryRemove, Count, Capacity, HasLimit, 
-IsFull, and Clear so invalid requests—such as non-positive amounts, exceeding the 50-bag Cat Nip limit, or removing more fish than Duke carries—return false without altering state. During flight, ScoreKeeper 
-and PilotInventory keep cargo synced and fire OnItemChanged events to update the HUD and unlock timed buffs in the Tab Cargo Powerups menu (CargoTierMenuController), where players spend 3 or 4 Cat Nip for Cat 
-Nip Boost or Cat Nip Barrage and 3 or 6 Fish Snacks for Quick Fish Shield or Fish Invulnerability. All inventory limits and failure paths are verified by CargoHoldTests.cs (AddCatNip_ToEmptyHold_CountIsOne, 
-AddCatNip_AtCapacity_50thAccepted_51stRefused, EatFish_WithNoFish_IsRefused_NothingChanges, AddNegativeAmount_IsRefused, UseShield_WithTwoFish_IsRefused_NothingChanges, UseShield_WithThreeFish_UsesAllThree, 
-and FishSnacks_HaveNoLimit) alongside the screenshot, video, and script evidence in this folder.

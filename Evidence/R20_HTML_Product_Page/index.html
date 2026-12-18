@@ -205,9 +205,9 @@
       text-shadow: 0 4px 0 var(--ink-brown), 0 8px 18px rgba(58, 28, 18, 0.22);
     }
 
-    /* Sticky Full-Width Navigation */
+    /* Fixed Full-Width Navigation (spacer preserves layout height so compact transition never glitches scroll) */
     header {
-      position: sticky;
+      position: fixed;
       top: 0;
       left: 0;
       right: 0;
@@ -219,6 +219,12 @@
       background: #f5efe6;
       border-bottom: 3px solid var(--ink-brown);
       box-shadow: 0 4px 0 rgba(58, 28, 18, 0.14);
+    }
+
+    .header-spacer {
+      width: 100%;
+      height: 70px;
+      flex-shrink: 0;
     }
 
     .nav-container {
@@ -251,8 +257,19 @@
       box-shadow: 0 3px 0 var(--btn-cream-lip);
       padding: 5px 14px;
       border-radius: 999px;
-      flex-shrink: 0;
-      white-space: nowrap;
+      transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+    }
+
+    .brand:hover {
+      background: #e5d5bf;
+      box-shadow: 0 3px 0 #bfa98c;
+      transform: translateY(-1px);
+    }
+
+    .brand:active {
+      background: #d3bda0;
+      box-shadow: 0 1px 0 #ab9274;
+      transform: translateY(1px);
     }
 
     nav {
@@ -284,9 +301,16 @@
     }
 
     nav a:hover {
-      background: var(--btn-peach);
+      background: #e5d5bf;
       border-color: var(--ink-brown);
       transform: translateY(-1px);
+    }
+
+    nav a:active,
+    nav a.is-selected {
+      background: #d3bda0;
+      border-color: var(--ink-brown);
+      transform: translateY(1px);
     }
 
     /* Compact Header State When Scrolled Down */
@@ -339,7 +363,7 @@
       }
     }
 
-    /* Pill Buttons with Paw-Print & Soft Bottom Lip */
+    /* Pill Buttons: Uniform Cream by Default, Darken Only on Hover or Selection */
     .paw-btn {
       display: inline-flex;
       align-items: center;
@@ -354,41 +378,40 @@
       border: 2.5px solid var(--ink-brown);
       border-radius: 999px;
       padding: 12px 26px;
-      transition: transform 0.12s ease, filter 0.15s ease;
-    }
-
-    .paw-btn-primary {
-      background: var(--btn-peach);
+      background: var(--btn-cream);
       color: var(--ink-brown);
-      box-shadow: 0 5px 0 var(--btn-peach-lip), 0 8px 16px rgba(58, 28, 18, 0.2);
+      box-shadow: 0 5px 0 var(--btn-cream-lip), 0 8px 16px rgba(58, 28, 18, 0.16);
+      transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .paw-btn-primary:hover {
-      filter: brightness(1.03);
-      transform: translateY(-2px);
-      box-shadow: 0 7px 0 var(--btn-peach-lip), 0 10px 20px rgba(58, 28, 18, 0.24);
-    }
-
-    .paw-btn-primary:active {
-      transform: translateY(2px);
-      box-shadow: 0 2px 0 var(--btn-peach-lip);
-    }
-
+    .paw-btn-primary,
     .paw-btn-secondary {
       background: var(--btn-cream);
       color: var(--ink-brown);
       box-shadow: 0 5px 0 var(--btn-cream-lip), 0 8px 16px rgba(58, 28, 18, 0.16);
     }
 
-    .paw-btn-secondary:hover {
-      background: #fffdf8;
+    .paw-btn:hover:not(:disabled),
+    .paw-btn-primary:hover:not(:disabled),
+    .paw-btn-secondary:hover:not(:disabled) {
+      background: #e5d5bf;
       transform: translateY(-2px);
-      box-shadow: 0 7px 0 var(--btn-cream-lip), 0 10px 20px rgba(58, 28, 18, 0.2);
+      box-shadow: 0 7px 0 #bfa98c, 0 10px 20px rgba(58, 28, 18, 0.22);
     }
 
-    .paw-btn-secondary:active {
+    .paw-btn:active:not(:disabled),
+    .paw-btn.is-selected:not(:disabled),
+    .paw-btn[aria-pressed="true"]:not(:disabled),
+    .paw-btn-primary:active:not(:disabled),
+    .paw-btn-secondary:active:not(:disabled) {
+      background: #d3bda0;
       transform: translateY(2px);
-      box-shadow: 0 2px 0 var(--btn-cream-lip);
+      box-shadow: 0 2px 0 #ab9274;
+    }
+
+    .paw-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
     }
 
     .paw-btn-compact {
@@ -495,6 +518,7 @@
 
     section {
       margin-bottom: 72px;
+      scroll-margin-top: 76px;
       width: 100%;
       max-width: 100%;
       min-width: 0;
@@ -703,10 +727,19 @@
       padding: 4px 12px;
       cursor: pointer;
       flex-shrink: 0;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
     }
 
     .declassify-btn:hover {
-      background: var(--callout-amber);
+      background: #e5d5bf;
+      box-shadow: 0 3px 0 #bfa98c;
+    }
+
+    .declassify-btn:active,
+    .declassify-btn[aria-expanded="true"] {
+      background: #d3bda0;
+      box-shadow: 0 1px 0 #ab9274;
+      transform: translateY(1px);
     }
 
     .redacted-copy {
@@ -1007,16 +1040,28 @@
     }
 
     .lightbox-close {
-      background: var(--btn-peach);
+      background: var(--btn-cream);
       color: var(--ink-brown);
       border: 2px solid var(--ink-brown);
-      box-shadow: 0 3px 0 var(--btn-peach-lip);
+      box-shadow: 0 3px 0 var(--btn-cream-lip);
       border-radius: 999px;
       padding: 6px 14px;
       font-family: "Fredoka", "Plus Jakarta Sans", sans-serif;
       font-weight: 700;
       cursor: pointer;
       flex-shrink: 0;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+    }
+
+    .lightbox-close:hover {
+      background: #e5d5bf;
+      box-shadow: 0 4px 0 #bfa98c;
+    }
+
+    .lightbox-close:active {
+      background: #d3bda0;
+      box-shadow: 0 1px 0 #ab9274;
+      transform: translateY(1px);
     }
 
     .lightbox-inner img {
@@ -1107,6 +1152,7 @@
       </nav>
     </div>
   </header>
+  <div class="header-spacer" aria-hidden="true"></div>
 
   <section class="hero">
     <div class="hero-inner">
@@ -1120,7 +1166,7 @@
           <svg class="paw-icon" aria-hidden="true"><use href="#paw-mark"></use></svg>
           <span>View High Scores</span>
         </a>
-        <a href="https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/releases/tag/v1.0.0_Finale" target="_blank" rel="noopener noreferrer" class="paw-btn paw-btn-secondary">
+        <a href="https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/releases/tag/1.0.1_Finale_Refined" target="_blank" rel="noopener noreferrer" class="paw-btn paw-btn-secondary">
           <svg class="paw-icon" aria-hidden="true"><use href="#paw-mark"></use></svg>
           <span>View Release &amp; Repo</span>
         </a>
@@ -1130,7 +1176,7 @@
         </a>
       </div>
       <p class="dev-notice">
-        Released: <strong>V1.0.0 Das Finale</strong> • Repository &amp; Builds: <a href="https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/releases/tag/v1.0.0_Finale" target="_blank" rel="noopener noreferrer">github.com/vnp3960/CS077-Gaterollers_Das-Finale</a>
+        Released: <strong>v1.0.1 Das Finale</strong> • Repository &amp; Builds: <a href="https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/releases/tag/1.0.1_Finale_Refined" target="_blank" rel="noopener noreferrer">github.com/vnp3960/CS077-Gaterollers_Das-Finale</a>
       </p>
     </div>
   </section>
@@ -1249,33 +1295,33 @@
       <!-- Release Download Section -->
       <section id="download" aria-labelledby="download-heading">
           <div class="section-head">
-              <h2 id="download-heading" class="outlined-heading">V1.0.0 Das Finale Release</h2>
-              <p class="section-lead">Download the final Windows build, grab the WebGL HTML package, or play online on itch.io.</p>
+              <h2 id="download-heading" class="outlined-heading">v1.0.1 Das Finale Release</h2>
+              <p class="section-lead">Download the latest Windows build, grab the WebGL HTML package, or play online on itch.io.</p>
           </div>
 
           <div class="parchment-card">
-              <h3>✈️ Pilot Cat — V1.0.0 Das Finale</h3>
+              <h3>✈️ Pilot Cat — v1.0.1 Das Finale</h3>
               <p style="margin-bottom: 16px;">
-                  Choose either the <strong>Windows Installer (.exe)</strong> or the <strong>7z Archive (.7z)</strong>—both contain the same final Unity build, with the installer wrapped via Inno Setup (extracts to <code>AppData\Local\Programs\Pilot Cat</code>). Includes the live Unity cloud leaderboard and an optimized boss fight.
+                  Choose either the <strong>Windows Installer (.exe)</strong> or the <strong>ZIP Archive (.zip)</strong>—both contain the same final Unity build, with the installer wrapped via Inno Setup (extracts to <code>AppData\Local\Programs\Pilot Cat</code>). Includes the live Unity cloud leaderboard, optimized boss fight, and hardened invalid-save protection.
               </p>
               <div class="cta-group" style="justify-content: flex-start;">
-                  <a href="https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/releases/download/v1.0.0_Finale/PilotCat.exe"
+                  <a href="https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/releases/download/1.0.1_Finale_Refined/Pilot.Cat.v1.0.1.exe"
                      class="paw-btn paw-btn-primary"
                      rel="noopener noreferrer">
                       <svg class="paw-icon" aria-hidden="true"><use href="#paw-mark"></use></svg>
-                      <span>Download Installer (.exe • 77.4 MB)</span>
+                      <span>Download Installer (.exe • 77.6 MB)</span>
                   </a>
-                  <a href="https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/releases/download/v1.0.0_Finale/Pilot.Cat.1.0.0.7z"
+                  <a href="https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/releases/download/1.0.1_Finale_Refined/Pilot.Cat.v1.0.1.zip"
                      class="paw-btn paw-btn-secondary"
                      rel="noopener noreferrer">
                       <svg class="paw-icon" aria-hidden="true"><use href="#paw-mark"></use></svg>
-                      <span>Download Archive (.7z • 75.5 MB)</span>
+                      <span>Download Archive (.zip • 101.6 MB)</span>
                   </a>
-                  <a href="https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/releases/download/v1.0.0_Finale/Pilot.Cat.HTML.zip"
+                  <a href="https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/releases/download/1.0.1_Finale_Refined/PilotCat1.0.1.HTML.zip"
                      class="paw-btn paw-btn-secondary"
                      rel="noopener noreferrer">
                       <svg class="paw-icon" aria-hidden="true"><use href="#paw-mark"></use></svg>
-                      <span>Download HTML Build (.zip • 76.7 MB)</span>
+                      <span>Download HTML Build (.zip • 77.2 MB)</span>
                   </a>
                   <a href="https://gateroller.itch.io/pilot-cat-skies-of-settaria"
                      target="_blank"
@@ -1283,7 +1329,7 @@
                      class="paw-btn paw-btn-secondary">
                       <span>Play WebGL on itch.io</span>
                   </a>
-                  <a href="https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/releases/tag/v1.0.0_Finale"
+                  <a href="https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/releases/tag/1.0.1_Finale_Refined"
                      target="_blank"
                      rel="noopener noreferrer"
                      class="paw-btn paw-btn-secondary">
@@ -1516,7 +1562,7 @@
                   <p><strong>Keyboard-Only Playable:</strong> Full flight movement, firing (<kbd>Space</kbd>), quick shield (<kbd>E</kbd>), Cargo Powerups menu (<kbd>Tab</kbd>), main-menu leaderboard (<kbd>L</kbd>), and pause/settings (<kbd>Esc</kbd> or <kbd>P</kbd>) work smoothly on keyboard.</p>
                   <p style="margin-top: 10px;"><strong>High-Contrast UI &amp; Web Page:</strong> Built with semantic HTML, a skip link, clear focus rings, reduced-motion support, and readable contrast across parchment and espresso panels.</p>
                   <p style="margin-top: 10px;"><strong>Persistent Audio &amp; Control Settings:</strong> Volume and gameplay preferences save automatically across sessions.</p>
-                  <p style="margin-top: 10px;"><strong>Public Release (V1.0.0 Das Finale):</strong> The final release build is available on the <a href="https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/releases/tag/v1.0.0_Finale" target="_blank" rel="noopener noreferrer" style="color: var(--ink-brown); font-weight: 700; text-decoration: underline;">Team Gateroller GitHub Releases page</a> (Windows installer, 7z archive, and HTML build) and on <a href="https://gateroller.itch.io/pilot-cat-skies-of-settaria" target="_blank" rel="noopener noreferrer" style="color: var(--ink-brown); font-weight: 700; text-decoration: underline;">itch.io</a>.</p>
+                  <p style="margin-top: 10px;"><strong>Public Release (v1.0.1 Das Finale):</strong> The latest release build is available on the <a href="https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/releases/tag/1.0.1_Finale_Refined" target="_blank" rel="noopener noreferrer" style="color: var(--ink-brown); font-weight: 700; text-decoration: underline;">Team Gateroller GitHub Releases page</a> (Windows installer, ZIP archive, and HTML build) and on <a href="https://gateroller.itch.io/pilot-cat-skies-of-settaria" target="_blank" rel="noopener noreferrer" style="color: var(--ink-brown); font-weight: 700; text-decoration: underline;">itch.io</a>.</p>
               </div>
           </div>
       </section>
@@ -1699,12 +1745,31 @@
           ? "https://pilot-cat.vercel.app/api/leaderboard"
           : "/api/leaderboard";
 
-      // Compact sticky header once scrolled past 24px
+      // Compact fixed header with hysteresis and static spacer (prevents scroll oscillation near top)
       const siteHeader = document.querySelector("header");
+      const headerSpacer = document.querySelector(".header-spacer");
       if (siteHeader) {
+        const syncSpacerHeight = () => {
+          if (!headerSpacer) return;
+          const wasCompact = siteHeader.classList.contains("is-compact");
+          if (wasCompact) siteHeader.classList.remove("is-compact");
+          headerSpacer.style.height = `${siteHeader.offsetHeight}px`;
+          if (wasCompact) siteHeader.classList.add("is-compact");
+        };
+        syncSpacerHeight();
+        window.addEventListener("resize", syncSpacerHeight, { passive: true });
+
         let ticking = false;
+        let isCompact = false;
         const updateHeaderCompact = () => {
-          siteHeader.classList.toggle("is-compact", window.scrollY > 24);
+          const y = window.scrollY;
+          if (!isCompact && y > 72) {
+            isCompact = true;
+            siteHeader.classList.add("is-compact");
+          } else if (isCompact && y < 18) {
+            isCompact = false;
+            siteHeader.classList.remove("is-compact");
+          }
           ticking = false;
         };
         window.addEventListener(
@@ -1719,6 +1784,15 @@
         );
         updateHeaderCompact();
       }
+
+      // Track selected button state across clicks (cleared when clicking elsewhere or releasing focus)
+      const selectableButtons = document.querySelectorAll(".paw-btn, nav a");
+      selectableButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectableButtons.forEach((other) => other.classList.remove("is-selected"));
+          btn.classList.add("is-selected");
+        });
+      });
 
       // Live Unity Leaderboard via Vercel Serverless Proxy
       const leaderboardBody = document.getElementById("leaderboard-body");
