@@ -337,8 +337,8 @@ The Gateroller team aims to turn *Pilot Cat* into a complete, playable, document
 | R05 | Inventory or Structured Collection | 75 | Roman + Luisa | Completed |
 | R09 | Modular Architecture | 75 | Everyone | Completed |
 | R10 | Automated Regression Tests | 75 | Roman + Luisa | Completed |
-| R13 | External Playtest and Revision | 75 | Paulina | IN PROGRESS |
-| R19 | Public Release on Approved Platform | 100 | Pascual | IN PROGRESS |
+| R13 | External Playtest and Revision | 75 | Paulina | Completed |
+| R19 | Public Release on Approved Platform | 100 | Pascual | Completed |
 | R20 | Front-Facing HTML Product Page | 75 | Luisa | Completed |
 | R24 | Project T-Shirt Design + Mockup | 3 | Kevin | Completed |
 | R25 | AI-assisted promotional illustration | 3 | Kevin | Completed |
