@@ -47,9 +47,9 @@ Our team's Unity `6000.6.8f1` project in [Project/PilotCat](../../Project/PilotC
 
 - **Core Logic (`PilotCat.Core`):** [Assets/Scripts/Core](../../Project/PilotCat/Assets/Scripts/Core)
 - **Unity Scripts:** [Assets/Scripts](../../Project/PilotCat/Assets/Scripts)
-- **Automated Tests (`66 / 66` Passing):** [Assets/Tests](../../Project/PilotCat/Assets/Tests) (`CargoHoldTests`, `DifficultyTests`, `HealthTests`, `LeaderBoardTests`, `MissionMachineTests`, `OverheatTests`, `ScoreRulesTests`, `SpacingRulesTests`, `WeaveRulesTests`, `ZoneShiftTests`)
+- **Automated Tests (`66 / 66` Passing):** [Assets/Tests](../../Project/PilotCat/Assets/Tests) (`CargoHoldTests`, `DifficultyTests`, `HealthTests`, `LeaderboardTests`, `MissionMachineTests`, `OverheatTests`, `ScoreRulesTests`, `SpacingRulesTests`, `WeaveRulesTests`, `ZoneShiftTests`)
 - **Evidence Directory Map:** [Evidence/DIRECTORY.md](../DIRECTORY.md)
-- **Individual Explanations:** [Luisa Ramirez Explanation](Luisa%20Ramirez%20Explanation) · [KevinF explanation](KevinF%20explanation) · [Paulina Ramirez Explanation](Paulina%20Ramirez%20Explanation) · [VKNP explanation.md](VKNP%20explanation.md)
+- **Individual Explanations:** [Luisa Ramirez Explanation.md](Luisa%20Ramirez%20Explanation.md) · [Roman Calles Explanation.md](Roman%20Calles%20Explanation.md) · [CS077_PASCUAL_R_EXPLANATION.md](CS077_PASCUAL_R_EXPLANATION.md) · [VKNP explanation.md](VKNP%20explanation.md) · [KevinF explanation](KevinF%20explanation) · [Paulina Ramirez Explanation](Paulina%20Ramirez%20Explanation)
 
 ---
 

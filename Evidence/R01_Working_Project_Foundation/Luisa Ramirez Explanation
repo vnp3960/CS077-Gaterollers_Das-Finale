@@ -1,9 +1,0 @@
-Individual Explanation
-Luisa Ramirez
-
-Our team's Unity 6000.6.8f1 project in Project/PilotCat implements the complete 2D arcade flight shooter where Duke flies across the Catlantic, gathers Cat Nip and Fish Snacks, fights off Watch Dogs patrols and the BOSSDOGG airship, 
-and finishes at either the Catmerica Market or Settaria Orphanage extraction beacon. All authored game logic is separated into scene-independent C# classes inside the PilotCat.Core assembly (CargoHold, DifficultyRules, Health, 
-Leaderboard, MissionMachine, Overheat, ScoreRules, SpacingRules, and WeaveRules) alongside Unity scripts in Assets/Scripts for flight, HUD, audio, PlayerPrefs save/load persistence, and Unity Gaming Services cloud leaderboards, 
-backed by 66/66 passing NUnit EditMode tests across 10 test fixtures in Assets/Tests. Playable v1.0.1 Das Finale builds are published on GitHub Releases (1.0.1_Finale_Refined) and itch.io (https://gateroller.itch.io/pilot-cat-skies-of-settaria); 
-players can run the executable, HTML build, or Unity scenes (MainMenu / MainScene) using WASD or Arrow Keys to fly, Space to fire while managing gun heat, E to spend 3 Fish Snacks on a quick shield, Tab + Enter to use CARGO TIERS powerups, 
-L on the main menu for the cloud leaderboard, and Esc or P to pause, with every requirement mapped in Evidence/DIRECTORY.md.
