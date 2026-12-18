@@ -1,41 +1,29 @@
-### 3D Modeling & Dev
-| Name | Version | Description 
-| :--- | :--- | :--- |
-| **Unity** | Version | Game engine used for project development and implementation.
-| **Meshy** | Version | 3D modeling, asset creation, and visual production.
+## 3D Modeling & Game Development
 
-# Artificial Intelligence & Assistance
-Microsoft Windows
-OS
-Operating system and development environment.
+| Name | Latest Version / Model | Description |
+|---|---|---|
+| **Unity** | Unity 6 | Game engine used for game development, scene creation, scripting, rendering, and asset integration. |
+| **Meshy** | Latest Available Model | AI-powered 3D modeling platform used for text-to-3D generation, image-to-3D conversion, texturing, and 3D asset creation. |
 
-Visual Studio 2026
-IDE
-Integrated Development Environment used for coding, debugging, and project development.
+## Development Environment & Tools
 
-# Development Environment 
+| Name | Latest Version | Description |
+|---|---|---|
+| **Microsoft Windows** | Windows 11 | Operating system used for application development, project management, and running development tools. |
+| **Visual Studio** | Visual Studio 2026 | Integrated Development Environment (IDE) used for writing, compiling, debugging, and managing project code. |
 
-Microsoft Word
-Doc
-Document creation and text editing.
+## Productivity & Documentation
 
-Microsoft PowerPoint
-Slides
-Presentation creation and visual planning.
+| Name | Latest Version / Format | Description |
+|---|---|---|
+| **Microsoft Word** | Microsoft 365 | Word processing application used for creating, editing, and formatting project documentation. |
+| **Microsoft PowerPoint** | Microsoft 365 | Presentation software used for creating slides, presenting concepts, and documenting development progress. |
+| **PDF Format** | PDF 2.0 | Document format used for viewing, sharing, distributing, and preserving project materials. |
 
-PDF Format
-File
-Document format used for reading, sharing, and referencing project materials.
+## Artificial Intelligence & Assistance
 
-# Productivity & Documentation
-ChatGPT (OpenAI)
-AI Guide
-Used for brainstorming, explanations, troubleshooting, research assistance, and development guidance.
-
-Claude (Anthropic)
-AI Code
-Used for writing assistance, brainstorming, problem-solving, and development support.
-
-Gemini (Google)
-AI Assist
-Used for research assistance, brainstorming, explanations, and general development support.
+| Name | Latest Model | Description |
+|---|---|---|
+| **ChatGPT (OpenAI)** | GPT-6 | AI assistant used for brainstorming, coding assistance, technical explanations, troubleshooting, research, and development guidance. |
+| **Claude (Anthropic)** | Latest Claude Models | AI assistant used for coding, software development, technical analysis, writing assistance, and problem-solving. |
+| **Gemini (Google)** | Latest Gemini Models | AI assistant used for research, brainstorming, technical explanations, multimodal assistance, image generation, and development support. |
