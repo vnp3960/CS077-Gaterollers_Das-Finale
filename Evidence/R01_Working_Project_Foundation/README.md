@@ -2,7 +2,7 @@
 
 # ✈️ Pilot Cat — Working Project Foundation
 
-**By Luisa Ramirez** · Team Gateroller (`CS077`)
+**By Team Gateroller** (`CS077`)
 
 [![Unity](https://img.shields.io/badge/Unity-6000.6.8f1-2a140c?logo=unity&logoColor=white)](../../Project/PilotCat)
 [![Release](https://img.shields.io/badge/Release-v1.0.1%20Das%20Finale-f4be37?labelColor=2a140c)](https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/releases/tag/1.0.1_Finale_Refined)
