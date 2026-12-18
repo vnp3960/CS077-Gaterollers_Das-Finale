@@ -27,3 +27,9 @@
 | **ChatGPT (OpenAI)** | GPT-6 | AI assistant used for brainstorming, coding assistance, technical explanations, troubleshooting, research, and development guidance. |
 | **Claude (Anthropic)** | Latest Claude Models | AI assistant used for coding, software development, technical analysis, writing assistance, and problem-solving. |
 | **Gemini (Google)** | Latest Gemini Models | AI assistant used for research, brainstorming, technical explanations, multimodal assistance, image generation, and development support. |
+
+## Books & Learning Resources
+
+| Title | Author | Format | Description |
+|---|---|---|---|
+| **Attention First: A Human Framework for Learning, Creation, and Development in the Age of AI (The Human Standard)** | Malik A. Stalbert | Hardcover | A human-centered framework for learning, creativity, attention management, and personal development in the age of artificial intelligence. Explores how people can direct attention, build understanding, develop skills, and use AI as a tool for human growth. |
