@@ -30,7 +30,7 @@ The final T-shirt mockup displaying the Pilot Cat design.
 Documentation related to the creation of the project artwork.
 
 ### 4. Design Explanation
-[Read Design Explanation](./Design%20Explanation)
+[Read Design Explanation](https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/blob/main/Evidence/R24_Project_T-Shirt_Design/Design%20Explnataion)
 
 A written explanation describing the design concept and creative choices.
 
