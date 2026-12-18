@@ -49,13 +49,13 @@ Our team's Unity `6000.6.8f1` project in [Project/PilotCat](../../Project/PilotC
 - **Unity Scripts:** [Assets/Scripts](../../Project/PilotCat/Assets/Scripts)
 - **Automated Tests (`66 / 66` Passing):** [Assets/Tests](../../Project/PilotCat/Assets/Tests) (`CargoHoldTests`, `DifficultyTests`, `HealthTests`, `LeaderBoardTests`, `MissionMachineTests`, `OverheatTests`, `ScoreRulesTests`, `SpacingRulesTests`, `WeaveRulesTests`, `ZoneShiftTests`)
 - **Evidence Directory Map:** [Evidence/DIRECTORY.md](../DIRECTORY.md)
-- **Teammate Explanations:** [KevinF explanation](KevinF%20explanation) · [Paulina Ramirez Explanation](Paulina%20Ramirez%20Explanation)
+- **Individual Explanations:** [Luisa Ramirez Explanation](Luisa%20Ramirez%20Explanation) · [KevinF explanation](KevinF%20explanation) · [Paulina Ramirez Explanation](Paulina%20Ramirez%20Explanation) · [VKNP explanation.md](VKNP%20explanation.md)
 
 ---
 
 ## 📸 In-Game Screenshots
 
-| Main Menu (`V1.0.0`) | Mission Briefing |
+| Main Menu (`v1.0.1`) | Mission Briefing |
 | :---: | :---: |
 | ![Main Menu](../R20_HTML_Product_Page/CS077_WEBSITE_MENU.png) | ![Mission Briefing](../R13_External_Playtest_And_Revision/Retest%20Menu%20Issue%20Fixed.png) |
 
