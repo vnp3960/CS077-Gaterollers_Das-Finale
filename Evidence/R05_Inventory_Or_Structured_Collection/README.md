@@ -43,7 +43,7 @@ Pilot Cat manages collected items through a structured collection split between 
 - **Normal:** `AddCatNip_ToEmptyHold_CountIsOne` · `UseShield_WithThreeFish_UsesAllThree` · `FishSnacks_HaveNoLimit`
 - **Boundary:** `AddCatNip_AtCapacity_50thAccepted_51stRefused` · `UseShield_WithTwoFish_IsRefused_NothingChanges`
 - **Invalid / Failure:** `EatFish_WithNoFish_IsRefused_NothingChanges` · `AddNegativeAmount_IsRefused`
-- **Folder & Code Artifacts:** [Inventory.mp4](Inventory.mp4) · [scorekeeper.txt](scorekeeper.txt) · [ScoreKeeper.cs](../../Project/PilotCat/Assets/Scripts/ScoreKeeper.cs) · [CS077_INVENTORY.png](CS077_INVENTORY.png)
+- **Folder & Code Artifacts:** [Inventory.mp4](Inventory.mp4) · [ScoreKeeper.cs](../../Project/PilotCat/Assets/Scripts/ScoreKeeper.cs) · [CS077_INVENTORY.png](CS077_INVENTORY.png)
 
 ---
 
