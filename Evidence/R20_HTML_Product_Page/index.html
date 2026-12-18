@@ -1074,76 +1074,13 @@
     }
 
     /* Reviews Section */
-    .review-card {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      height: 100%;
-    }
-
-    .review-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .review-author {
-      font-family: "Fredoka", "Plus Jakarta Sans", sans-serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--ink-brown);
-    }
-
-    .review-meta {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      background: var(--parchment-bg);
-      color: var(--ink-brown);
-      border: 2px solid var(--ink-brown);
-    }
-
-    .review-quote {
-      font-size: 1rem;
-      font-weight: 600;
-      font-style: italic;
-      color: var(--ink-brown);
-      background: var(--parchment-bg);
-      border: 2px solid var(--parchment-border);
-      border-radius: 12px;
-      padding: 10px 14px;
-    }
-
-    .review-checks {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 0.84rem;
-      font-weight: 700;
-    }
-
-    .review-pill {
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: #fffaf2;
-      border: 1.5px solid var(--parchment-border);
-      color: var(--body-brown);
-    }
-
     .review-revision {
-      margin-top: auto;
-      padding: 10px 12px;
+      padding: 12px 14px;
       background: #fffaf2;
       border: 2px solid var(--parchment-border);
       border-left: 5px solid var(--callout-amber);
-      border-radius: 10px;
-      font-size: 0.88rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
       color: var(--body-brown);
     }
 
@@ -1477,7 +1414,7 @@
           </div>
           <div class="story-box">
               <p><strong>Duke</strong>, known across the skies as <strong>Pilot Cat</strong>, trained under the legendary ace <strong>"Trigger"</strong> from Strangereal. Operating out of Catlandia, Duke pilots his custom vintage biplane—the <em>Golden Claw</em>—across the treacherous Catlantic into Catmerica to deliver precious <strong>Cat Nip</strong>.</p>
-              <p>Relentlessly pursued by the <strong>Watch Dogs Order</strong>, Duke relies on razor-sharp aerial maneuvers, quick reflexes, and sheer feline grit to survive every run.</p>
+              <p>Relentlessly pursued by the <strong>Watch Dogs Order</strong>—and ambushed right at the extraction beacon by their commander, <strong>BOSSDOGG</strong>, aboard his heavily armed purple-and-gold flagship airship—Duke relies on razor-sharp aerial maneuvers, quick reflexes, and sheer feline grit to survive every run.</p>
               <div class="secret-note">
                   <div class="secret-header">
                       <strong>Secret Identity:</strong>
@@ -1511,7 +1448,7 @@
               </div>
               <div class="parchment-card">
                   <h3>🎈 Bossdogg Airship Encounters</h3>
-                  <p>Face off against the heavily armed purple-and-gold <strong>BOSSDOGG</strong> airship at high altitude, tracking its health bar while protecting your remaining hearts.</p>
+                  <p>Face off at the extraction beacon against <strong>BOSSDOGG</strong>, commander of the Watch Dogs Order, aboard his purple-and-gold airship—dodging 4–5 shot bursts, grabbing mid-fight cargo drops, and surviving his enraged final phase while protecting your remaining hearts.</p>
               </div>
               <div class="parchment-card">
                   <h3>⚡ Cargo Powerups Menu</h3>
@@ -1604,7 +1541,7 @@
                       </div>
                       <img src="CS077_WEBSITE_BOSSDOG.png" alt="Pilot Cat facing the purple and gold BOSSDOGG airship with three red hearts and a boss health bar" onerror="this.style.display='none'" />
                   </div>
-                  <p class="shot-caption">High-altitude boss fight against the purple-and-gold BOSSDOGG airship, complete with three player hearts, an amber boss callout, and a top-right boss health bar.</p>
+                  <p class="shot-caption">High-altitude boss fight against <strong>BOSSDOGG</strong>, commander of the Watch Dogs Order, aboard his purple-and-gold airship—complete with three player hearts, an amber boss callout, and a top-right boss health bar.</p>
               </figure>
 
               <figure class="shot-card">
@@ -1629,8 +1566,18 @@
           </div>
 
           <div class="parchment-card">
+              <div class="leaderboard-toolbar">
+                  <div class="leaderboard-status" id="reviews-status" role="status" aria-live="polite">
+                      Loading player reviews...
+                  </div>
+                  <button type="button" class="paw-btn paw-btn-primary paw-btn-compact" id="refresh-reviews">
+                      <svg class="paw-icon" aria-hidden="true"><use href="#paw-mark"></use></svg>
+                      <span>Refresh Reviews</span>
+                  </button>
+              </div>
+
               <h3>✍️ Leave a Pilot Review</h3>
-              <p style="margin-bottom: 14px;">Post your rating and impressions below (saved locally in this browser).</p>
+              <p style="margin-bottom: 14px;">Share your rating and impressions below for all Pilot Cat players to see.</p>
               <form id="review-form">
                   <div class="review-form-grid">
                       <div class="review-field">
@@ -1653,12 +1600,9 @@
                       <textarea id="reviewer-comment" maxlength="280" placeholder="Share what you liked or any feedback from your flight..." required></textarea>
                   </div>
                   <div class="cta-group" style="justify-content: flex-start;">
-                      <button type="submit" class="paw-btn paw-btn-primary paw-btn-compact">
+                      <button type="submit" id="submit-review-btn" class="paw-btn paw-btn-primary paw-btn-compact">
                           <svg class="paw-icon" aria-hidden="true"><use href="#paw-mark"></use></svg>
                           <span>Post Review</span>
-                      </button>
-                      <button type="button" id="clear-visitor-reviews" class="paw-btn paw-btn-secondary paw-btn-compact">
-                          <span>Clear My Reviews</span>
                       </button>
                   </div>
               </form>
@@ -2137,29 +2081,30 @@
         }
       });
 
-      // Local Visitor Reviews (stored in browser localStorage)
-      const REVIEW_STORAGE_KEY = "pilotCatVisitorReviews_v1";
+      // Universal Player Reviews via Vercel Serverless API (/api/reviews)
+      const REVIEWS_API_URL =
+        window.location.protocol === "file:"
+          ? "https://pilot-cat.vercel.app/api/reviews"
+          : "/api/reviews";
       const reviewForm = document.getElementById("review-form");
       const reviewerName = document.getElementById("reviewer-name");
       const reviewerRating = document.getElementById("reviewer-rating");
       const reviewerComment = document.getElementById("reviewer-comment");
       const visitorList = document.getElementById("visitor-reviews-list");
-      const clearReviewsBtn = document.getElementById("clear-visitor-reviews");
+      const reviewsStatus = document.getElementById("reviews-status");
+      const refreshReviewsBtn = document.getElementById("refresh-reviews");
+      const submitReviewBtn = document.getElementById("submit-review-btn");
 
-      function readVisitorReviews() {
-        try {
-          const parsed = JSON.parse(localStorage.getItem(REVIEW_STORAGE_KEY) || "[]");
-          return Array.isArray(parsed) ? parsed : [];
-        } catch {
-          return [];
-        }
+      function formatReviewDate(isoDate) {
+        if (!isoDate) return "Recently";
+        const d = new Date(isoDate);
+        return Number.isNaN(d.getTime()) ? String(isoDate) : d.toLocaleDateString();
       }
 
-      function renderVisitorReviews() {
+      function renderVisitorReviews(items) {
         if (!visitorList) return;
         visitorList.innerHTML = "";
-        const items = readVisitorReviews();
-        if (items.length === 0) {
+        if (!Array.isArray(items) || items.length === 0) {
           const emptyNote = document.createElement("p");
           emptyNote.style.gridColumn = "1 / -1";
           emptyNote.style.margin = "0";
@@ -2183,7 +2128,7 @@
           strong.textContent = entry.name || "Pilot";
 
           const badge = document.createElement("span");
-          badge.textContent = `${entry.rating || 5}/5 ★ • ${entry.date || "Just now"}`;
+          badge.textContent = `${entry.rating || 5}/5 ★ • ${formatReviewDate(entry.createdAt)}`;
 
           const body = document.createElement("p");
           body.style.margin = "0";
@@ -2197,38 +2142,67 @@
         });
       }
 
+      async function loadReviews() {
+        if (!visitorList || !reviewsStatus) return;
+        if (refreshReviewsBtn) refreshReviewsBtn.disabled = true;
+        reviewsStatus.textContent = "Fetching shared player reviews...";
+
+        try {
+          const res = await fetch(REVIEWS_API_URL, { cache: "no-store" });
+          const payload = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            throw new Error(payload.error || `Reviews unavailable (${res.status})`);
+          }
+          const reviews = Array.isArray(payload.reviews) ? payload.reviews : [];
+          renderVisitorReviews(reviews);
+          const label = reviews.length === 1 ? "review" : "reviews";
+          reviewsStatus.textContent = `Shared player reviews (${reviews.length} ${label}) • Live for all visitors`;
+        } catch (err) {
+          renderVisitorReviews([]);
+          reviewsStatus.textContent = `Shared reviews offline (${err.message || "connect Upstash Redis in Vercel Storage"})`;
+        } finally {
+          if (refreshReviewsBtn) refreshReviewsBtn.disabled = false;
+        }
+      }
+
       if (reviewForm && reviewerName && reviewerRating && reviewerComment) {
-        reviewForm.addEventListener("submit", (e) => {
+        reviewForm.addEventListener("submit", async (e) => {
           e.preventDefault();
           const name = reviewerName.value.trim();
           const comment = reviewerComment.value.trim();
+          const rating = Number(reviewerRating.value) || 5;
           if (!name || !comment) return;
 
-          const items = readVisitorReviews();
-          items.unshift({
-            name,
-            rating: Number(reviewerRating.value) || 5,
-            comment,
-            date: new Date().toLocaleDateString()
-          });
+          if (submitReviewBtn) submitReviewBtn.disabled = true;
+          if (reviewsStatus) reviewsStatus.textContent = "Publishing review...";
+
           try {
-            localStorage.setItem(REVIEW_STORAGE_KEY, JSON.stringify(items.slice(0, 12)));
-          } catch {}
-          reviewForm.reset();
-          renderVisitorReviews();
+            const res = await fetch(REVIEWS_API_URL, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ name, rating, comment })
+            });
+            const payload = await res.json().catch(() => ({}));
+            if (!res.ok) {
+              throw new Error(payload.error || `Could not post review (${res.status})`);
+            }
+            reviewForm.reset();
+            await loadReviews();
+          } catch (err) {
+            if (reviewsStatus) {
+              reviewsStatus.textContent = `Could not post review (${err.message || "storage not connected"})`;
+            }
+          } finally {
+            if (submitReviewBtn) submitReviewBtn.disabled = false;
+          }
         });
       }
 
-      if (clearReviewsBtn) {
-        clearReviewsBtn.addEventListener("click", () => {
-          try {
-            localStorage.removeItem(REVIEW_STORAGE_KEY);
-          } catch {}
-          renderVisitorReviews();
-        });
+      if (refreshReviewsBtn) {
+        refreshReviewsBtn.addEventListener("click", loadReviews);
       }
 
-      renderVisitorReviews();
+      loadReviews();
     })();
   </script>
 </body>

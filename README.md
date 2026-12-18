@@ -37,7 +37,8 @@
 | **Duke (Pilot Cat)** | Protagonist | Playable feline ace piloting the custom vintage biplane, the **Golden Claw**. |
 | **Cat Nip** | Collectible | Primary smuggling resource that drives scoring and progression. |
 | **Watch Dogs Order** | Opposing Faction | International police force pursuing Duke across the skies. |
-| **Rouge** | Main Antagonist | Duke's childhood friend from the orphanage who tips off the Watch Dogs; final boss. |
+| **BossDogg** | Boss Antagonist | Commander of the Watch Dogs Order who ambushes Duke in his armored purple-and-gold airship after Duke reaches an extraction beacon (dodges shots, fires 4–5 bullet bursts, drops bonus cargo at 75%/50%/25% HP, and enrages below 50% HP). |
+| **Rouge** | Concept / WIP Antagonist | Duke's childhood friend from early concept/lore notes; **BossDogg** serves as the implemented in-game final boss. |
 | **Mason** | Ally / Support | Childhood friend providing Watch Dogs intel and in-flight radio support. |
 | **Trigger** | Mentor | Legendary flight ace from Strangereal who trained Duke. |
 
@@ -49,8 +50,9 @@
 | :--- | :--- | :--- |
 | **Flight & Controls** | Multi-axis horizontal/vertical movement, dynamic banking tilt, and propeller spin. | `PlayerMover.cs`, `PlaneTilt.cs`, `Spin.cs` |
 | **World & Camera** | Parallax sky/ocean scrolling, moving obstacles, and camera-facing sprites. | `BackgroundScroll.cs`, `ScrollLeft.cs`, `SkyPan.cs`, `FaceCamera.cs` |
-| **Combat & Spawning** | Projectile firing with particle effects and automated enemy/obstacle waves. | `Bullet.cs`, `Spawner.cs` |
-| **Scoring & Progression** | Cat Nip resource collection, live score UI updates, and mission state tracking. | `ScoreKeeper.cs` |
+| **Combat, Heat & Spawning** | Projectile firing, 12-shot gun overheat gauge, particles, and automated enemy/obstacle waves. | `Bullet.cs`, `GunHeat.cs`, `Overheat.cs`, `Spawner.cs` |
+| **Boss Encounter (BossDogg)** | Post-delivery airship ambush with 35 HP, shot dodging, burst fire, cargo drops, enraged phase, hearts HUD, and boss health bar. | `BossDogg.cs`, `BossFight.cs`, `BossBullet.cs` |
+| **Scoring, Cargo & Persistence** | Cat Nip (`50` cap) & Fish Snacks cargo hold, `CARGO TIERS` (`Tab`), mission states, risk-zone/difficulty multipliers, save validation, and cloud leaderboard. | `ScoreKeeper.cs`, `CargoHold.cs`, `CargoTierMenuController.cs`, `SaveManager.cs` |
 
 ---
 
