@@ -11,4 +11,4 @@ Note: This download contains the Unity project files, not a standalone playable 
 # Notes
 The notes above reference what is currently listed the Itch platform. The download instructions are straightforward and allow the user's to download and play the game on their device.
 The only caveat to this approach is that the user must have unity to be able to play the game.
-Our goal is to have an embedded HTML page that is playable as soon as the user lands on the Pilot Cat Itch platform page. 
+An embedded HTML page that is playable as soon as the user lands on the Pilot Cat Itch platform page is available at https://gateroller.itch.io/pilot-cat-skies-of-settaria
