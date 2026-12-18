@@ -2,6 +2,7 @@
 | :---: | :--- | :---: | :--- |
 | R24 | **Project T-Shirt Design** | 3 | Create an original project graphic, provide editable source or export, readable PNG, shirt mockup, and short explanation. |
 
+
 # R24 – Project T-Shirt Design
 
 **Project:** Pilot Cat  
@@ -14,20 +15,23 @@ This folder contains the T-shirt design created for the Pilot Cat game project, 
 ## Deliverables
 
 ### 1. Standalone T-Shirt Graphic
-- located at CS077_T_SHIRT_GRAPHIC.png
+[View CS077_T_SHIRT_GRAPHIC.png](CS077_T_SHIRT_GRAPHIC.png)
 
 The standalone PNG export of the Pilot Cat artwork, separate from the T-shirt mockup.
 
 ### 2. T-Shirt Mockup
-- located at CS077_T_SHIRT.jpg
+[View CS077_T_SHIRT.jpg](CS077_T_SHIRT.jpg)
 
 The final T-shirt mockup displaying the Pilot Cat design.
 
 ### 3. AI Art Documentation
-- located at CS077_AI_ART_DOCUMENTATION.pdf
+[View AI Art Documentation (PDF)](CS077_AI_ART_DOCUMENTATION.pdf)
 
 Documentation related to the creation of the project artwork.
 
 ### 4. Design Explanation
-- located in Design Explanation
+[Read Design Explanation](Design%20Explanation)
+
 A written explanation describing the design concept and creative choices.
+
+---
