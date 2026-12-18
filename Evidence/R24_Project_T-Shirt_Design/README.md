@@ -14,21 +14,20 @@ This folder contains the T-shirt design created for the Pilot Cat game project, 
 ## Deliverables
 
 ### 1. Standalone T-Shirt Graphic
-[View CS077_T_SHIRT_GRAPHIC.png]
+- located at CS077_T_SHIRT_GRAPHIC.png
 
 The standalone PNG export of the Pilot Cat artwork, separate from the T-shirt mockup.
 
 ### 2. T-Shirt Mockup
-[View CS077_T_SHIRT.jpg]
+- located at CS077_T_SHIRT.jpg
 
 The final T-shirt mockup displaying the Pilot Cat design.
 
 ### 3. AI Art Documentation
-[View AI Art Documentation (PDF)]
+- located at CS077_AI_ART_DOCUMENTATION.pdf
 
 Documentation related to the creation of the project artwork.
 
 ### 4. Design Explanation
-[Read Design Explanation]
-
+- located in Design Explanation
 A written explanation describing the design concept and creative choices.
