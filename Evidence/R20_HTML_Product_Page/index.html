@@ -1073,6 +1073,132 @@
       background: #1b2838;
     }
 
+    /* Reviews Section */
+    .review-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: 100%;
+    }
+
+    .review-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .review-author {
+      font-family: "Fredoka", "Plus Jakarta Sans", sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink-brown);
+    }
+
+    .review-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--parchment-bg);
+      color: var(--ink-brown);
+      border: 2px solid var(--ink-brown);
+    }
+
+    .review-quote {
+      font-size: 1rem;
+      font-weight: 600;
+      font-style: italic;
+      color: var(--ink-brown);
+      background: var(--parchment-bg);
+      border: 2px solid var(--parchment-border);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+
+    .review-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .review-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #fffaf2;
+      border: 1.5px solid var(--parchment-border);
+      color: var(--body-brown);
+    }
+
+    .review-revision {
+      margin-top: auto;
+      padding: 10px 12px;
+      background: #fffaf2;
+      border: 2px solid var(--parchment-border);
+      border-left: 5px solid var(--callout-amber);
+      border-radius: 10px;
+      font-size: 0.88rem;
+      color: var(--body-brown);
+    }
+
+    .review-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .review-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .review-field label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--ink-brown);
+      margin-bottom: 5px;
+    }
+
+    .review-field input,
+    .review-field select,
+    .review-field textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--body-brown);
+      background: #fffaf2;
+      border: 2px solid var(--ink-brown);
+      border-radius: 12px;
+      padding: 9px 12px;
+    }
+
+    .review-field textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .visitor-reviews-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 720px) {
+      .visitor-reviews-list {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
     /* Footer */
     footer {
       position: relative;
@@ -1146,6 +1272,7 @@
           <li><a href="#story">Story</a></li>
           <li><a href="#features">Features</a></li>
           <li><a href="#screenshots">Media</a></li>
+          <li><a href="#reviews">Reviews</a></li>
           <li><a href="#accessibility">Controls &amp; Accessibility</a></li>
           <li><a href="#credits">Credits</a></li>
         </ul>
@@ -1491,6 +1618,51 @@
                   </div>
                   <p class="shot-caption">Parchment &ldquo;Special Delivery!&rdquo; summary card celebrating Settaria&rsquo;s orphanages with Cat Nip and kills tally, final score, and paw-print Restart and Quit buttons.</p>
               </figure>
+          </div>
+      </section>
+
+      <!-- Player Reviews -->
+      <section id="reviews" aria-labelledby="reviews-heading">
+          <div class="section-head">
+              <h2 id="reviews-heading" class="outlined-heading">Player Reviews</h2>
+              <p class="section-lead">Tried Pilot Cat v1.0.1? Share a review from your flight.</p>
+          </div>
+
+          <div class="parchment-card">
+              <h3>✍️ Leave a Pilot Review</h3>
+              <p style="margin-bottom: 14px;">Post your rating and impressions below (saved locally in this browser).</p>
+              <form id="review-form">
+                  <div class="review-form-grid">
+                      <div class="review-field">
+                          <label for="reviewer-name">Pilot Name</label>
+                          <input id="reviewer-name" type="text" maxlength="32" placeholder="Enter your name" required />
+                      </div>
+                      <div class="review-field">
+                          <label for="reviewer-rating">Rating</label>
+                          <select id="reviewer-rating">
+                              <option value="5">5 / 5 — Ace Aviator</option>
+                              <option value="4">4 / 5 — Smooth Flight</option>
+                              <option value="3">3 / 5 — Good Run</option>
+                              <option value="2">2 / 5 — Needs Tune-Up</option>
+                              <option value="1">1 / 5 — Rough Landing</option>
+                          </select>
+                      </div>
+                  </div>
+                  <div class="review-field" style="margin-bottom: 14px;">
+                      <label for="reviewer-comment">Your Review</label>
+                      <textarea id="reviewer-comment" maxlength="280" placeholder="Share what you liked or any feedback from your flight..." required></textarea>
+                  </div>
+                  <div class="cta-group" style="justify-content: flex-start;">
+                      <button type="submit" class="paw-btn paw-btn-primary paw-btn-compact">
+                          <svg class="paw-icon" aria-hidden="true"><use href="#paw-mark"></use></svg>
+                          <span>Post Review</span>
+                      </button>
+                      <button type="button" id="clear-visitor-reviews" class="paw-btn paw-btn-secondary paw-btn-compact">
+                          <span>Clear My Reviews</span>
+                      </button>
+                  </div>
+              </form>
+              <div id="visitor-reviews-list" class="visitor-reviews-list" aria-live="polite"></div>
           </div>
       </section>
 
@@ -1959,6 +2131,99 @@
           closeLightbox();
         }
       });
+
+      // Local Visitor Reviews (stored in browser localStorage)
+      const REVIEW_STORAGE_KEY = "pilotCatVisitorReviews_v1";
+      const reviewForm = document.getElementById("review-form");
+      const reviewerName = document.getElementById("reviewer-name");
+      const reviewerRating = document.getElementById("reviewer-rating");
+      const reviewerComment = document.getElementById("reviewer-comment");
+      const visitorList = document.getElementById("visitor-reviews-list");
+      const clearReviewsBtn = document.getElementById("clear-visitor-reviews");
+
+      function readVisitorReviews() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(REVIEW_STORAGE_KEY) || "[]");
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function renderVisitorReviews() {
+        if (!visitorList) return;
+        visitorList.innerHTML = "";
+        const items = readVisitorReviews();
+        if (items.length === 0) {
+          const emptyNote = document.createElement("p");
+          emptyNote.style.gridColumn = "1 / -1";
+          emptyNote.style.margin = "0";
+          emptyNote.style.fontStyle = "italic";
+          emptyNote.textContent = "No reviews posted yet—be the first pilot to share your thoughts.";
+          visitorList.appendChild(emptyNote);
+          return;
+        }
+        items.forEach((entry) => {
+          const card = document.createElement("article");
+          card.className = "review-revision";
+          card.style.marginTop = "0";
+
+          const header = document.createElement("div");
+          header.style.display = "flex";
+          header.style.justifyContent = "space-between";
+          header.style.gap = "8px";
+          header.style.marginBottom = "4px";
+
+          const strong = document.createElement("strong");
+          strong.textContent = entry.name || "Pilot";
+
+          const badge = document.createElement("span");
+          badge.textContent = `${entry.rating || 5}/5 ★ • ${entry.date || "Just now"}`;
+
+          const body = document.createElement("p");
+          body.style.margin = "0";
+          body.textContent = entry.comment || "";
+
+          header.appendChild(strong);
+          header.appendChild(badge);
+          card.appendChild(header);
+          card.appendChild(body);
+          visitorList.appendChild(card);
+        });
+      }
+
+      if (reviewForm && reviewerName && reviewerRating && reviewerComment) {
+        reviewForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = reviewerName.value.trim();
+          const comment = reviewerComment.value.trim();
+          if (!name || !comment) return;
+
+          const items = readVisitorReviews();
+          items.unshift({
+            name,
+            rating: Number(reviewerRating.value) || 5,
+            comment,
+            date: new Date().toLocaleDateString()
+          });
+          try {
+            localStorage.setItem(REVIEW_STORAGE_KEY, JSON.stringify(items.slice(0, 12)));
+          } catch {}
+          reviewForm.reset();
+          renderVisitorReviews();
+        });
+      }
+
+      if (clearReviewsBtn) {
+        clearReviewsBtn.addEventListener("click", () => {
+          try {
+            localStorage.removeItem(REVIEW_STORAGE_KEY);
+          } catch {}
+          renderVisitorReviews();
+        });
+      }
+
+      renderVisitorReviews();
     })();
   </script>
 </body>
