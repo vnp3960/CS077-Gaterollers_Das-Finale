@@ -30,7 +30,7 @@ The final T-shirt mockup displaying the Pilot Cat design.
 Documentation related to the creation of the project artwork.
 
 ### 4. Design Explanation
-[Read Design Explanation](Design%20Explanation)
+[Read Design Explanation](./Design%20Explanation)
 
 A written explanation describing the design concept and creative choices.
 
