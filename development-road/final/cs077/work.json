@@ -127,18 +127,18 @@
         "result": "Save and restore of progress in level",
         "test": "Save preserve the current progress\nLoad restore committed save point\nObserve",
         "link": "",
-        "done": false
+        "done": true
       },
       "core": {
         "result": "game core+story",
-        "test": "",
+        "test": "game player object can move, have collision, can shoot",
         "link": "https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/tree/main/Project/PilotCat",
         "done": true
       },
       "release": {
         "result": "itch.io game page with downloadable installer and built game zipped folder",
         "test": "published through itch",
-        "link": "",
+        "link": "https://gateroller.itch.io/pilot-cat-skies-of-settaria",
         "done": true
       },
       "tests": {
@@ -149,6 +149,60 @@
       },
       "project-mark": {
         "result": "Project and team logo",
+        "test": "project and team logo from whiteboard to digital graphic",
+        "link": "https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/tree/main/Evidence/R26_Project_Logo_Or_Title_Treatment",
+        "done": true
+      },
+      "tshirt": {
+        "result": "",
+        "test": "",
+        "link": "",
+        "done": true
+      },
+      "ai-promo": {
+        "result": "",
+        "test": "",
+        "link": "",
+        "done": true
+      },
+      "quick-card": {
+        "result": "",
+        "test": "",
+        "link": "",
+        "done": true
+      },
+      "external": {
+        "result": "",
+        "test": "",
+        "link": "",
+        "done": true
+      },
+      "modular": {
+        "result": "",
+        "test": "",
+        "link": "",
+        "done": true
+      },
+      "sales": {
+        "result": "",
+        "test": "",
+        "link": "",
+        "done": true
+      },
+      "branch": {
+        "result": "",
+        "test": "",
+        "link": "",
+        "done": true
+      },
+      "settings": {
+        "result": "",
+        "test": "",
+        "link": "",
+        "done": true
+      },
+      "inventory": {
+        "result": "",
         "test": "",
         "link": "",
         "done": true
