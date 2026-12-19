@@ -133,7 +133,7 @@
         "result": "game core+story",
         "test": "",
         "link": "",
-        "done": false
+        "done": true
       },
       "release": {
         "result": "itch.io game page with downloadable installer and built game zipped folder",
