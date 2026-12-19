@@ -124,9 +124,9 @@
     },
     "evidence": {
       "save": {
-        "result": "Save and restore of progress in level",
-        "test": "Save preserve the current progress\nLoad restore committed save point\nObserve",
-        "link": "",
+        "result": "team member",
+        "test": "team member",
+        "link": "team member",
         "done": true
       },
       "core": {
@@ -142,9 +142,9 @@
         "done": true
       },
       "tests": {
-        "result": "",
-        "test": "",
-        "link": "",
+        "result": "team member",
+        "test": "team member",
+        "link": "team member",
         "done": true
       },
       "project-mark": {
@@ -154,57 +154,57 @@
         "done": true
       },
       "tshirt": {
-        "result": "",
-        "test": "",
-        "link": "",
+        "result": "team member",
+        "test": "team member",
+        "link": "team member",
         "done": true
       },
       "ai-promo": {
-        "result": "",
-        "test": "",
-        "link": "",
+        "result": "team member",
+        "test": "team member",
+        "link": "team member",
         "done": true
       },
       "quick-card": {
-        "result": "",
-        "test": "",
-        "link": "",
+        "result": "team member",
+        "test": "team member",
+        "link": "team member",
         "done": true
       },
       "external": {
-        "result": "",
-        "test": "",
-        "link": "",
+        "result": "team member",
+        "test": "team member",
+        "link": "team member",
         "done": true
       },
       "modular": {
-        "result": "",
-        "test": "",
-        "link": "",
+        "result": "team member",
+        "test": "team member",
+        "link": "team member",
         "done": true
       },
       "sales": {
-        "result": "",
-        "test": "",
-        "link": "",
+        "result": "team member",
+        "test": "team member",
+        "link": "team member",
         "done": true
       },
       "branch": {
-        "result": "",
-        "test": "",
-        "link": "",
+        "result": "team member",
+        "test": "team member",
+        "link": "team member",
         "done": true
       },
       "settings": {
-        "result": "",
-        "test": "",
-        "link": "",
+        "result": "team member",
+        "test": "team member",
+        "link": "team member",
         "done": true
       },
       "inventory": {
-        "result": "",
-        "test": "",
-        "link": "",
+        "result": "team member",
+        "test": "team member",
+        "link": "team member",
         "done": true
       }
     },
