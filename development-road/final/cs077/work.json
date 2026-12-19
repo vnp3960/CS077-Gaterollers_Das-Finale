@@ -132,12 +132,12 @@
       "core": {
         "result": "game core+story",
         "test": "",
-        "link": "",
+        "link": "https://github.com/vnp3960/CS077-Gaterollers_Das-Finale/tree/main/Project/PilotCat",
         "done": true
       },
       "release": {
         "result": "itch.io game page with downloadable installer and built game zipped folder",
-        "test": "",
+        "test": "published through itch",
         "link": "",
         "done": true
       },
