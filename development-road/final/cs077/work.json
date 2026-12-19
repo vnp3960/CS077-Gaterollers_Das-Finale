@@ -130,10 +130,10 @@
         "done": false
       },
       "core": {
-        "result": "",
+        "result": "game core+story",
         "test": "",
         "link": "",
-        "done": true
+        "done": false
       },
       "release": {
         "result": "itch.io game page with downloadable installer and built game zipped folder",
